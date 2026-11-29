@@ -6,7 +6,7 @@ This guide describes the source published with the portfolio, not a tenant provi
 
 | Component | Folder | Package version | Purpose |
 | --- | --- | --- | --- |
-| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.5.0.0 | Application Customizer with modules and owner settings |
+| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.5.1.0 | Application Customizer with modules and owner settings |
 | Home carousel | webparts/carousel | 1.0.1.0 | Static page properties, inline editor, image frame and quick links |
 | People profile cards | libraries/m365-profile-cards | 1.5.1.0 | PnP extensibility library, Graph profiles/photos/presence, right slide-out |
 | Search filters | libraries/m365-search-filters | 1.0.6.0 | Searchable popup options, Apply/Clear and selected chips |
@@ -183,3 +183,12 @@ In Manage columns select actual web-part instances and enter container name, wid
 - [PnP custom filter controls](https://microsoft-search.github.io/pnp-modern-search/extensibility/custom_filter_control/)
 
 Source inspection and project behavior were reviewed on 2026-10-25. Administrative interfaces and provider availability can change; verify permissions and compatibility before adopting a different version.
+
+The header mega menu in 1.5.1.0 uses a compact photo tile, grouped links, a 1200px width limit and a viewport-aware scroll area. Existing menu settings stay compatible; direct child links are grouped under Explore. Owners can replace the featured image through Edit.
+
+The suite header displays INTRANET | Dev Stories, centers the brand-outlined native search, hides Next steps, Feedback and Help, and positions native Settings beside stock. Owners can update each corresponding Microsoft selector in Navigation configuration. Settings stays inside Microsoft's own event container.
+
+
+## Intranet assistant update — 1.8.3
+
+The company-header package now contains the compact branded in-page chat panel with Fluent UI controls and a growing composer. Setup and security boundaries are documented in extensions/m365-extensions/docs/COPILOT-SETUP.md. Live AI replies require authorized Copilot Studio capacity; the verified tenant has no credits and paid billing remains disabled.

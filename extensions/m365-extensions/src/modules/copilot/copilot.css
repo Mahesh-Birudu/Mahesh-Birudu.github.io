@@ -1,0 +1,55 @@
+.ds-copilot{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:1000;font-family:"Segoe UI",Arial,sans-serif;color:#292929;font-size:14px}
+.ds-copilot *{box-sizing:border-box}.ds-copilot button,.ds-copilot input{font:inherit}.ds-copilot button,.ds-copilot a{touch-action:manipulation}.ds-copilot button{cursor:pointer}.ds-copilot :focus-visible{outline:3px solid #005a9e;outline-offset:3px}
+.ds-copilot-trigger{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-left:auto;padding:0;border:0;border-radius:16px;background:transparent;color:#cc1830}.ds-assistant-logo{display:block;width:100%;height:100%;overflow:visible}.ds-copilot-trigger .ds-assistant-logo{filter:drop-shadow(0 3px 5px #64102426);transition:transform .18s ease,filter .18s ease}.ds-copilot-trigger:hover .ds-assistant-logo{transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 5px 7px #64102433)}.ds-copilot-trigger:active .ds-assistant-logo{transform:scale(.98)}
+.ds-copilot-panel{width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 162px);margin-bottom:14px;border:1px solid #e6dadd;border-radius:18px;background:#fff;box-shadow:0 12px 48px #29101b26;overflow:auto}
+.ds-copilot-heading{display:flex;align-items:center;gap:12px;padding:20px;background:#fff5f6;border-bottom:1px solid #f1dfe3}.ds-copilot-heading h2{margin:0;font-size:17px;font-weight:650}.ds-copilot-heading div>span{font-size:12px;color:#69545b}.ds-copilot-mark{display:block;width:32px;height:32px;flex:none}.ds-copilot-heading button{margin-left:auto;background:transparent;border:0;border-radius:6px;color:#49353d;font-size:26px;min-width:40px;min-height:40px}
+.ds-copilot-content{padding:24px}.ds-copilot-eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:700;color:#a91730}.ds-copilot-content h3{font-size:27px;line-height:1.2;margin:12px 0}.ds-copilot-content p{line-height:1.55;margin:10px 0;color:#60565b}.ds-copilot-examples{padding:0;list-style:none;margin:20px 0}.ds-copilot-examples li{border:1px solid #eadfe2;border-radius:9px;padding:11px 12px;margin:8px 0;background:#fdfafb}
+.ds-copilot-primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:8px;background:#cc1830;color:#fff!important;text-decoration:none;font-weight:600}.ds-copilot-primary:hover{background:#ad1227}.ds-copilot-primary:disabled{opacity:.6;cursor:wait}.ds-copilot-content .ds-copilot-note{font-size:12px;line-height:1.5;color:#70636a}.ds-copilot-status{padding:14px;border-radius:9px;background:#f5f3f4}.ds-copilot-status p{font-size:13px;margin-bottom:0}.ds-copilot-settings{background:transparent;color:#a91730;border:0;padding:8px 0;text-decoration:underline}.ds-copilot-form{border-top:1px solid #eadfe2;margin-top:12px;padding-top:16px}.ds-copilot-form label{display:block;font-weight:600;margin-bottom:8px}.ds-copilot-form input{width:100%;padding:10px;border:1px solid #a899a0;border-radius:5px}.ds-copilot-content .ds-copilot-error{color:#a80000}
+@media(max-width:480px){.ds-copilot{right:16px;bottom:max(16px,env(safe-area-inset-bottom))}.ds-copilot-panel{max-height:calc(100dvh - 152px)}.ds-copilot-trigger{width:44px;height:44px}.ds-copilot-content{padding:20px}}
+@media(forced-colors:active){.ds-copilot-trigger,.ds-copilot-primary,.ds-copilot-panel{border:1px solid ButtonText}}
+@media(prefers-reduced-motion:reduce){.ds-copilot-trigger .ds-assistant-logo{transition:none}.ds-copilot-trigger:hover .ds-assistant-logo,.ds-copilot-trigger:active .ds-assistant-logo{transform:none}}
+
+/* Compact chat surface. Keep the conversation scrollable, controls in view. */
+.ds-copilot-chat-panel{display:flex;flex-direction:column;width:min(360px,calc(100vw - 48px));height:min(480px,calc(100dvh - 116px));max-height:calc(100dvh - 116px);margin-bottom:10px;border-radius:16px;overflow:hidden}
+.ds-copilot-chat-panel>.ds-copilot-heading{flex:none;gap:10px;padding:10px 12px;background:#fff8f9;min-height:60px}
+.ds-copilot-heading-text{flex:1;min-width:0}
+.ds-copilot-chat-panel .ds-copilot-heading h2{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-copilot-chat-panel .ds-copilot-heading div>span{display:block;font-size:11px;line-height:16px;color:#756970}
+.ds-copilot-chat-panel .ds-copilot-mark{width:26px;height:26px}
+.ds-copilot-chat-panel .ds-copilot-heading button{display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;font-size:14px;border-radius:8px;flex:none}
+.ds-copilot-heading button:hover{background:#f3e7ea}
+.ds-chat{display:flex;flex-direction:column;flex:1;min-height:0;background:#fff}
+.ds-chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 12px;border-bottom:1px solid #f0eaec;font-size:11px;color:#756970;flex:none}
+.ds-chat-toolbar>span,.ds-chat-toolbar button{display:inline-flex;align-items:center;gap:6px}
+.ds-chat-toolbar button{border:0;border-radius:6px;background:transparent;color:#aa1730;padding:7px 5px;font-size:11px;white-space:nowrap;min-height:30px}
+.ds-chat-toolbar button:hover{background:#fff3f5}
+.ds-chat-log{flex:1;min-height:0;overflow:auto;padding:14px 12px 6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8ccd1 transparent}
+.ds-chat-welcome h3{font-size:22px;line-height:28px;margin:8px 0}
+.ds-chat-welcome p{font-size:13px;color:#756970;line-height:1.5;margin:6px 0}
+.ds-chat-suggestions{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.ds-chat-suggestions button{text-align:left;padding:9px 10px;border:1px solid #ece5e8;border-radius:8px;background:#fdfbfc;color:#40343b;font-size:12px;line-height:1.4}
+.ds-chat-suggestions button:hover{background:#fff0f3;border-color:#e2bec6}
+.ds-chat-suggestions button:disabled{opacity:.55;cursor:default}
+.ds-chat-message{width:fit-content;max-width:92%;padding:9px 11px;margin:0 0 10px;border-radius:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.ds-chat-message strong{display:block;margin-bottom:3px;font-size:10px;font-weight:600}
+.ds-chat-message-user{margin-left:auto;background:#cc1830;color:#fff;border-bottom-right-radius:3px}
+.ds-chat-message-assistant{background:#f5f2f4;color:#352b31;border-bottom-left-radius:3px}
+.ds-chat-message a{color:inherit;text-decoration:underline}
+.ds-chat-error{margin:8px 0;padding:10px;border:1px solid #efc7cd;border-radius:8px;background:#fff8f9;color:#8d162a;line-height:1.45;font-size:12px;overflow-wrap:anywhere}
+.ds-chat-status{padding:8px 0;color:#78666f;font-size:12px;line-height:1.5}
+.ds-chat-composer{display:flex;align-items:flex-end;gap:6px;margin:6px 10px 0;padding:5px 5px 5px 9px;border:1px solid #d9cdd2;border-radius:12px;background:#fff;flex:none}
+.ds-chat-composer:focus-within{border-color:#cc1830;box-shadow:0 0 0 1px #cc1830}
+.ds-chat-composer textarea{display:block;flex:1;min-width:0;width:0;resize:none;border:0;padding:7px 0;background:transparent;font-family:inherit;font-size:13px;line-height:20px;min-height:34px;max-height:96px;color:#352b31;overflow-y:auto}
+.ds-chat-composer textarea:focus{outline:none}
+.ds-chat-composer button{display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:34px;border:0;border-radius:9px;background:#cc1830;color:#fff;padding:0;font-size:16px}
+.ds-chat-composer button:hover:enabled{background:#ae1329}
+.ds-chat-composer button:disabled{background:#f3e8ec;color:#ad8994;cursor:default}
+.ds-chat-footer{display:flex;align-items:center;justify-content:center;gap:5px;margin:7px 12px 9px;line-height:14px;font-size:10px;color:#82717a;flex:none}
+.ds-chat-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){
+ .ds-copilot{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+ .ds-copilot-chat-panel{width:100%;max-width:360px;margin-left:auto;margin-bottom:8px;height:min(480px,calc(100dvh - 88px));max-height:calc(100dvh - 88px)}
+ .ds-chat-composer textarea{font-size:16px}
+ .ds-chat-composer button{width:36px;height:36px}
+}
+@media(max-height:480px){.ds-copilot-chat-panel>.ds-copilot-heading{min-height:48px;padding:6px 12px}.ds-chat-toolbar{padding-block:0}.ds-chat-footer{margin-block:4px}.ds-chat-log{padding-top:8px}}
