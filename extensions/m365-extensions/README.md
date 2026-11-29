@@ -1,5 +1,11 @@
 # Dev Stories extensions
 
+## Compact sparkle launcher — version 1.7.1.0
+
+The launcher uses a clean four-point sparkle with a coral/red/charcoal gradient, replacing the previous multi-shape AI logo. The transparent button is 52px square on desktop and 44px on mobile, with a 32px icon in the panel heading. Its accessible name, tooltip, focus restoration and saved agent connection are retained. Reduced-motion preferences are respected. Both package and component versions are built together before deployment to avoid stale SPFx manifests.
+
+The existing extension now includes a bottom-right Ask Dev Stories launcher with a responsive panel, keyboard focus restoration and owner-only agent connection settings. It opens the configured authenticated Microsoft agent host in a new tab; the conversation is not embedded in this panel. Until a published agent is connected, it explicitly shows Agent not connected yet. No AI backend or licensing is bundled. See [agent setup and security requirements](docs/COPILOT-SETUP.md). Build/package output remains sharepoint/solution/m365-company-header.sppkg and retains the installed solution identity. This package includes the current header changes in this working tree as well as the launcher; the public portfolio downloads have not been republished.
+
 One SPFx Application Customizer package, with separate feature subprojects under src/modules:
 
 - suiteNavigation: isolated Microsoft suite-bar integration and lifecycle recovery.
@@ -31,7 +37,7 @@ Expected response (illustration only):
 All company labels, prices, currency formatting, and chart values use the configured feed. IBM is reference demo data, not the customer's company stock. Data is loaded on page initialization or saving settings; it is not streamed. The IBM demo requests use a fifteen-minute in-memory cache.
 
 ## Build and deploy
-npm ci; npm run build; npm run package. Deploy sharepoint/solution/m365-company-header.sppkg to the catalog and upgrade the app on Metrics. Version 1.5.0.0 retains the existing solution/component IDs. It is not tenant-wide activation. npm test runs validation and adapter lifecycle tests. Preview: npm run preview:build; npm run preview (port 4187).
+npm ci; npm run build; npm run package. Deploy sharepoint/solution/m365-company-header.sppkg to the catalog and upgrade the app on Metrics. Version 1.5.1.0 retains the existing solution/component IDs. It is not tenant-wide activation. npm test runs validation and adapter lifecycle tests. Preview: npm run preview:build; npm run preview (port 4187).
 
 
 ## Owner navigation settings
@@ -60,3 +66,18 @@ The Microsoft .sp-pageLayout-horizontalNav frame inside #spPageChromeAppDiv has 
 
 ## Wide mega menu — version 1.5.0.0
 The four main categories open a full-width panel with a featured image and grouped link columns. In Edit, root items configure the image URL, accessible image description and introduction. Immediate children form column headings; deeper groups expand in their column, retaining the existing four-level structure. Existing MenuConfig entries remain compatible. Escape closes the panel and restores focus; arrow keys move between category buttons.
+
+## Compact mega menu - version 1.5.1.0
+The dropdown is capped at 1200px and fits the available viewport height. The left image tile has an overlaid caption; standalone child links share an Explore column. Nested groups, configured URLs, images and owner-only editing are preserved. A packaged fictional workplace photo is used when no owner image is set.
+
+The suite header displays INTRANET | Dev Stories, centers the brand-outlined native search, hides Next steps, Feedback and Help, and positions native Settings beside stock. Owners can update each corresponding Microsoft selector in Navigation configuration. Settings stays inside Microsoft's own event container.
+
+
+### In-panel agent chat (1.8.0)
+The branded launcher now hosts a composer and ephemeral conversation. CopilotSdkSession uses browser fetch/SSE with the Microsoft Agents SDK conversation protocol and the verified App-channel connection URL. It uses SPFx AadTokenProvider for the signed-in user; no shared secret, anonymous endpoint, transcript storage, or automatic action retry is used. Closing the panel or New chat drops its local conversation. Service-side retention follows tenant policies. Only text and HTTPS Markdown links are rendered; adaptive cards and attachment uploads are not supported.
+
+The package requests Power Platform API delegated CopilotStudio.Copilots.Invoke. A SharePoint administrator must review and approve it in API access. Approval applies to the tenant SPFx shared principal, so review other trusted SPFx solutions as part of the decision. Users also need agent sharing permissions and available Copilot capacity. No capacity purchase is included. End-to-end live responses must be verified after consent; the tenant previously reported exhausted credits.
+
+
+### Compact chat panel (1.8.3)
+Chat is 360px wide and capped at 480px height; width and height shrink with the viewport. A 60px heading, Fluent UI close/send/add/lock/info icons, growing one-line composer, scrollable message area and short footer keep controls visible on small screens. Existing branding is retained. This layout update does not enable paid AI capacity.
