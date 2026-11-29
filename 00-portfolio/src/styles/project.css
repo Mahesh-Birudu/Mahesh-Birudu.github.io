@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .action .ui-icon,.project-header .ui-icon,.guide-link .ui-icon,summary .ui-icon,footer .ui-icon{width:20px;height:20px;flex:0 0 20px}.current-preview{display:block;border:1px solid var(--line);background:white}.current-preview img{display:block;width:100%;height:auto}.current-preview>span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-weight:600}.current-preview .ui-icon{width:20px;height:20px}
+
+.site-footer{box-sizing:border-box;width:100%;max-width:1180px;margin-inline:auto;padding:19px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px;border:0;background:#fcfbf8;color:#68727e;font:9px/1.65 "DM Sans",Segoe UI,Arial,sans-serif}.site-footer>span{max-width:none}.site-footer a{display:inline;min-height:0;color:#111e30;text-decoration:none;font:inherit}@media(max-width:720px){.site-footer{padding:16px 20px;font-size:8px;flex-wrap:wrap}.site-footer>span:nth-child(2){display:none}}
