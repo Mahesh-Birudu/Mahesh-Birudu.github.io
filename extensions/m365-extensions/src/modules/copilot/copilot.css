@@ -53,3 +53,9 @@
  .ds-chat-composer button{width:36px;height:36px}
 }
 @media(max-height:480px){.ds-copilot-chat-panel>.ds-copilot-heading{min-height:48px;padding:6px 12px}.ds-chat-toolbar{padding-block:0}.ds-chat-footer{margin-block:4px}.ds-chat-log{padding-top:8px}}
+
+@media(max-width:700px){.ds-copilot-trigger{bottom:104px!important;right:16px!important}.ds-copilot-panel{bottom:164px!important;max-height:calc(100dvh - 180px)!important}}
+
+@media(max-width:700px){.ds-copilot{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;right:16px!important}.ds-copilot-panel{max-height:calc(100dvh - 230px)!important}}
+
+@media(max-width:700px){.ds-ai-inline-target [data-devstories-copilot]{display:inline-flex;flex:none}.ds-ai-inline-target .ds-copilot{position:static!important;bottom:auto!important;right:auto!important}.ds-ai-inline-target .ds-copilot-trigger{width:36px;height:36px;position:static!important}.ds-ai-inline-target .ds-copilot-panel{position:fixed!important;top:110px!important;bottom:auto!important;right:12px!important;width:min(360px,calc(100vw - 24px))!important;max-height:calc(100dvh - 190px)!important}}
