@@ -81,3 +81,10 @@ The package requests Power Platform API delegated CopilotStudio.Copilots.Invoke.
 
 ### Compact chat panel (1.8.3)
 Chat is 360px wide and capped at 480px height; width and height shrink with the viewport. A 60px heading, Fluent UI close/send/add/lock/info icons, growing one-line composer, scrollable message area and short footer keep controls visible on small screens. Existing branding is retained. This layout update does not enable paid AI capacity.
+
+
+## Mobile header — version 1.8.8
+
+On screens up to 700px, the extension keeps Menu, intranet search, the branded assistant and the profile dropdown together. The duplicate suite-bar search button and extension profile button are hidden only while the custom mobile search exists. Desktop controls remain available. Search submits both q and k to your site’s SitePages/ModernPnp.aspx page and retains the entered value, including *. On mobile search pages the assistant sits beside the Search center heading.
+
+The SharePoint mobile app supplies native navigation and may display its own floating search control; SPFx page CSS cannot reliably remove native app controls. Test both a mobile browser and the actual app. To keep the configuration list out of the native site menu, open UserProfileLinks → List settings → List name, description and navigation, set Display this list on the Quick Launch to No, then Save. Keep Read access for employees so their profile dropdown can load; hiding navigation is not a security boundary. For another tenant, configure the destination search page and agent, and retain existing SharePoint permission checks. No paid AI capacity is enabled by this UI release.
