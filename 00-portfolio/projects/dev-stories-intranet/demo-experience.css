@@ -109,3 +109,28 @@
 .demo-desktop-filters .m365-filters-options{left:0;right:0;top:calc(100% + 2px);min-width:240px;border-radius:8px;padding:12px}
 .demo-results-title{min-height:36px;margin-bottom:16px}.demo-results-title h2{font-size:21px;line-height:1.4}.demo-results-title>span{font-size:12px;color:#8a818c}
 }
+
+/* Search-center branding is demo-only and uses the intranet red/charcoal palette. */
+.demo-search-center-header{position:relative;background:#fff;padding-top:84px;padding-bottom:24px}
+.demo-search-brand-strip{position:absolute;top:0;left:0;right:0;height:64px;overflow:hidden;background:linear-gradient(100deg,#2d2d2d 0%,#7f2832 32%,#cb202d 65%,#f0e4e5 100%)}
+.demo-search-brand-strip::after{content:'';position:absolute;left:40%;top:-170px;width:240px;height:320px;border:38px solid #ffffff16;border-radius:50%;transform:rotate(-28deg)}
+.demo-search-center-header h1{font-weight:650;letter-spacing:-.7px}.demo-search-center-header>p{color:#6b686b;line-height:1.65}
+@media(min-width:761px){
+.demo-search-center-header{margin:-34px -30px 0;padding:102px 30px 24px}
+.demo-search-center-header h1{font-size:32px;margin:0 0 17px}.demo-search-center-header>p{margin:0;font-size:14px}
+.demo-desktop-filters .m365-filters-desktop{padding:12px;border:1px solid #ded9df;border-radius:5px;background:#fff;box-shadow:none;min-height:0}
+.demo-desktop-filters .m365-filters-guidance{display:none}
+.demo-desktop-filters .m365-filters-groups{gap:9px}
+.demo-desktop-filters .m365-filters-section{border:1px solid #d8d2d9;border-radius:4px;background:#faf9fa}
+.demo-desktop-filters .m365-filters-heading{padding:12px;font-size:13px!important;min-height:43px}
+.demo-desktop-filters .m365-filters-heading[aria-expanded=true]{box-shadow:inset 0 0 0 1px #a94a58;border-radius:4px;background:#fff}
+.demo-desktop-filters .m365-filters-options{left:calc(100% + 10px);right:auto;top:0;width:310px;min-width:0;padding:12px;background:#fff;border:1px solid #d9d2db;border-radius:5px;box-shadow:0 6px 24px #30253625;z-index:100}
+.demo-desktop-filters .m365-filters-values{max-height:min(270px,36vh)}
+.demo-desktop-filters .m365-filters-search{font-size:13px;padding:9px 10px;border-radius:4px}
+.demo-desktop-filters .m365-filters-option{height:auto;min-height:38px;font-size:13px}
+.demo-desktop-filters .m365-filters-options .m365-filters-footer{padding-top:10px;margin-top:9px}
+}
+@media(max-width:700px){
+.demo-search-center-header{margin:-22px -16px 0;padding:78px 16px 20px}.demo-search-brand-strip{height:48px}
+.demo-search-center-header h1{font-size:27px;margin:0 0 14px}.demo-search-center-header>p{font-size:13px;max-width:36em;margin:0}
+}
