@@ -53,3 +53,8 @@
  .demo-hide{display:none!important}.demo-desktop-filters{display:none!important}.demo-directory-layout{position:relative;display:block!important}.demo-mobile-refine{display:block;position:absolute;right:0;top:-58px}.demo-results-title{margin:18px 0 14px;align-items:center}.demo-results-title h2{font-size:19px;margin:0}.demo-results-title>span{font-size:12px;color:#817886}.demo-people{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.demo-ai-sheet,.demo-filter-sheet{scroll-behavior:auto}}
+
+/* The assistant lives beside the header search; isolate its composer from header form rules. */
+.demo-ai-sheet .demo-ai-composer{display:block!important;flex:none!important;width:auto!important;height:auto!important;min-height:0!important;max-width:none!important;border:0!important;margin:0 14px 14px!important;padding:6px 6px 0!important;border-radius:28px!important;background:linear-gradient(120deg,#eee7ff,#fcebf3)!important}
+.demo-ai-sheet .demo-ai-composer .demo-ai-send{display:grid;place-items:center;color:white;min-width:40px;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:linear-gradient(140deg,#9055e8,#e85b9b,#ff977b)}
+.demo-sheet-header .demo-icon-button i{color:inherit}
