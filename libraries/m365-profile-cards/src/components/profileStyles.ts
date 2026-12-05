@@ -26,4 +26,6 @@ m365-profile-details{display:block;min-width:0}m365-profile-details [hidden]{dis
 @keyframes m365-panel-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @media(max-width:540px){.m365-profile-panel-content{padding:72px 22px 22px}.m365-profile-panel-avatar{left:22px;width:104px;height:104px}.m365-profile-panel-eyebrow{padding-left:22px}.m365-profile-panel-identity h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.m365-profile-panel,.m365-profile-card,.m365-profile-image-action{animation:none!important;transition:none!important}}
+
+@media(max-width:760px){.m365-profile-summary{padding:14px 12px!important}.m365-profile-name{margin:0 0 9px;line-height:1.45;min-height:24px;height:auto;overflow:visible}.m365-profile-name button{display:flex;align-items:flex-start;gap:7px;padding:0;line-height:1.45;font-size:15px;font-weight:600;white-space:normal;overflow-wrap:anywhere;height:auto;min-height:24px;text-align:left}.m365-profile-name button i{flex:none;line-height:1.45}}
 `;
