@@ -4,7 +4,7 @@ Public portfolio: https://mahesh-birudu.github.io/
 
 The repository contains the complete modular SharePoint intranet source plus the portfolio website. Start with the [complete intranet setup guide](docs/INTRANET-SETUP.md), including people data, delegated Graph scopes, PnP Search connections, owner permissions, company stock API and recovery.
 
-- [Interactive intranet demo + 11-step guided tour](https://mahesh-birudu.github.io/projects/dev-stories-intranet/demo.html)
+- [Interactive intranet demo](https://mahesh-birudu.github.io/projects/dev-stories-intranet/demo.html)
 - [Project showcase and full browser-readable setup guide](https://mahesh-birudu.github.io/projects/dev-stories-intranet/)
 - [Original profile-card project](libraries/m365-profile-cards/)
 
@@ -41,3 +41,16 @@ The portfolio has no install step: cd 00-portfolio, npm run build, npm run check
 GitHub Pages deploys only 00-portfolio/dist. Source is public in this repository, not copied as loose development files into the website artifact. Selected SPPKGs and the deployment archive are intentional downloads. The public demo never authenticates to a tenant and contains no employee records or credentials. Owner preview is a UI simulation, not authorization. In SharePoint, settings writes use permissions and list ACLs; the carousel is saved through page edit/publish.
 
 Suite-bar integration and DOM column rearrangement depend on Microsoft HTML and require regression checks. GitHub workflows validate/build; they do not deploy tenant apps, provision directory data or approve Graph scopes. Do not upload private API keys, tenant exports or generated node_modules/intermediate folders.
+
+
+## Latest verified SharePoint packages
+
+| Solution | Version |
+|---|---|
+| Company header | 1.8.10.0 |
+| Search filters | 1.0.11.0 |
+| Profile cards | 1.5.2.0 |
+| Column splitter | 2.0.4.0 |
+| Search verticals | 1.0.1.0 |
+
+See [live UI deployment and verification](docs/LIVE-DEPLOYMENT-2026-12-05.md). These packages preserve existing component IDs. Reuse requires your own SharePoint configuration and published agent; no paid AI capacity is included.
