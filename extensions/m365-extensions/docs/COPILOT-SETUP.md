@@ -108,6 +108,11 @@ Implementation details were checked against this repository on 29 November 2026.
 
 ## Mobile header — version 1.8.8
 
-On screens up to 700px, the extension keeps Menu, intranet search, the branded assistant and the profile dropdown together. The duplicate suite-bar search button and extension profile button are hidden only while the custom mobile search exists. Desktop controls remain available. Search submits both q and k to your site’s SitePages/ModernPnp.aspx page and retains the entered value, including *. On mobile search pages the assistant sits beside the Search center heading.
+On screens up to 700px, the extension keeps Menu, intranet search, the branded assistant and the profile dropdown together. The duplicate suite-bar search button and extension profile button are hidden only while the custom mobile search exists. Desktop controls remain available. Search submits both q and k to your site’s SitePages/ModernPnp.aspx page and retains the entered value, including *. On mobile home and search pages the assistant sits beside the intranet search box.
 
 The SharePoint mobile app supplies native navigation and may display its own floating search control; SPFx page CSS cannot reliably remove native app controls. Test both a mobile browser and the actual app. To keep the configuration list out of the native site menu, open UserProfileLinks → List settings → List name, description and navigation, set Display this list on the Quick Launch to No, then Save. Keep Read access for employees so their profile dropdown can load; hiding navigation is not a security boundary. For another tenant, configure the destination search page and agent, and retain existing SharePoint permission checks. No paid AI capacity is enabled by this UI release.
+
+
+## Current live UI — 1.8.10
+
+The desktop launcher uses the portfolio circular gradient treatment. The chat opens as a compact desktop dialog and a flush bottom sheet on mobile, with short prompts, a signed-in user greeting, and a send arrow shown after typing. Existing authenticated agent invocation, permission checks and capacity requirements remain unchanged. The mobile filter drawer now includes global option search, Reset and Show results; the desktop toggle includes a funnel and state chevron. See [the deployment verification](../../../docs/LIVE-DEPLOYMENT-2026-12-05.md) for versions and validation.
