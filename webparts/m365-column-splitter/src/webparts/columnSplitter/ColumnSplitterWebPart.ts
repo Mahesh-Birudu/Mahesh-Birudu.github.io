@@ -23,6 +23,7 @@ export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProper
     ReactDom.unmountComponentAtNode(this.domElement);
     const options=this.options;
     const editing=this.displayMode===DisplayMode.Edit;
+    this.domElement.closest('[data-automation-id="CanvasControl"]')?.classList.toggle('m365-layout-controller-host',!editing);
     const refresh=():ReturnType<typeof discoverWebParts>=>discoverWebParts(this.domElement.ownerDocument,this.domElement,options.webPartClass);
     const children:React.ReactNode[]=[];
     if(editing){
@@ -39,7 +40,7 @@ export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProper
     }
     ReactDom.render(React.createElement('div',{className:'m365-page-controller',style:brandStyle(this.theme) as React.CSSProperties},children),this.domElement);
   }
-  protected onDispose():void {ReactDom.unmountComponentAtNode(this.domElement);}
+  protected onDispose():void {this.domElement.closest('[data-automation-id="CanvasControl"]')?.classList.remove('m365-layout-controller-host');ReactDom.unmountComponentAtNode(this.domElement);}
   protected getPropertyPaneConfiguration():IPropertyPaneConfiguration {return {pages:[{header:{description:'Arrange selected existing page web parts into your named containers. Configure all widths and orders yourself.'},groups:[{groupName:'Page layout',groupFields:[
     PropertyPaneToggle('enabled',{label:'Enable configured layout',onText:'On',offText:'Off'}),
     PropertyPaneTextField('groupName',{label:'Controller label'}),

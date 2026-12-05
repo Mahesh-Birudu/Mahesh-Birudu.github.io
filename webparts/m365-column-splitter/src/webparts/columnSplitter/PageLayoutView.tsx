@@ -25,8 +25,8 @@ export const PageLayoutView:React.FC<{options:LayoutOptions;controller:HTMLEleme
   },[signature,active,controller]);
   return <div className="m365-page-layout">
     <div className="m365-layout-toolbar">
-      {active&&options.toggleTarget&&<button className="m365-layout-primary" type="button" aria-expanded={!hidden} onClick={()=>{adapter.current?.setHidden(options.toggleTarget,!hidden);setHidden(!hidden);}}>{hidden?options.showText:options.hideText}</button>}
-      <button type="button" onClick={()=>{setActive(value=>!value);setStatus('');}}>{active?'Restore original layout':'Apply configured layout'}</button>
+      {active&&options.toggleTarget&&<button className="m365-layout-primary" type="button" aria-expanded={!hidden} onClick={()=>{adapter.current?.setHidden(options.toggleTarget,!hidden);setHidden(!hidden);}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg><span>{hidden?options.showText:options.hideText}</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" style={{transform:hidden?undefined:'rotate(180deg)'}}><path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>}
+      <button className="m365-layout-recovery" type="button" title={active?'Restore original layout':'Apply configured layout'} aria-label={active?'Restore original layout':'Apply configured layout'} onClick={()=>{setActive(value=>!value);setStatus('');}}><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 4 2 8l4 4M2 8h10a5 5 0 0 1 0 10" stroke="currentColor" strokeWidth="1.5"/></svg></button>
     </div>
     {status&&<p role="status" className="m365-layout-notice">{status}</p>}
     <div ref={mount}/>
