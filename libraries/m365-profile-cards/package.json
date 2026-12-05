@@ -1,6 +1,6 @@
 {
   "name": "m365-profile-cards",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "overrides": {
     "handlebars": "$handlebars"
