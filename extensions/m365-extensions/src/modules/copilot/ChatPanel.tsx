@@ -6,7 +6,7 @@ import {AgentChatSession, AgentReply} from './chatTypes';
 initializeIcons(undefined, {disableWarnings: true});
 
 interface Message {id: string; role: 'user' | 'assistant'; text: string;}
-interface Props {createSession?: () => AgentChatSession;}
+interface Props {createSession?: () => AgentChatSession;userName?:string;}
 
 // Render text as React nodes, never HTML from a model. Only HTTPS source links
 // are clickable; scripts, data URLs and credential-bearing URLs remain text.
@@ -23,7 +23,7 @@ export function answerText(text: string): React.ReactNode[] {
   result.push(text.slice(offset)); return result;
 }
 
-export const ChatPanel: React.FC<Props> = ({createSession}) => {
+export const ChatPanel: React.FC<Props> = ({createSession,userName}) => {
   const [messages, setMessages] = React.useState<Message[]>([]);
   const [draft, setDraft] = React.useState('');
   const [busy, setBusy] = React.useState(false);
@@ -68,7 +68,7 @@ export const ChatPanel: React.FC<Props> = ({createSession}) => {
   return <div className="ds-chat">
     <div className="ds-chat-toolbar"><span><Icon iconName="Lock" aria-hidden="true"/>Work account</span><button type="button" disabled={busy} onClick={() => {session.current?.reset();setMessages([]);setError('');setDraft('');}}><Icon iconName="Add" aria-hidden="true"/>New chat</button></div>
     <div className="ds-chat-log" ref={log} role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
-      {!messages.length && <div className="ds-chat-welcome"><span className="ds-copilot-eyebrow">DEV STORIES ASSISTANT</span><h3>How can I help?</h3><p>Ask about policies, resources, or information on your intranet.</p><div className="ds-chat-suggestions">{['Where can I find our leave policy?', 'How do I request IT support?', 'What resources help new starters?'].map(text => <button key={text} type="button" disabled={!createSession} onClick={() => {void send(text);}}>{text}</button>)}</div></div>}
+      {!messages.length && <div className="ds-chat-welcome"><h3>{userName?'Hi '+userName.trim().split(/\s+/)[0]+', how can I help today?':'How can I help today?'}</h3><p>Find a policy, resource or colleague.</p><div className="ds-chat-suggestions">{['Find our leave policy', 'Get IT support', 'Help for new starters'].map(text => <button key={text} type="button" disabled={!createSession} onClick={() => {void send(text);}}>{text}</button>)}</div></div>}
       {messages.map(message => <div className={'ds-chat-message ds-chat-message-' + message.role} key={message.id}><strong>{message.role === 'user' ? 'You' : 'Dev Stories'}</strong><div>{answerText(message.text)}</div></div>)}
       {busy && <div className="ds-chat-status" role="status">The assistant is responding…</div>}
       {error && <div className="ds-chat-error" role="alert">{error}</div>}
@@ -76,8 +76,9 @@ export const ChatPanel: React.FC<Props> = ({createSession}) => {
     </div>
     <form className="ds-chat-composer" onSubmit={event => {event.preventDefault();void send(draft);}}>
       <label htmlFor="ds-chat-question" className="ds-chat-sr-only">Message Dev Stories assistant</label>
-      <textarea ref={composer} id="ds-chat-question" rows={1} maxLength={8000} value={draft} disabled={!createSession || busy} placeholder="Message Dev Stories…" onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {event.preventDefault();void send(draft);}}}/>
-      <button type="submit" disabled={!createSession || busy || !draft.trim()} aria-label="Send message" title="Send message"><Icon iconName="Send" aria-hidden="true"/></button>
+      <textarea ref={composer} id="ds-chat-question" rows={1} maxLength={8000} value={draft} disabled={!createSession || busy} placeholder="Ask Dev Stories…" onChange={event => setDraft(event.target.value)} onKeyDown={event => {if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {event.preventDefault();void send(draft);}}}/>
+      {!draft.trim() && <span className="ds-chat-empty-icon" aria-hidden="true"><Icon iconName="Chat"/></span>}
+      {!!draft.trim() && <button type="submit" disabled={!createSession || busy || !draft.trim()} aria-label="Send message" title="Send message"><Icon iconName="Up" aria-hidden="true"/></button>}
     </form>
     <p className="ds-chat-footer"><Icon iconName="Info" aria-hidden="true"/>AI can make mistakes. Check sources.</p>
   </div>;

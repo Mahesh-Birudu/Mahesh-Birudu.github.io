@@ -4,3 +4,10 @@
 
 
 .m365-layout-toolbar>button:not(.m365-layout-primary):hover{border-color:var(--m365-primary);color:var(--m365-primary);background:var(--m365-soft)}
+
+.m365-layout-toolbar{display:flex;justify-content:flex-end;gap:8px;margin:8px 0 16px}.m365-layout-toolbar .m365-layout-primary{font-size:13px;padding:7px 12px;min-height:34px;border:1px solid var(--m365-border,#ddd);border-radius:4px;background:white;color:var(--m365-ink,#303030)}.m365-layout-recovery{width:34px;height:34px;padding:6px!important;display:grid;place-items:center;background:transparent!important;border:0!important;color:#666}.m365-layout-recovery:focus-visible{outline:2px solid #cb202d}@media(max-width:760px){.m365-layout-toolbar{display:none}}
+
+/* Keep refiner flyouts above adjacent SharePoint result control stacking contexts. */
+@media(min-width:761px){.m365-page-column:has(m365-search-filters){position:relative;z-index:20}}
+
+.m365-layout-controller-host{margin-block:0!important;padding-block:0!important}.m365-page-controller .m365-layout-toolbar .m365-layout-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;color:#655b6c}.m365-layout-primary svg{flex:none}.m365-layout-toolbar{margin-top:0!important;margin-bottom:10px!important}@media(max-width:760px){.m365-page-controller{padding-top:0}.m365-page-layout{margin-top:0}}

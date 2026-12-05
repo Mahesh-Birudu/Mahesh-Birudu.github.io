@@ -3,3 +3,5 @@
 @media(max-width:600px){.m365-verticals-header,.m365-verticals-description{padding:20px 16px}.m365-verticals-header h2{font-size:25px}.m365-verticals-nav{padding:0 8px}.m365-verticals .m365-verticals-tab{padding-left:12px;padding-right:12px;font-size:13px}.m365-verticals-banner{height:48px}.m365-verticals-editor{padding:8px}.m365-verticals-editor-dialog{padding:16px}}
 .m365-verticals-editor{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;border:0;background:transparent}.m365-verticals-editor::backdrop{background:#2d2d2d66}.m365-verticals-editor button:disabled{opacity:.4;cursor:default}
 .m365-verticals-editor,.m365-verticals-editor *{box-sizing:border-box}
+
+.m365-verticals-nav{gap:10px}.m365-verticals-tab{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:14px;min-height:46px}.m365-verticals-tab[aria-selected=true]{color:var(--m365-primary,#cb202d);font-weight:600}.m365-verticals-description{padding-top:20px;padding-bottom:18px}.m365-verticals-description h3{font-size:22px}

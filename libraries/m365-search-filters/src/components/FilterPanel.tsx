@@ -4,7 +4,9 @@ import { FilterPanelProps } from './types';
 import { FilterSection } from './FilterSection';
 import { SelectedFilters } from './SelectedFilters';
 import { filterStyles } from './filterStyles';
+import { FilterIcon } from './FilterIcon';
 export const FilterPanel:React.FC<FilterPanelProps> = props => {
+  const [globalQuery,setGlobalQuery]=React.useState(props.viewState?.globalQuery??Object.values(props.viewState?.queries||{}).find(value=>value.trim())??'');
   const [mobileOpen,setMobileOpen] = React.useState(Boolean(props.viewState?.mobileOpen));
   const setOpen=(open:boolean):void=>{if(props.viewState)props.viewState.mobileOpen=open;setMobileOpen(open);};
   const root=React.useRef<HTMLDivElement>(null);
@@ -49,16 +51,16 @@ export const FilterPanel:React.FC<FilterPanelProps> = props => {
   const content = <>
     <p className="m365-filters-guidance" role="status" aria-live="polite">{pending?'Selections ready to apply.':'Choose options to refine the directory.'}</p>
     <SelectedFilters filters={props.filters} onChange={removeChip}/>
-    <div className="m365-filters-groups">{props.filters.map(f=><FilterSection key={f.filterName} filter={f} viewState={state} onChange={props.onChange} actions={actions}/>)}</div>
+    <div className="m365-filters-groups">{props.filters.map(f=><FilterSection key={f.filterName} filter={f} searchQuery={mobileOpen?globalQuery:undefined} viewState={state} onChange={props.onChange} actions={actions}/>)}</div>
     {props.filters.length===0 && <p className="m365-filters-empty" role="status">No filters available for these results.</p>}
 
   </>;
   return <div ref={root} className="m365-search-brand m365-filters-root" style={brandStyle(props.themeVariant) as React.CSSProperties}>
     <style>{filterStyles}</style>
-    <button ref={trigger} className="m365-filters-mobile-trigger" type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}>Filters{total>0?' ('+total+')':''}</button>
+    <button ref={trigger} className="m365-filters-mobile-trigger" type="button" aria-label={total?'Filters, '+total+' selected':'Filters'} title="Filters" aria-haspopup="dialog" onClick={()=>setOpen(true)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h18l-7 8v7l-4 2v-9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg></button>
     <aside className="m365-filters-desktop" aria-label="Search filters">{!mobileOpen && content}</aside>
     {mobileOpen && <dialog ref={dialog} className="m365-filters-dialog" aria-label="Search filters" onCancel={e=>{e.preventDefault();setOpen(false);}} onClose={()=>{if(dialog.current?.isConnected)setOpen(false);}}>
-      <button className="m365-filters-close" type="button" aria-label="Close filters" onClick={()=>setOpen(false)}>×</button>{content}
+      <header className="m365-filters-drawer-header"><FilterIcon name="filter"/><h2>Refine people</h2><button className="m365-filters-close" type="button" aria-label="Close filters" onClick={()=>setOpen(false)}><FilterIcon name="close"/></button></header><div className="m365-filters-global-search"><FilterIcon name="search"/><input type="search" aria-label="Find a filter option" placeholder="Find a filter option" value={globalQuery} onChange={event=>{const value=event.currentTarget.value;state.globalQuery=value;setGlobalQuery(value);}}/></div><div className="m365-filters-drawer-body">{content}</div><footer className="m365-filters-drawer-actions"><button type="button" disabled={!total&&!applied} onClick={()=>{state.appliedSelection='[]';state.globalQuery='';setGlobalQuery('');refreshActions();props.onClear();}}><FilterIcon name="reset"/>Reset</button><button type="button" className="m365-filters-show-results" onClick={()=>{if(pending){state.appliedSelection=selection;refreshActions();props.onApply();}Object.keys(state.expanded).forEach(k=>state.expanded[k]=false);setOpen(false);}}><FilterIcon name="check"/>Show results</button></footer>
     </dialog>}
   </div>;
 };
