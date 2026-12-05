@@ -16,19 +16,20 @@ test('launcher provides in-panel chat without a redirect and restores keyboard f
   const {JSDOM}=await import('jsdom');const React=await import('react');const ReactDOM=await import('react-dom');const {act,Simulate}=await import('react-dom/test-utils');const {CopilotLauncher}=await import('../src/modules/copilot/CopilotLauncher');
   const dom=new JSDOM('<!doctype html><body><main></main></body>',{pretendToBeVisual:true});
   for(const name of ['window','document','HTMLElement','Element','Node','Event','MouseEvent'])Object.defineProperty(globalThis,name,{value:(dom.window as unknown as Record<string,unknown>)[name],writable:true,configurable:true});
+  Object.assign(dom.window.HTMLDialogElement.prototype,{showModal(){this.setAttribute('open','');this.focus();},close(){this.removeAttribute('open');}});
   const container=dom.window.document.querySelector('main')!;
   act(()=>{ReactDOM.render(React.createElement(CopilotLauncher,{config:{agentUrl:''},siteUrl:site}),container);});
   const trigger=container.querySelector('button')!;
   act(()=>{Simulate.click(trigger);});
-  assert.match(container.textContent||'',/Authenticated chat is not configured/);
+  assert.match(dom.window.document.body.textContent||'',/Authenticated chat is not configured/);
   assert.doesNotMatch(container.textContent||'',/Configure agent/);
-  const panel=container.querySelector('[role=dialog]')!;
+  const panel=dom.window.document.querySelector('dialog')!;
   assert.equal(dom.window.document.activeElement,panel);
   act(()=>{Simulate.keyDown(panel,{key:'Escape'});});
-  assert.equal(container.querySelector('[role=dialog]'),null);
+  assert.equal(dom.window.document.querySelector('dialog'),null);
   assert.equal(dom.window.document.activeElement,trigger);
   act(()=>{ReactDOM.render(React.createElement(CopilotLauncher,{config:{agentUrl:'https://m365copilot.com/agent'},siteUrl:site}),container);Simulate.click(trigger);});
-  assert.equal(container.querySelector('a'),null);assert.ok(container.querySelector('textarea'));
+  assert.equal(container.querySelector('a'),null);assert.ok(dom.window.document.querySelector('textarea'));
   act(()=>{ReactDOM.unmountComponentAtNode(container);});dom.window.close();
 });
 
