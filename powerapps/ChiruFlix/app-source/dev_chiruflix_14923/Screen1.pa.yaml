@@ -1,0 +1,976 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen1:
+    Properties:
+      Fill: '=ColorValue("#101014")   '
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(varShowHeroVideo, false);
+
+        Reset(NFHeroDelayTimer);
+        Reset(NFHeroPreviewTimer);
+    Children:
+      - ScreenContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+            - MainContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+            - FooterContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+      - NFExperience:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ColorValue("#111116")
+            Height: =Parent.Height
+            Width: =Parent.Width
+          Children:
+            - NFScroll:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =ColorValue("#111116")
+                  Height: =Parent.Height-Self.Y
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  Width: =Parent.Width
+                  Y: =NFHeader.Height
+                Children:
+                  - NFContent:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorValue("#111116")
+                        FillPortions: =0
+                        Height: =NFRow2.Y+NFRow2.Height+76
+                        LayoutMinHeight: =0
+                        Width: =Parent.Width
+                      Children:
+                        - NFHero:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =ColorValue("#20222B")
+                              Height: =If(Parent.Width<600,440,Min(720,Max(400,Self.Width*0.47)))
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              Width: =Parent.Width-40
+                              X: =20
+                              Y: =12
+                            Children:
+                              - NFHeroPreviewTimer:
+                                  Control: Timer@2.1.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 120, 212, 1)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    DisabledBorderColor: =RGBA(242, 242, 241, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    Duration: =15000
+                                    Fill: =RGBA(0, 120, 212, 1)
+                                    Font: =Font.'Segoe UI'
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnTimerEnd: =Set(varShowHeroVideo, false)
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(16, 110, 190, 1)
+                                    Start: =varShowHeroVideo
+                                    Visible: =false
+                                    X: =60
+                                    Y: =60
+                              - NFHeroDelayTimer:
+                                  Control: Timer@2.1.0
+                                  Properties:
+                                    AutoStart: =true
+                                    BorderColor: =RGBA(0, 120, 212, 1)
+                                    BorderStyle: =BorderStyle.None
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    DisabledBorderColor: =RGBA(242, 242, 241, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    Duration: =3000
+                                    Fill: =RGBA(0, 120, 212, 1)
+                                    Font: =Font.'Segoe UI'
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnTimerEnd: =Set(varShowHeroVideo, true)
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(16, 110, 190, 1)
+                                    Visible: =false
+                                    X: =40
+                                    Y: =40
+                              - NFHeroImage:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    AccessibleLabel: ="Boss Party featured artwork"
+                                    Height: =Parent.Height
+                                    Image: |-
+                                      =Substitute(
+                                          LookUp(
+                                              colChiruFlixCatalog,
+                                              Title = "Boss Party",
+                                              ThumbnailURL
+                                          ),
+                                          "hqdefault.jpg",
+                                          "maxresdefault.jpg"
+                                      )
+                                    ImagePosition: =ImagePosition.Fill
+                                    RadiusBottomLeft: =24
+                                    RadiusBottomRight: =24
+                                    RadiusTopLeft: =24
+                                    RadiusTopRight: =24
+                                    Width: =Parent.Width
+                              - NFHeroShade:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    Height: =Parent.Height
+                                    Image: |-
+                                      ="data:image/svg+xml;utf8," &
+                                      EncodeUrl(
+                                          "<svg xmlns='http://www.w3.org/2000/svg'
+                                              width='3840'
+                                              height='2160'
+                                              viewBox='0 0 3840 2160'
+                                              preserveAspectRatio='none'>
+
+                                              <defs>
+                                                  <linearGradient id='g'
+                                                      x1='0%' y1='0%'
+                                                      x2='100%' y2='0%'>
+
+                                                      <stop offset='0%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0.75'/>
+
+                                                      <stop offset='35%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0.30'/>
+
+                                                      <stop offset='65%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0.05'/>
+
+                                                      <stop offset='100%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0'/>
+
+                                                  </linearGradient>
+
+                                                  <linearGradient id='b'
+                                                      x1='0%' y1='0%'
+                                                      x2='0%' y2='100%'>
+
+                                                      <stop offset='45%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0'/>
+
+                                                      <stop offset='100%'
+                                                          stop-color='#080910'
+                                                          stop-opacity='0.65'/>
+
+                                                  </linearGradient>
+                                              </defs>
+
+                                              <rect width='100%' height='100%'
+                                                  fill='url(#g)'/>
+
+                                              <rect width='100%' height='100%'
+                                                  fill='url(#b)'/>
+
+                                          </svg>"
+                                      )
+                                    ImagePosition: =ImagePosition.Stretch
+                                    Width: =Parent.Width
+                              - NFHeroEyebrow:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F3B3B9")
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =32
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =11
+                                    Text: ="CHIRUFLIX  /  MEGASTAR SPECIAL"
+                                    Width: =Parent.Width-70
+                                    X: =If(Parent.Width<600,22,42)
+                                    Y: =Parent.Height-250
+                              - NFHeroTitle:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F7F7FA")
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =82
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =36
+                                    Text: =LookUp(colChiruFlixCatalog, Title = "Boss Party").Title
+                                    Width: =Parent.Width-70
+                                    X: =If(Parent.Width<600,22,42)
+                                    Y: =Parent.Height-210
+                              - NFHeroMeta:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F7F7FA")
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =38
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Text: |-
+                                      =With({featured: LookUp(colChiruFlixCatalog, Title = "Boss Party")}, featured.Movie & " • " & featured.Category)
+                                    Width: =Parent.Width-60
+                                    X: =If(Parent.Width<600,22,42)
+                                    Y: =Parent.Height-126
+                              - NFHeroPlay:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderThickness: =0
+                                    Color: =ColorValue("#101014")
+                                    Fill: =ColorValue("#F7F7FA")
+                                    Height: =48
+                                    HoverFill: =ColorValue("#DDDDDD")
+                                    OnSelect: =Set(nfSelected,LookUp(colChiruFlixCatalog,Title="Boss Party")); Set(nfWatching,true)
+                                    RadiusBottomLeft: =24
+                                    RadiusBottomRight: =24
+                                    RadiusTopLeft: =24
+                                    RadiusTopRight: =24
+                                    Size: =16
+                                    Text: ="▶  Play"
+                                    Width: =125
+                                    X: =If(Parent.Width<600,22,42)
+                                    Y: =Parent.Height-72
+                              - NFHeroInfo:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderThickness: =0
+                                    Color: =ColorValue("#F7F7FA")
+                                    Fill: =RGBA(105,105,115,0.75)
+                                    Height: =48
+                                    HoverFill: =ColorValue("#555560")
+                                    OnSelect: =Set(nfSelected,LookUp(colChiruFlixCatalog,Title="Boss Party")); Set(nfInfo,true)
+                                    RadiusBottomLeft: =24
+                                    RadiusBottomRight: =24
+                                    RadiusTopLeft: =24
+                                    RadiusTopRight: =24
+                                    Size: =14
+                                    Text: ="ⓘ  More Info"
+                                    Width: =150
+                                    X: =If(Parent.Width<600,157,182)
+                                    Y: =Parent.Height-72
+                              - NFHeroVideo:
+                                  Control: Video@2.4.2
+                                  Properties:
+                                    AutoStart: =true
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    Fill: =RGBA(0, 0, 0, 0)
+                                    Height: =NFHeroImage.Height
+                                    Media: |-
+                                      =LookUp(
+                                          colChiruFlixCatalog,
+                                          Title = "Boss Party",
+                                          ThumbnailURL
+                                      )
+                                    OnEnd: =Set(varShowHeroVideo, false)
+                                    Reset: =!varShowHeroVideo
+                                    Start: =varShowHeroVideo
+                                    Visible: =varShowHeroVideo
+                                    Width: =NFHeroImage.Width
+                                    X: =NFHeroImage.X
+                                    Y: =NFHeroImage.Y
+                        - NFRow0:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =If(IsBlank(nfCategory) || nfCategory="Movies",276,0)
+                              Visible: =Self.Height>0
+                              Width: =Parent.Width-40
+                              X: =20
+                              Y: =NFHero.Y+NFHero.Height+26
+                            Children:
+                              - NFRow0Heading:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F7F7FA")
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =38
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =20
+                                    Text: ="Chiranjeevi movies"
+                                    Width: =Parent.Width
+                              - NFRow0Gallery:
+                                  Control: Gallery@2.15.0
+                                  Variant: Horizontal
+                                  Properties:
+                                    AccessibleLabel: ="Chiranjeevi movies carousel"
+                                    BorderStyle: =BorderStyle.None
+                                    Height: =216
+                                    Items: =Filter(colChiruFlixCatalog,Category="Movies" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
+                                    NavigationStep: =2
+                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
+                                    ShowNavigation: =true
+                                    ShowScrollbar: =false
+                                    TemplatePadding: =10
+                                    TemplateSize: =If(App.Width<600,240,300)
+                                    Width: =Parent.Width
+                                    Y: =46
+                                  Children:
+                                    - NFRow0Image:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          AccessibleLabel: ="Play " & ThisItem.Title
+                                          Height: =156
+                                          Image: =ThisItem.ThumbnailURL
+                                          ImagePosition: =ImagePosition.Fill
+                                          OnSelect: =Select(Parent)
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          Width: =Parent.TemplateWidth
+                                    - NFRow0Title:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =ColorValue("#F7F7FA")
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =30
+                                          OnSelect: =Select(Parent)
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          Size: =12
+                                          Text: =ThisItem.Title
+                                          Width: =Parent.TemplateWidth
+                                          Y: =160
+                                    - NFRow0Meta:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =ColorValue("#B8B8C4")
+                                          Height: =22
+                                          OnSelect: =Select(Parent)
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          Size: =10
+                                          Text: =If(Lower(Trim(ThisItem.Movie)) <> Lower(Trim(ThisItem.Title)), ThisItem.Movie, "")
+                                          Width: =Parent.TemplateWidth
+                                          Y: =192
+                              - NFRow0Empty:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#B8B8C4")
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =12
+                                    Text: ="No matching titles. Try another search."
+                                    Visible: =CountRows(NFRow0Gallery.AllItems)=0
+                                    Width: =Parent.Width
+                                    Y: =80
+                        - NFRow1:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =If(IsBlank(nfCategory) || nfCategory="Video Songs",276,0)
+                              Visible: =Self.Height>0
+                              Width: =Parent.Width-40
+                              X: =20
+                              Y: =NFRow0.Y+NFRow0.Height
+                            Children:
+                              - NFRow1Heading:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F7F7FA")
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =38
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =20
+                                    Text: ="Iconic video songs"
+                                    Width: =Parent.Width
+                              - NFRow1Gallery:
+                                  Control: Gallery@2.15.0
+                                  Variant: Horizontal
+                                  Properties:
+                                    AccessibleLabel: ="Iconic video songs carousel"
+                                    BorderStyle: =BorderStyle.None
+                                    Height: =250
+                                    Items: =Filter(colChiruFlixCatalog,Category="Video Songs" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
+                                    NavigationStep: =2
+                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
+                                    ShowNavigation: =true
+                                    ShowScrollbar: =false
+                                    TemplatePadding: =10
+                                    TemplateSize: =If(App.Width<600,240,300)
+                                    Width: =Parent.Width
+                                    Y: =46
+                                  Children:
+                                    - NFRow1Image:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          AccessibleLabel: ="Play " & ThisItem.Title
+                                          Height: =156
+                                          Image: =ThisItem.ThumbnailURL
+                                          ImagePosition: =ImagePosition.Fill
+                                          OnSelect: =Select(Parent)
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          Width: =Parent.TemplateWidth
+                                    - NFRow1Title:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =ColorValue("#F7F7FA")
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =30
+                                          OnSelect: =Select(Parent)
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          Size: =12
+                                          Text: =ThisItem.Title
+                                          Width: =Parent.TemplateWidth
+                                          Y: =160
+                              - NFRow1Empty:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#B8B8C4")
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =12
+                                    Text: ="No matching titles. Try another search."
+                                    Visible: =CountRows(NFRow1Gallery.AllItems)=0
+                                    Width: =Parent.Width
+                                    Y: =80
+                        - NFRow2:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =If(IsBlank(nfCategory) || nfCategory="Comedy",276,0)
+                              Visible: =Self.Height>0
+                              Width: =Parent.Width-40
+                              X: =20
+                              Y: =NFRow1.Y+NFRow1.Height
+                            Children:
+                              - NFRow2Heading:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#F7F7FA")
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =38
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =20
+                                    Text: ="Comedy favourites"
+                                    Width: =Parent.Width
+                              - NFRow2Gallery:
+                                  Control: Gallery@2.15.0
+                                  Variant: Horizontal
+                                  Properties:
+                                    AccessibleLabel: ="Comedy favourites carousel"
+                                    BorderStyle: =BorderStyle.None
+                                    Height: =220
+                                    Items: =Filter(colChiruFlixCatalog,Category="Comedy" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
+                                    NavigationStep: =2
+                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
+                                    ShowNavigation: =true
+                                    ShowScrollbar: =false
+                                    TemplatePadding: =10
+                                    TemplateSize: =If(App.Width<600,240,300)
+                                    Width: =Parent.Width
+                                    Y: =50
+                                  Children:
+                                    - NFRow2Image:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          AccessibleLabel: ="Play " & ThisItem.Title
+                                          Height: =156
+                                          Image: =ThisItem.ThumbnailURL
+                                          ImagePosition: =ImagePosition.Fill
+                                          OnSelect: =Select(Parent)
+                                          RadiusBottomLeft: =12
+                                          RadiusBottomRight: =12
+                                          RadiusTopLeft: =12
+                                          RadiusTopRight: =12
+                                          Width: =Parent.TemplateWidth
+                                    - NFRow2Title:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =ColorValue("#F7F7FA")
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =30
+                                          OnSelect: =Select(Parent)
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          Size: =12
+                                          Text: =ThisItem.Title
+                                          Width: =Parent.TemplateWidth
+                                          Y: =160
+                              - NFRow2Empty:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =ColorValue("#B8B8C4")
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    Size: =12
+                                    Text: ="No matching titles. Try another search."
+                                    Visible: =CountRows(NFRow2Gallery.AllItems)=0
+                                    Width: =Parent.Width
+                                    Y: =80
+                        - NFFooter:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =ColorValue("#B8B8C4")
+                              Height: =32
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =10
+                              Text: ="CHIRUFLIX  •  The Megastar collection"
+                              Width: =Parent.Width-200
+                              X: =20
+                              Y: =2000
+                        - NFManage:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =ColorValue("#F7F7FA")
+                              Fill: =ColorValue("#2B2B35")
+                              Height: =34
+                              HoverFill: =ColorValue("#555560")
+                              OnSelect: =Launch("https://devstories.sharepoint.com/sites/metrics/Lists/ChiruFlixCatalog/AllItems.aspx")
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              Size: =10
+                              Text: ="Catalog"
+                              Width: =120
+                              X: =Parent.Width-140
+                              Y: =1600
+            - NFHeader:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =ColorValue("#241316")
+                  Height: =If(Parent.Width<1200,140,88)
+                  Width: =Parent.Width
+                Children:
+                  - NFLogo:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#E50924")
+                        FontWeight: =FontWeight.Bold
+                        Height: =48
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =25
+                        Text: ="CHIRUFLIX"
+                        Width: =190
+                        X: =20
+                        Y: =15
+                  - NFDevName:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#F7F7FA")
+                        FontWeight: =FontWeight.Semibold
+                        Height: =46
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =11
+                        Text: |-
+                          ="Developer: Mahesh"
+                        Visible: =false
+                        Width: =165
+                        X: =Parent.Width-337
+                        Y: =16
+                  - NFUserPhoto:
+                      Control: Image@2.2.3
+                      Properties:
+                        AccessibleLabel: ="Signed in as " & User().FullName
+                        Fill: =ColorValue("#3367AD")
+                        Height: =40
+                        Image: =User().Image
+                        ImagePosition: =ImagePosition.Fill
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Width: =40
+                        X: =Parent.Width-If(Parent.Width<600,55,156)
+                        Y: =20
+                  - NFUserName:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#F7F7FA")
+                        FontWeight: =FontWeight.Semibold
+                        Height: =46
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =11
+                        Text: =User().FullName
+                        Visible: =Parent.Width>=600
+                        Width: =90
+                        X: =Parent.Width-106
+                        Y: =16
+                  - NFNavHome:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =If(Coalesce(nfCategory,"")="",ColorValue("#555960"),RGBA(0,0,0,0))
+                        Height: =36
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfCategory,"")
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =11
+                        Text: ="Home"
+                        Visible: =!Coalesce(nfSearchOpen,false)
+                        Width: =If(Parent.Width<600,(Parent.Width-106)/4,86)
+                        X: =If(Parent.Width<1200,20,220)+0*If(Parent.Width<600,(Parent.Width-90)/4,92)
+                        Y: =If(Parent.Width<1200,88,24)
+                  - NFNavMovies:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =If(Coalesce(nfCategory,"")="Movies",ColorValue("#555960"),RGBA(0,0,0,0))
+                        Height: =36
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfCategory,"Movies")
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =11
+                        Text: ="Movies"
+                        Visible: =!Coalesce(nfSearchOpen,false)
+                        Width: =If(Parent.Width<600,(Parent.Width-106)/4,86)
+                        X: =If(Parent.Width<1200,20,220)+1*If(Parent.Width<600,(Parent.Width-90)/4,92)
+                        Y: =If(Parent.Width<1200,88,24)
+                  - NFNavSongs:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =If(Coalesce(nfCategory,"")="Video Songs",ColorValue("#555960"),RGBA(0,0,0,0))
+                        Height: =36
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfCategory,"Video Songs")
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =11
+                        Text: ="Songs"
+                        Visible: =!Coalesce(nfSearchOpen,false)
+                        Width: =If(Parent.Width<600,(Parent.Width-106)/4,86)
+                        X: =If(Parent.Width<1200,20,220)+2*If(Parent.Width<600,(Parent.Width-90)/4,92)
+                        Y: =If(Parent.Width<1200,88,24)
+                  - NFNavComedy:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =If(Coalesce(nfCategory,"")="Comedy",ColorValue("#555960"),RGBA(0,0,0,0))
+                        Height: =36
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfCategory,"Comedy")
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =11
+                        Text: ="Comedy"
+                        Visible: =!Coalesce(nfSearchOpen,false)
+                        Width: =If(Parent.Width<600,(Parent.Width-106)/4,86)
+                        X: =If(Parent.Width<1200,20,220)+3*If(Parent.Width<600,(Parent.Width-90)/4,92)
+                        Y: =If(Parent.Width<1200,88,24)
+                  - NFSearchToggle:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =RGBA(0,0,0,0)
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfSearchOpen,!Coalesce(nfSearchOpen,false)); Reset(NFSearch)
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =26
+                        Text: =If(Coalesce(nfSearchOpen,false),"×","⌕")
+                        Tooltip: ="Search titles"
+                        Width: =44
+                        X: =If(Parent.Width<1200,Parent.Width-64,Parent.Width-220)
+                        Y: =If(Parent.Width<1200,86,22)
+                  - NFSearch:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AccessibleLabel: ="Search ChiruFlix"
+                        BorderColor: =ColorValue("#FFFFFF")
+                        Color: =ColorValue("#F7F7FA")
+                        Default: =""
+                        DelayOutput: =true
+                        Fill: =ColorValue("#111217")
+                        HintText: ="Titles, movies, songs"
+                        Size: =12
+                        Visible: =Coalesce(nfSearchOpen,false)
+                        Width: =If(Parent.Width<1200,Parent.Width-100,Parent.Width-688)
+                        X: =If(Parent.Width<1200,20,220)
+                        Y: =If(Parent.Width<1200,86,22)
+            - NFWatch:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =ColorValue("#09090E")
+                  Height: =Parent.Height
+                  PaddingTop: =10
+                  Visible: =Coalesce(nfWatching,false)
+                  Width: =Parent.Width
+                Children:
+                  - NFBack:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderThickness: =0
+                        Color: =ColorValue("#F7F7FA")
+                        Fill: =ColorValue("#292932")
+                        HoverFill: =ColorValue("#555560")
+                        OnSelect: =Set(nfWatching,false); Reset(NFVideo)
+                        RadiusBottomLeft: =24
+                        RadiusBottomRight: =24
+                        RadiusTopLeft: =24
+                        RadiusTopRight: =24
+                        Size: =12
+                        Text: ="‹  Back"
+                        Width: =110
+                        X: =20
+                        Y: =16
+                  - NFNowTitle:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#F7F7FA")
+                        FontWeight: =FontWeight.Semibold
+                        Height: =48
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =22
+                        Text: =nfSelected.Title
+                        Width: =Parent.Width-40
+                        X: =20
+                        Y: =74
+                  - NFNowMeta:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#B8B8C4")
+                        Height: =32
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =12
+                        Text: =nfSelected.Movie & "  •  " & nfSelected.Category
+                        Width: =Parent.Width-40
+                        X: =20
+                        Y: =124
+                  - NFVideo:
+                      Control: Video@2.4.2
+                      Properties:
+                        AccessibleLabel: =nfSelected.Title
+                        Fill: =ColorValue("#000000")
+                        Height: =Min(Self.Width*9/16,Max(120,Parent.Height-240))
+                        Media: =If(Coalesce(nfWatching,false),nfSelected.YouTubeURL,"")
+                        Width: =Min(1400,Parent.Width-40)
+                        X: =(Parent.Width-Self.Width)/2
+                        Y: =170
+                  - NFPlayNote:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =ColorValue("#B8B8C4")
+                        Height: =44
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Size: =10
+                        Text: ="Press play to watch. Video availability is controlled by the owner."
+                        Width: =Parent.Width-40
+                        X: =20
+                        Y: =NFVideo.Y+NFVideo.Height+10
+            - NFInfo:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =RGBA(0,0,0,0.94)
+                  Height: =Parent.Height
+                  Visible: =Coalesce(nfInfo,false)
+                  Width: =Parent.Width
+                Children:
+                  - NFInfoCard:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =ColorValue("#202029")
+                        Height: =Min(540,Parent.Height-24)
+                        RadiusBottomLeft: =20
+                        RadiusBottomRight: =20
+                        RadiusTopLeft: =20
+                        RadiusTopRight: =20
+                        Width: =Min(660,Parent.Width-32)
+                        X: =(Parent.Width-Self.Width)/2
+                        Y: =Max(12,(Parent.Height-Self.Height)/2)
+                      Children:
+                        - NFInfoImage:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =Parent.Height*0.43
+                              Image: =nfSelected.ThumbnailURL
+                              Width: =Parent.Width
+                        - NFInfoClose:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =ColorValue("#F7F7FA")
+                              Fill: =ColorValue("#111116")
+                              HoverFill: =ColorValue("#555560")
+                              OnSelect: =Set(nfInfo,false)
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              Size: =20
+                              Text: ="×"
+                              Width: =40
+                              X: =Parent.Width-54
+                              Y: =12
+                        - NFInfoTitle:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =ColorValue("#F7F7FA")
+                              FontWeight: =FontWeight.Bold
+                              Height: =60
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =24
+                              Text: =nfSelected.Title
+                              Width: =Parent.Width-48
+                              X: =24
+                              Y: =Parent.Height*0.45
+                        - NFInfoMeta:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =ColorValue("#B8B8C4")
+                              Height: =72
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              Size: =12
+                              Text: =nfSelected.Movie & Char(10) & nfSelected.Category & "  •  " & nfSelected.Channel
+                              Width: =Parent.Width-48
+                              X: =24
+                              Y: =Parent.Height*0.45+64
+                        - NFInfoPlay:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderThickness: =0
+                              Color: =ColorValue("#111116")
+                              Fill: =ColorValue("#F7F7FA")
+                              Height: =44
+                              HoverFill: =ColorValue("#555560")
+                              OnSelect: =Set(nfInfo,false); Set(nfWatching,true)
+                              RadiusBottomLeft: =24
+                              RadiusBottomRight: =24
+                              RadiusTopLeft: =24
+                              RadiusTopRight: =24
+                              Size: =12
+                              Text: ="▶  Play"
+                              Width: =140
+                              X: =24
+                              Y: =Parent.Height-66
