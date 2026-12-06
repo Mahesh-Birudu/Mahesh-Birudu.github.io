@@ -1,3 +1,5 @@
 # Public visual walkthroughs
 
-The two captioned MP4s were assembled from captures of the current production React components running with fictional demo providers. Each scene demonstrates a real UI state: navigation, owner configuration, stock history, filters, chip removal, keyword search and profile slide-out. They are visual highlights rather than a continuous screen recording. No employee data, tenant sign-in or live stock feed is included. WebVTT tracks describe the scenes.
+Refreshed on 6 December 2026 from the published release demo. The 32-second intranet and 16-second people-directory MP4s are visual highlights assembled from real UI captures, not continuous screen recordings. They show the current branded home, search center, compact filter flyout, applied selection, profile drawer, market snapshot and redesigned assistant. The profile-card video uses the same current people-directory scenes.
+
+All people and market values are fictional. Assistant replies are labelled scripted samples. No tenant sign-in or employee information is included. English WebVTT tracks describe each scene.
