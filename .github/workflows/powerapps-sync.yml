@@ -38,7 +38,7 @@ jobs:
           $url = $env:PP_URL.Trim().TrimEnd('/')
 
           if ($url -ne "https://org4275448f.crm8.dynamics.com") {
-            throw "PP_ENVIRONMENT_URL is incorrect. Check GitHub Secrets."
+            throw "PP_ENVIRONMENT_URL is incorrect."
           }
 
           $body = @{
@@ -87,6 +87,100 @@ jobs:
           solution-type: Unmanaged
           overwrite-files: true
 
+      - name: Extract Canvas App YAML Source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $canvasFolder = "powerapps/ChiruFlix/src/CanvasApps"
+          $sourceFolder = "powerapps/ChiruFlix/app-source"
+
+          $apps = @(Get-ChildItem `
+            -Path $canvasFolder `
+            -Filter "*.msapp" `
+            -File -Recurse)
+
+          if ($apps.Count -eq 0) {
+            throw "No Canvas application packages found."
+          }
+
+          $staging = Join-Path $env:RUNNER_TEMP "canvas-source"
+
+          New-Item -ItemType Directory `
+            -Path $staging -Force | Out-Null
+
+          foreach ($app in $apps) {
+
+            $appName = $app.BaseName -replace '_DocumentUri$', ''
+
+            Write-Host "Extracting $appName"
+
+            $tempFolder = Join-Path `
+              $env:RUNNER_TEMP `
+              ([guid]::NewGuid().ToString())
+
+            $zipFile = "$tempFolder.zip"
+
+            Copy-Item $app.FullName $zipFile
+
+            Expand-Archive `
+              -Path $zipFile `
+              -DestinationPath $tempFolder `
+              -Force
+
+            $srcPath = Join-Path $tempFolder "Src"
+
+            if (!(Test-Path $srcPath)) {
+              throw "Src directory not found in $appName"
+            }
+
+            $yamlFiles = @(Get-ChildItem `
+              -Path $srcPath `
+              -Filter "*.pa.yaml" `
+              -File -Recurse)
+
+            if ($yamlFiles.Count -eq 0) {
+              throw "No .pa.yaml files found in $appName"
+            }
+
+            $destination = Join-Path $staging $appName
+
+            foreach ($file in $yamlFiles) {
+
+              $relativePath = [System.IO.Path]::GetRelativePath(
+                $srcPath,
+                $file.FullName
+              )
+
+              $target = Join-Path $destination $relativePath
+
+              New-Item `
+                -ItemType Directory `
+                -Path (Split-Path $target -Parent) `
+                -Force | Out-Null
+
+              Copy-Item $file.FullName $target -Force
+
+              Write-Host "Extracted: $relativePath"
+            }
+
+            Remove-Item $tempFolder -Recurse -Force
+            Remove-Item $zipFile -Force
+          }
+
+          if (Test-Path $sourceFolder) {
+            Remove-Item $sourceFolder -Recurse -Force
+          }
+
+          New-Item -ItemType Directory `
+            -Path $sourceFolder -Force | Out-Null
+
+          Copy-Item "$staging/*" `
+            -Destination $sourceFolder `
+            -Recurse -Force
+
+          Write-Host "Canvas App YAML extraction completed"
+
       - name: Commit and Push Changes
         shell: pwsh
         run: |
@@ -94,10 +188,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -- powerapps/ChiruFlix/src
+          git add -- powerapps/ChiruFlix/app-source
 
-          if (git status --porcelain -- powerapps/ChiruFlix/src) {
-            git commit -m "Auto sync ChiruFlix Power Apps solution"
+          if (git status --porcelain -- powerapps/ChiruFlix) {
+            git commit -m "Auto sync ChiruFlix solution and YAML source"
+
+            if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+            }
+
             git push origin main
+
+            if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+            }
           } else {
             Write-Host "No changes detected"
           }
