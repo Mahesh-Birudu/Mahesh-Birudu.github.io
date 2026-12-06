@@ -1,0 +1,455 @@
+.chiruflix-carousel {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  color: #f7f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.chiruflix-carousel__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.chiruflix-carousel__scroller {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  outline: none;
+  touch-action: pan-x pan-y;
+}
+
+.chiruflix-carousel__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.chiruflix-carousel__scroller:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.chiruflix-carousel__track {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: max-content;
+  padding: 18px 48px;
+}
+
+.chiruflix-carousel__card {
+  position: relative;
+  z-index: 0;
+  flex: 0 0 clamp(200px, 22vw, 280px);
+  overflow: visible;
+  border-radius: 12px;
+  background: #17181e;
+  scroll-snap-align: start;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.chiruflix-carousel__card--expanded {
+  z-index: 3;
+  transform: scale(1.04);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+
+.chiruflix-carousel__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101116;
+  border-radius: 12px;
+}
+
+.chiruflix-carousel__media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 220ms ease;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__media {
+  overflow: visible;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__media > img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  height: 200px;
+  border-radius: 12px;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__media > img {
+  opacity: 0.36;
+}
+
+.chiruflix-carousel__no-art {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #b8b8c4;
+  background: linear-gradient(135deg, #242631, #111217);
+  font-size: 13px;
+}
+
+.chiruflix-carousel__preview {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #101116;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__preview {
+  inset: 0 auto auto 0;
+  height: 200px;
+}
+
+.chiruflix-video-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #101116;
+}
+
+.chiruflix-video-player__thumbnail,
+.chiruflix-video-player__player-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chiruflix-video-player__thumbnail {
+  z-index: 1;
+  object-fit: cover;
+  transition: opacity 320ms ease;
+}
+
+.chiruflix-video-player__player-host {
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.chiruflix-video-player--playing .chiruflix-video-player__thumbnail {
+  opacity: 0.18;
+}
+
+.chiruflix-video-player--playing .chiruflix-video-player__player-host {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chiruflix-video-player__player-host iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.chiruflix-video-player__gradient {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 8, 14, 0.18), transparent 58%),
+    linear-gradient(0deg, rgba(6, 8, 14, 0.22), transparent 42%);
+}
+
+.chiruflix-video-player__consent {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: rgba(5, 6, 10, 0.55);
+}
+
+.chiruflix-video-player__consent-card {
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.96);
+  font: 11px/1.35 Arial, Helvetica, sans-serif;
+}
+
+.chiruflix-video-player__consent-card h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.chiruflix-video-player__consent-card p {
+  margin: 0 0 7px;
+}
+
+.chiruflix-video-player__policy-links,
+.chiruflix-video-player__policy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chiruflix-video-player__policy-links a,
+.chiruflix-video-player__policy-footer a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.chiruflix-video-player__consent-label {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.chiruflix-video-player__consent-button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #e50914;
+  font: inherit;
+  font-weight: 700;
+}
+
+.chiruflix-video-player__policy-footer {
+  position: absolute;
+  z-index: 4;
+  bottom: 5px;
+  left: 7px;
+  color: #fff;
+  font: 9px/1 Arial, Helvetica, sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+.chiruflix-video-player__mute-button {
+  position: absolute;
+  z-index: 5;
+  right: 8px;
+  bottom: 46px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.78);
+  cursor: pointer;
+}
+
+.chiruflix-video-player__mute-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.chiruflix-video-player__mute-button:disabled {
+  opacity: 0.72;
+}
+
+.chiruflix-carousel__arrow {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: grid;
+  width: 48px;
+  height: 76px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.chiruflix-carousel__arrow:hover {
+  background-color: rgba(0, 0, 0, 0.88);
+}
+
+.chiruflix-carousel__arrow--previous {
+  left: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.28));
+}
+
+.chiruflix-carousel__arrow--next {
+  right: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.28));
+}
+
+.chiruflix-carousel__arrow svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.chiruflix-carousel__details {
+  min-height: 54px;
+  padding: 8px 10px 10px;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__details {
+  position: absolute;
+  z-index: 4;
+  top: 130px;
+  right: 0;
+  left: 0;
+  min-height: 70px;
+  padding-top: 24px;
+  background: linear-gradient(180deg, rgba(23, 24, 30, 0), #17181e 35%);
+}
+
+.chiruflix-carousel__details h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chiruflix-carousel__details p {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: #b8b8c4;
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chiruflix-carousel__play,
+.chiruflix-carousel__touch-preview {
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #e50914;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chiruflix-carousel__play {
+  min-height: 30px;
+  margin-top: 8px;
+  padding: 5px 12px;
+}
+
+.chiruflix-carousel__card--expanded .chiruflix-carousel__play {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  min-height: 28px;
+  margin: 0;
+}
+
+.chiruflix-carousel__play:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chiruflix-carousel__touch-preview {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 8px;
+  display: block;
+  min-height: 32px;
+  padding: 6px 10px;
+  background: rgba(15, 16, 20, 0.82);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.chiruflix-carousel__card:focus-within .chiruflix-carousel__touch-preview {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chiruflix-carousel__touch-preview:focus-visible,
+.chiruflix-carousel__play:focus-visible,
+.chiruflix-carousel__arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.chiruflix-carousel__error {
+  padding: 12px;
+  border: 1px solid rgba(255, 110, 110, 0.65);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(70, 10, 10, 0.8);
+  font-size: 13px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .chiruflix-carousel__touch-preview {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .chiruflix-carousel__card--expanded {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .chiruflix-carousel__track {
+    gap: 12px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .chiruflix-carousel__card {
+    flex-basis: max(200px, min(74vw, 240px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chiruflix-carousel__scroller {
+    scroll-behavior: auto;
+  }
+
+  .chiruflix-carousel__card,
+  .chiruflix-carousel__media > img,
+  .chiruflix-carousel__arrow {
+    transition: none;
+  }
+}

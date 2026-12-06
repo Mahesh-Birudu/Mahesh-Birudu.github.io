@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChiruFlix hosted player local protocol test</title>
+    <style>
+      body { margin: 0; padding: 16px; color: #fff; background: #17181d; font: 14px Arial, sans-serif; }
+      iframe { display: block; width: min(100%, 800px); height: 450px; border: 1px solid #555; }
+      button { margin: 8px 6px 0 0; padding: 7px 10px; }
+      #events { max-height: 180px; overflow: auto; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Local hosted-player protocol test</h1>
+    <p>Mocks the YouTube API locally; no YouTube player script is loaded.</p>
+    <iframe id="player" src="/projects/chiruflix-player/"></iframe>
+    <p id="last-state">Waiting for the local player</p>
+    <button id="consent" type="button">Accept local test notice</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="resume" type="button">Resume</button>
+    <button id="buffer" type="button">Simulate buffering</button>
+    <button id="mute" type="button">Toggle mute</button>
+    <button id="bad-nonce" type="button">Send bad nonce</button>
+    <button id="error" type="button">Simulate embed error</button>
+    <button id="stop" type="button">Stop</button>
+    <pre id="events" aria-live="polite"></pre>
+    <script>
+      (() => {
+        const protocol = "chiruflix.player.v1";
+        const frame = document.getElementById("player");
+        const nonce = "0123456789abcdef0123456789abcdef";
+        const events = document.getElementById("events");
+        const lastState = document.getElementById("last-state");
+        let initialized = false;
+
+        class MockPlayer {
+          constructor(mount, options) {
+            this.options = options;
+            this.muted = false;
+            this.destroyed = false;
+            this.iframe = document.createElement("iframe");
+            this.iframe.title = "Local mocked YouTube frame";
+            mount.appendChild(this.iframe);
+            window.mockPlayer = this;
+            setTimeout(() => options.events.onReady({ target: this }), 10);
+          }
+          mute() { this.muted = true; }
+          unMute() { this.muted = false; }
+          isMuted() { return this.muted; }
+          getIframe() { return this.iframe; }
+          playVideo() { this.emitState(1); }
+          pauseVideo() { this.emitState(2); }
+          stopVideo() {}
+          destroy() {
+            this.destroyed = true;
+            this.iframe.remove();
+          }
+          emitState(data) { this.options.events.onStateChange({ data, target: this }); }
+          fail(code) { this.options.events.onError({ data: code, target: this }); }
+        }
+
+        frame.addEventListener("load", () => {
+          frame.contentWindow.YT = { Player: MockPlayer };
+        });
+
+        function send(type, extra = {}, suppliedNonce = nonce) {
+          frame.contentWindow.postMessage(
+            { protocol, type, nonce: suppliedNonce, ...extra },
+            location.origin
+          );
+        }
+
+        window.addEventListener("message", (event) => {
+          if (event.origin !== location.origin || event.source !== frame.contentWindow) {
+            return;
+          }
+          const message = event.data;
+          if (!message || message.protocol !== protocol) {
+            return;
+          }
+          if (message.type === "hello" && !initialized) {
+            initialized = true;
+            frame.contentWindow.postMessage(
+              {
+                protocol,
+                type: "init",
+                nonce,
+                videoId: "dQw4w9WgXcQ",
+                autoplayDelayMs: 50
+              },
+              location.origin
+            );
+            return;
+          }
+          if (
+            message.type !== "status" ||
+            message.nonce !== nonce ||
+            event.source !== frame.contentWindow
+          ) {
+            return;
+          }
+          lastState.textContent = `${message.playerState}; playing=${message.isPlaying}; muted=${message.isMuted}; ready=${message.isReady}; error=${message.playerError}`;
+          events.textContent += `${JSON.stringify(message)}\n`;
+        });
+
+        document.getElementById("consent").addEventListener("click", () => send("consent"));
+        document.getElementById("pause").addEventListener("click", () => send("pause"));
+        document.getElementById("resume").addEventListener("click", () => send("play"));
+        document.getElementById("mute").addEventListener("click", () => send("toggleMute"));
+        document.getElementById("bad-nonce").addEventListener("click", () => send("stop", {}, "bad"));
+        document.getElementById("stop").addEventListener("click", () => send("stop"));
+        document.getElementById("buffer").addEventListener("click", () => window.mockPlayer?.emitState(3));
+        document.getElementById("error").addEventListener("click", () => window.mockPlayer?.fail(101));
+      })();
+    </script>
+  </body>
+</html>

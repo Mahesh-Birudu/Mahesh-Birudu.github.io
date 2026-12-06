@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ChiruFlixVideoPlayer_DisplayName" xml:space="preserve">
+    <value>ChiruFlix Video Player</value>
+  </data>
+  <data name="ChiruFlixVideoPlayer_Description" xml:space="preserve">
+    <value>Loads a consent-gated YouTube preview through the ChiruFlix hosted player.</value>
+  </data>
+  <data name="VideoUrl_DisplayName" xml:space="preserve">
+    <value>Video URL</value>
+  </data>
+  <data name="VideoUrl_Description" xml:space="preserve">
+    <value>YouTube URL supplied by the app.</value>
+  </data>
+  <data name="ThumbnailUrl_DisplayName" xml:space="preserve">
+    <value>Thumbnail URL</value>
+  </data>
+  <data name="ThumbnailUrl_Description" xml:space="preserve">
+    <value>Featured video thumbnail supplied by the app.</value>
+  </data>
+  <data name="IsActive_DisplayName" xml:space="preserve">
+    <value>Is Active</value>
+  </data>
+  <data name="IsActive_Description" xml:space="preserve">
+    <value>Controls whether the hosted preview session is active.</value>
+  </data>
+  <data name="IsPlaying_DisplayName" xml:space="preserve">
+    <value>Is Playing</value>
+  </data>
+  <data name="IsPlaying_Description" xml:space="preserve">
+    <value>Whether the hosted YouTube preview is currently playing.</value>
+  </data>
+  <data name="IsMuted_DisplayName" xml:space="preserve">
+    <value>Is Muted</value>
+  </data>
+  <data name="IsMuted_Description" xml:space="preserve">
+    <value>Whether the YouTube player is muted.</value>
+  </data>
+  <data name="PlayerState_DisplayName" xml:space="preserve">
+    <value>Player State</value>
+  </data>
+  <data name="PlayerState_Description" xml:space="preserve">
+    <value>Current YouTube player state.</value>
+  </data>
+  <data name="PlayerError_DisplayName" xml:space="preserve">
+    <value>Player Error</value>
+  </data>
+  <data name="PlayerError_Description" xml:space="preserve">
+    <value>Last hosted-player or YouTube playback error.</value>
+  </data>
+  <data name="IsReady_DisplayName" xml:space="preserve">
+    <value>Is Ready</value>
+  </data>
+  <data name="IsReady_Description" xml:space="preserve">
+    <value>Whether the YouTube player is ready.</value>
+  </data>
+</root>

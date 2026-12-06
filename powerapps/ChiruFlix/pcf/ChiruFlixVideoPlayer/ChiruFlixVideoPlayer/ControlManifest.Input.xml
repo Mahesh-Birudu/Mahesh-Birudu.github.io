@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="ChiruFlix" constructor="ChiruFlixVideoPlayer" version="0.1.1" display-name-key="ChiruFlixVideoPlayer_DisplayName" description-key="ChiruFlixVideoPlayer_Description" control-type="standard">
+    <property name="VideoUrl" display-name-key="VideoUrl_DisplayName" description-key="VideoUrl_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ThumbnailUrl" display-name-key="ThumbnailUrl_DisplayName" description-key="ThumbnailUrl_Description" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="IsActive" display-name-key="IsActive_DisplayName" description-key="IsActive_Description" of-type="TwoOptions" usage="input" required="false" />
+    <property name="IsPlaying" display-name-key="IsPlaying_DisplayName" description-key="IsPlaying_Description" of-type="TwoOptions" usage="output" required="false" />
+    <property name="IsMuted" display-name-key="IsMuted_DisplayName" description-key="IsMuted_Description" of-type="TwoOptions" usage="output" required="false" />
+    <property name="PlayerState" display-name-key="PlayerState_DisplayName" description-key="PlayerState_Description" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="PlayerError" display-name-key="PlayerError_DisplayName" description-key="PlayerError_Description" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="IsReady" display-name-key="IsReady_DisplayName" description-key="IsReady_Description" of-type="TwoOptions" usage="output" required="false" />
+    <external-service-usage enabled="true">
+      <domain>mahesh-birudu.github.io</domain>
+      <domain>www.youtube.com</domain>
+    </external-service-usage>
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/ChiruFlixVideoPlayer.css" order="2" />
+      <resx path="strings/ChiruFlixVideoPlayer.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

@@ -1,0 +1,225 @@
+.chiruflix-video-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #101116;
+}
+
+.chiruflix-video-player__thumbnail {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+
+.chiruflix-video-player__player-host {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.chiruflix-video-player--playing .chiruflix-video-player__thumbnail {
+  opacity: 0.18;
+}
+
+.chiruflix-video-player--playing .chiruflix-video-player__player-host {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chiruflix-video-player__player-host iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.chiruflix-video-player__gradient {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 8, 14, 0.22), transparent 58%),
+    linear-gradient(0deg, rgba(6, 8, 14, 0.3), transparent 42%);
+}
+
+.chiruflix-video-player__consent {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5, 6, 10, 0.55);
+}
+
+.chiruflix-video-player__consent-card {
+  width: min(100%, 520px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.96);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  font: 14px/1.5 Arial, Helvetica, sans-serif;
+}
+
+.chiruflix-video-player__consent-card h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.chiruflix-video-player__consent-card p {
+  margin: 0 0 12px;
+}
+
+.chiruflix-video-player__policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chiruflix-video-player__policy-links a,
+.chiruflix-video-player__policy-footer a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chiruflix-video-player__consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.chiruflix-video-player__consent-label input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  accent-color: #e50914;
+}
+
+.chiruflix-video-player__consent-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: #e50914;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chiruflix-video-player__consent-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chiruflix-video-player__consent-button:focus-visible,
+.chiruflix-video-player__consent-label input:focus-visible,
+.chiruflix-video-player__policy-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.chiruflix-video-player__policy-footer {
+  position: absolute;
+  z-index: 4;
+  bottom: 8px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.84);
+  font: 11px/1.2 Arial, Helvetica, sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
+
+.chiruflix-video-player__mute-button {
+  position: absolute;
+  z-index: 5;
+  right: 20px;
+  top: 24px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.72);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.chiruflix-video-player__mute-button:hover:not(:disabled) {
+  border-color: #fff;
+  background: rgba(15, 16, 20, 0.92);
+}
+
+.chiruflix-video-player__mute-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.chiruflix-video-player__mute-button:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.chiruflix-video-player__mute-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 600px) {
+  .chiruflix-video-player {
+    border-radius: 16px;
+  }
+
+  .chiruflix-video-player__consent {
+    padding: 10px;
+  }
+
+  .chiruflix-video-player__consent-card {
+    padding: 14px;
+  }
+
+  .chiruflix-video-player__mute-button {
+    right: 14px;
+    top: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chiruflix-video-player__thumbnail,
+  .chiruflix-video-player__player-host,
+  .chiruflix-video-player__mute-button {
+    transition: none;
+  }
+}

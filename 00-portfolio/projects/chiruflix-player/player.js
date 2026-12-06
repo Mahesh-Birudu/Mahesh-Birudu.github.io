@@ -231,6 +231,8 @@
     let playerState = "idle";
     let delayTimerId;
     let playbackTimer;
+    let playerResizeObserver;
+    let lastPlayerSize;
     let apiAbortController;
 
     function send(session, status) {
@@ -266,7 +268,58 @@
       }
     }
 
+    function disconnectPlayerResizeObserver() {
+      if (playerResizeObserver) {
+        playerResizeObserver.disconnect();
+        playerResizeObserver = undefined;
+      }
+      lastPlayerSize = undefined;
+    }
+
+    function observePlayerResize(session, activePlayer, mount) {
+      const ResizeObserverConstructor = browserWindow.ResizeObserver;
+      if (
+        typeof ResizeObserverConstructor !== "function" ||
+        typeof activePlayer.setSize !== "function"
+      ) {
+        return;
+      }
+
+      lastPlayerSize = {
+        width: mount.clientWidth,
+        height: mount.clientHeight
+      };
+      playerResizeObserver = new ResizeObserverConstructor(() => {
+        if (disposed || session !== activeSession || player !== activePlayer) {
+          return;
+        }
+
+        const width = Math.round(mount.clientWidth);
+        const height = Math.round(mount.clientHeight);
+        if (
+          width < MIN_PLAYER_SIZE ||
+          height < MIN_PLAYER_SIZE ||
+          (lastPlayerSize?.width === width && lastPlayerSize.height === height)
+        ) {
+          return;
+        }
+
+        try {
+          activePlayer.setSize(width, height);
+          lastPlayerSize = { width, height };
+        } catch (error) {
+          reportError(
+            session,
+            error instanceof Error ? error.message : "The YouTube player could not resize.",
+            "error"
+          );
+        }
+      });
+      playerResizeObserver.observe(mount);
+    }
+
     function destroyPlayer() {
+      disconnectPlayerResizeObserver();
       const activePlayer = player;
       player = null;
       playerReady = false;
@@ -339,6 +392,7 @@
     function tryPlay(session) {
       if (
         session !== activeSession ||
+        session.suspended ||
         !session.delayElapsed ||
         !playerReady ||
         !player
@@ -461,6 +515,7 @@
                   try {
                     player.mute();
                     muted = player.isMuted();
+                    observePlayerResize(session, player, mount);
                     const iframe = player.getIframe();
                     iframe.setAttribute(
                       "allow",
@@ -542,17 +597,25 @@
         return;
       }
 
+      session.suspended = false;
       session.delayElapsed = false;
       clearPlaybackTimers();
+      scheduleAutoplay(session, session.autoplayDelayMs);
+      createPlayer(session);
+    }
+
+    function scheduleAutoplay(session, delayMs) {
+      if (delayTimerId !== undefined) {
+        browserWindow.clearTimeout(delayTimerId);
+      }
       delayTimerId = browserWindow.setTimeout(() => {
         delayTimerId = undefined;
-        if (session !== activeSession) {
+        if (session !== activeSession || session.suspended) {
           return;
         }
         session.delayElapsed = true;
         tryPlay(session);
-      }, session.autoplayDelayMs);
-      createPlayer(session);
+      }, delayMs);
     }
 
     function replaceVideo(session, videoId) {
@@ -634,6 +697,7 @@
           videoId: message.videoId,
           autoplayDelayMs: message.autoplayDelayMs,
           delayElapsed: false,
+          suspended: false,
           consented: hasConsent(),
           playerGeneration: undefined
         };
@@ -689,8 +753,17 @@
           }
           break;
         case "play":
+          session.suspended = false;
           try {
-            player?.playVideo();
+            if (session.delayElapsed) {
+              if (playerReady && player) {
+                player.playVideo();
+              } else {
+                tryPlay(session);
+              }
+            } else if (session.consented && delayTimerId === undefined) {
+              scheduleAutoplay(session, session.autoplayDelayMs);
+            }
           } catch (error) {
             reportError(
               session,
@@ -700,6 +773,11 @@
           }
           break;
         case "pause":
+          session.suspended = true;
+          if (delayTimerId !== undefined) {
+            browserWindow.clearTimeout(delayTimerId);
+            delayTimerId = undefined;
+          }
           try {
             player?.pauseVideo();
           } catch (error) {
