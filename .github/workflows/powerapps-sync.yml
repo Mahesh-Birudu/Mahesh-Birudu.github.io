@@ -1,0 +1,68 @@
+name: Power Apps Automatic Sync - ChiruFlix
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: powerapps-sync
+  cancel-in-progress: false
+
+jobs:
+  export-powerapps:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Verify Connection
+        uses: microsoft/powerplatform-actions/who-am-i@v1
+        with:
+          environment-url: ${{ secrets.PP_ENVIRONMENT_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+
+      - name: Export ChiruFlix Solution
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ secrets.PP_ENVIRONMENT_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          solution-name: ChiruFlix
+          solution-output-file: ${{ runner.temp }}/ChiruFlix.zip
+          managed: false
+
+      - name: Unpack ChiruFlix Solution
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: ${{ runner.temp }}/ChiruFlix.zip
+          solution-folder: powerapps/ChiruFlix/src
+          solution-type: Unmanaged
+          overwrite-files: true
+
+      - name: Commit and Push Changes
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- powerapps/ChiruFlix/src
+
+          if (git status --porcelain -- powerapps/ChiruFlix/src) {
+            git commit -m "Auto sync ChiruFlix Power Apps solution"
+            git push origin main
+          } else {
+            Write-Host "No changes detected"
+          }
