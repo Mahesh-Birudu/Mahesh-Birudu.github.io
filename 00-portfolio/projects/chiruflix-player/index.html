@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; media-src https://*.googlevideo.com">
+    <title>ChiruFlix hosted player</title>
+    <link rel="stylesheet" href="./player.css">
+    <script defer src="./player.js"></script>
+  </head>
+  <body>
+    <main class="player-shell">
+      <div id="player" class="player-shell__video" aria-label="YouTube video preview"></div>
+      <div id="standalone-notice" class="standalone-notice" hidden>
+        <p data-notice>This player is intended to be embedded in the ChiruFlix app.</p>
+        <p>
+          <a href="./privacy.html">Privacy notice</a>
+          <span aria-hidden="true">·</span>
+          <a href="./terms.html">Terms of use</a>
+        </p>
+      </div>
+      <footer class="policy-footer">
+        <span>YouTube preview</span>
+        <a href="./privacy.html" target="_blank" rel="noopener">Privacy notice</a>
+        <a href="./terms.html" target="_blank" rel="noopener">Terms of use</a>
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a>
+      </footer>
+    </main>
+  </body>
+</html>
