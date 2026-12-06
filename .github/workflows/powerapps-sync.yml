@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
@@ -33,17 +33,28 @@ jobs:
           PP_TENANT: ${{ secrets.PP_TENANT_ID }}
           PP_SECRET: ${{ secrets.PP_CLIENT_SECRET }}
         run: |
+          $ErrorActionPreference = "Stop"
+
+          $url = $env:PP_URL.Trim().TrimEnd('/')
+
+          if ($url -ne "https://org4275448f.crm8.dynamics.com") {
+            throw "PP_ENVIRONMENT_URL is incorrect. Check GitHub Secrets."
+          }
+
           $body = @{
             client_id = $env:PP_APP_ID
             client_secret = $env:PP_SECRET
-            scope = "$($env:PP_URL.TrimEnd('/'))/.default"
+            scope = "$url/.default"
             grant_type = "client_credentials"
           }
 
           $token = Invoke-RestMethod `
             -Method Post `
-            -Uri "https://login.microsoftonline.com/$env:PP_TENANT/oauth2/v2.0/token" `
+            -ContentType "application/x-www-form-urlencoded" `
+            -Uri "https://login.microsoftonline.com/$($env:PP_TENANT.Trim())/oauth2/v2.0/token" `
             -Body $body
+
+          Write-Host "Authentication successful"
 
           $headers = @{
             Authorization = "Bearer $($token.access_token)"
@@ -51,7 +62,7 @@ jobs:
 
           $result = Invoke-RestMethod `
             -Method Get `
-            -Uri "$($env:PP_URL.TrimEnd('/'))/api/data/v9.2/WhoAmI" `
+            -Uri "$url/api/data/v9.2/WhoAmI" `
             -Headers $headers
 
           Write-Host "Dataverse connection successful"
