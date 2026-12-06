@@ -1,68 +1,31 @@
-name: Power Apps Automatic Sync - ChiruFlix
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '*/30 * * * *'
-
-permissions:
-  contents: write
-
-concurrency:
-  group: powerapps-sync
-  cancel-in-progress: false
-
-jobs:
-  export-powerapps:
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Install Power Platform Tools
-        uses: microsoft/powerplatform-actions/actions-install@v1
-
-      - name: Verify Connection
-        uses: microsoft/powerplatform-actions/who-am-i@v1
-        with:
-          environment-url: ${{ secrets.PP_ENVIRONMENT_URL }}
-          app-id: ${{ secrets.PP_CLIENT_ID }}
-          tenant-id: ${{ secrets.PP_TENANT_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-
-      - name: Export ChiruFlix Solution
-        uses: microsoft/powerplatform-actions/export-solution@v1
-        with:
-          environment-url: ${{ secrets.PP_ENVIRONMENT_URL }}
-          app-id: ${{ secrets.PP_CLIENT_ID }}
-          tenant-id: ${{ secrets.PP_TENANT_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-          solution-name: ChiruFlix
-          solution-output-file: ${{ runner.temp }}/ChiruFlix.zip
-          managed: false
-
-      - name: Unpack ChiruFlix Solution
-        uses: microsoft/powerplatform-actions/unpack-solution@v1
-        with:
-          solution-file: ${{ runner.temp }}/ChiruFlix.zip
-          solution-folder: powerapps/ChiruFlix/src
-          solution-type: Unmanaged
-          overwrite-files: true
-
-      - name: Commit and Push Changes
+      - name: Verify Direct Connection
         shell: pwsh
+        env:
+          PP_URL: ${{ secrets.PP_ENVIRONMENT_URL }}
+          PP_APP_ID: ${{ secrets.PP_CLIENT_ID }}
+          PP_TENANT: ${{ secrets.PP_TENANT_ID }}
+          PP_SECRET: ${{ secrets.PP_CLIENT_SECRET }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -- powerapps/ChiruFlix/src
-
-          if (git status --porcelain -- powerapps/ChiruFlix/src) {
-            git commit -m "Auto sync ChiruFlix Power Apps solution"
-            git push origin main
-          } else {
-            Write-Host "No changes detected"
+          $body = @{
+            client_id = $env:PP_APP_ID
+            client_secret = $env:PP_SECRET
+            scope = "$($env:PP_URL.TrimEnd('/'))/.default"
+            grant_type = "client_credentials"
           }
+
+          $token = Invoke-RestMethod `
+            -Method Post `
+            -Uri "https://login.microsoftonline.com/$env:PP_TENANT/oauth2/v2.0/token" `
+            -Body $body
+
+          $headers = @{
+            Authorization = "Bearer $($token.access_token)"
+          }
+
+          $result = Invoke-RestMethod `
+            -Method Get `
+            -Uri "$($env:PP_URL.TrimEnd('/'))/api/data/v9.2/WhoAmI" `
+            -Headers $headers
+
+          Write-Host "Dataverse connection successful"
+          Write-Host "Organization ID: $($result.OrganizationId)"
