@@ -1,11 +1,3 @@
-# ************************************************************************************************
-# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
-# Use the maker portal to create and edit your Power Apps.
-# 
-# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
-# 
-# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
-# ************************************************************************************************
 Screens:
   Screen1:
     Properties:
@@ -18,7 +10,7 @@ Screens:
         Reset(NFHeroPreviewTimer);
     Children:
       - ScreenContainer1:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: AutoLayout
           Properties:
             Fill: =RGBA(245, 245, 245, 1)
@@ -33,7 +25,7 @@ Screens:
             Width: =Parent.Width
           Children:
             - HeaderContainer1:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   Fill: =RGBA(255, 255, 255, 1)
@@ -52,7 +44,7 @@ Screens:
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
             - MainContainer1:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   Fill: =RGBA(255, 255, 255, 1)
@@ -69,7 +61,7 @@ Screens:
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
             - FooterContainer1:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   Fill: =RGBA(255, 255, 255, 1)
@@ -88,7 +80,7 @@ Screens:
                   RadiusTopLeft: =8
                   RadiusTopRight: =8
       - NFExperience:
-          Control: GroupContainer@1.5.0
+          Control: GroupContainer
           Variant: ManualLayout
           Properties:
             DropShadow: =DropShadow.None
@@ -97,7 +89,7 @@ Screens:
             Width: =Parent.Width
           Children:
             - NFScroll:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: AutoLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -109,7 +101,7 @@ Screens:
                   Y: =NFHeader.Height
                 Children:
                   - NFContent:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: ManualLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -120,7 +112,7 @@ Screens:
                         Width: =Parent.Width
                       Children:
                         - NFHero:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: ManualLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -135,7 +127,7 @@ Screens:
                               Y: =12
                             Children:
                               - NFHeroPreviewTimer:
-                                  Control: Timer@2.1.0
+                                  Control: Timer
                                   Properties:
                                     BorderColor: =RGBA(0, 120, 212, 1)
                                     BorderStyle: =BorderStyle.None
@@ -158,7 +150,7 @@ Screens:
                                     X: =60
                                     Y: =60
                               - NFHeroDelayTimer:
-                                  Control: Timer@2.1.0
+                                  Control: Timer
                                   Properties:
                                     AutoStart: =true
                                     BorderColor: =RGBA(0, 120, 212, 1)
@@ -181,7 +173,7 @@ Screens:
                                     X: =40
                                     Y: =40
                               - NFHeroImage:
-                                  Control: Image@2.2.3
+                                  Control: Image
                                   Properties:
                                     AccessibleLabel: ="Boss Party featured artwork"
                                     Height: =Parent.Height
@@ -202,7 +194,7 @@ Screens:
                                     RadiusTopRight: =24
                                     Width: =Parent.Width
                               - NFHeroShade:
-                                  Control: Image@2.2.3
+                                  Control: Image
                                   Properties:
                                     Height: =Parent.Height
                                     Image: |-
@@ -263,7 +255,7 @@ Screens:
                                     ImagePosition: =ImagePosition.Stretch
                                     Width: =Parent.Width
                               - NFHeroEyebrow:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F3B3B9")
                                     FontWeight: =FontWeight.Semibold
@@ -276,7 +268,7 @@ Screens:
                                     X: =If(Parent.Width<600,22,42)
                                     Y: =Parent.Height-250
                               - NFHeroTitle:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F7F7FA")
                                     FontWeight: =FontWeight.Bold
@@ -289,7 +281,7 @@ Screens:
                                     X: =If(Parent.Width<600,22,42)
                                     Y: =Parent.Height-210
                               - NFHeroMeta:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F7F7FA")
                                     FontWeight: =FontWeight.Semibold
@@ -302,7 +294,7 @@ Screens:
                                     X: =If(Parent.Width<600,22,42)
                                     Y: =Parent.Height-126
                               - NFHeroPlay:
-                                  Control: Classic/Button@2.2.0
+                                  Control: Classic/Button
                                   Properties:
                                     BorderThickness: =0
                                     Color: =ColorValue("#101014")
@@ -320,7 +312,7 @@ Screens:
                                     X: =If(Parent.Width<600,22,42)
                                     Y: =Parent.Height-72
                               - NFHeroInfo:
-                                  Control: Classic/Button@2.2.0
+                                  Control: Classic/Button
                                   Properties:
                                     BorderThickness: =0
                                     Color: =ColorValue("#F7F7FA")
@@ -338,7 +330,7 @@ Screens:
                                     X: =If(Parent.Width<600,157,182)
                                     Y: =Parent.Height-72
                               - NFHeroVideo:
-                                  Control: Video@2.4.2
+                                  Control: Video
                                   Properties:
                                     AutoStart: =true
                                     BorderColor: =RGBA(0, 0, 0, 0)
@@ -360,7 +352,7 @@ Screens:
                                     X: =NFHeroImage.X
                                     Y: =NFHeroImage.Y
                         - NFRow0:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: ManualLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -372,7 +364,7 @@ Screens:
                               Y: =NFHero.Y+NFHero.Height+26
                             Children:
                               - NFRow0Heading:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F7F7FA")
                                     FontWeight: =FontWeight.Semibold
@@ -383,77 +375,55 @@ Screens:
                                     Text: ="Chiranjeevi movies"
                                     Width: =Parent.Width
                               - NFRow0Gallery:
-                                  Control: Gallery@2.15.0
-                                  Variant: Horizontal
+                                  Control: CodeComponent
+                                  ComponentName: dev_ChiruFlix.ChiruFlixCarousel
                                   Properties:
-                                    AccessibleLabel: ="Chiranjeevi movies carousel"
-                                    BorderStyle: =BorderStyle.None
                                     Height: =244
-                                    Items: =Filter(colChiruFlixCatalog,Category="Movies" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
-                                    NavigationStep: =2
-                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
-                                    ShowNavigation: =true
-                                    ShowScrollbar: =false
-                                    TemplatePadding: =10
-                                    TemplateSize: =If(App.Width<600,Min(280,App.Width-64),300)
+                                    IsActive: =NFRow0.Visible && !Coalesce(nfWatching,false) && !Coalesce(nfInfo,false)
+                                    ItemsJson: |-
+                                      =JSON(
+                                          ShowColumns(
+                                              Filter(
+                                                  colChiruFlixCatalog,
+                                                  Category = "Movies" &&
+                                                  (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))
+                                              ),
+                                              ID,
+                                              Title,
+                                              Movie,
+                                              Category,
+                                              ThumbnailURL,
+                                              YouTubeURL,
+                                              Channel
+                                          ),
+                                          JSONFormat.Compact
+                                      )
+                                    OnAction: |-
+                                      =Switch(
+                                          NFRow0Gallery.SelectedAction,
+                                          "Play",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow0Gallery.SelectedItemId)));
+                                              Set(nfWatching,true),
+                                          "MoreInfo",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow0Gallery.SelectedItemId)));
+                                              Set(nfInfo,true)
+                                      )
+                                    RowLabel: ="Chiranjeevi movies"
                                     Width: =Parent.Width
                                     Y: =46
-                                  Children:
-                                    - NFRow0Image:
-                                        Control: Image@2.2.3
-                                        Properties:
-                                          AccessibleLabel: ="Play " & ThisItem.Title
-                                          Height: =156
-                                          Image: =ThisItem.ThumbnailURL
-                                          ImagePosition: =ImagePosition.Fill
-                                          OnSelect: =Select(Parent)
-                                          RadiusBottomLeft: =12
-                                          RadiusBottomRight: =12
-                                          RadiusTopLeft: =12
-                                          RadiusTopRight: =12
-                                          Width: =Parent.TemplateWidth
-                                    - NFRow0Title:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                          PaddingTop: =6
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Wrap: =true
-                                          AutoHeight: =true
-                                          Color: =ColorValue("#F7F7FA")
-                                          FontWeight: =FontWeight.Semibold
-                                          Height: =58
-                                          OnSelect: =Select(Parent)
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          Size: =12
-                                          Text: =ThisItem.Title
-                                          Width: =Parent.TemplateWidth
-                                          Y: =160
-                                    - NFRow0Meta:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                          Color: =ColorValue("#B8B8C4")
-                                          Height: =22
-                                          OnSelect: =Select(Parent)
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          Size: =10
-                                          Text: =If(Lower(Trim(ThisItem.Movie)) <> Lower(Trim(ThisItem.Title)), ThisItem.Movie, "")
-                                          Width: =Parent.TemplateWidth
-                                          Y: =192
                               - NFRow0Empty:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#B8B8C4")
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     Size: =12
                                     Text: ="No matching titles. Try another search."
-                                    Visible: =CountRows(NFRow0Gallery.AllItems)=0
+                                    Visible: =CountRows(Filter(colChiruFlixCatalog,Category="Movies" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))))=0
                                     Width: =Parent.Width
                                     Y: =80
                         - NFRow1:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: ManualLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -465,7 +435,7 @@ Screens:
                               Y: =NFRow0.Y+NFRow0.Height
                             Children:
                               - NFRow1Heading:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F7F7FA")
                                     FontWeight: =FontWeight.Semibold
@@ -476,65 +446,55 @@ Screens:
                                     Text: ="Iconic video songs"
                                     Width: =Parent.Width
                               - NFRow1Gallery:
-                                  Control: Gallery@2.15.0
-                                  Variant: Horizontal
+                                  Control: CodeComponent
+                                  ComponentName: dev_ChiruFlix.ChiruFlixCarousel
                                   Properties:
-                                    AccessibleLabel: ="Iconic video songs carousel"
-                                    BorderStyle: =BorderStyle.None
                                     Height: =244
-                                    Items: =Filter(colChiruFlixCatalog,Category="Video Songs" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
-                                    NavigationStep: =2
-                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
-                                    ShowNavigation: =true
-                                    ShowScrollbar: =false
-                                    TemplatePadding: =10
-                                    TemplateSize: =If(App.Width<600,Min(280,App.Width-64),300)
+                                    IsActive: =NFRow1.Visible && !Coalesce(nfWatching,false) && !Coalesce(nfInfo,false)
+                                    ItemsJson: |-
+                                      =JSON(
+                                          ShowColumns(
+                                              Filter(
+                                                  colChiruFlixCatalog,
+                                                  Category = "Video Songs" &&
+                                                  (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))
+                                              ),
+                                              ID,
+                                              Title,
+                                              Movie,
+                                              Category,
+                                              ThumbnailURL,
+                                              YouTubeURL,
+                                              Channel
+                                          ),
+                                          JSONFormat.Compact
+                                      )
+                                    OnAction: |-
+                                      =Switch(
+                                          NFRow1Gallery.SelectedAction,
+                                          "Play",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow1Gallery.SelectedItemId)));
+                                              Set(nfWatching,true),
+                                          "MoreInfo",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow1Gallery.SelectedItemId)));
+                                              Set(nfInfo,true)
+                                      )
+                                    RowLabel: ="Iconic video songs"
                                     Width: =Parent.Width
                                     Y: =46
-                                  Children:
-                                    - NFRow1Image:
-                                        Control: Image@2.2.3
-                                        Properties:
-                                          AccessibleLabel: ="Play " & ThisItem.Title
-                                          Height: =156
-                                          Image: =ThisItem.ThumbnailURL
-                                          ImagePosition: =ImagePosition.Fill
-                                          OnSelect: =Select(Parent)
-                                          RadiusBottomLeft: =12
-                                          RadiusBottomRight: =12
-                                          RadiusTopLeft: =12
-                                          RadiusTopRight: =12
-                                          Width: =Parent.TemplateWidth
-                                    - NFRow1Title:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                          PaddingTop: =6
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Wrap: =true
-                                          AutoHeight: =true
-                                          Color: =ColorValue("#F7F7FA")
-                                          FontWeight: =FontWeight.Semibold
-                                          Height: =58
-                                          OnSelect: =Select(Parent)
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          Size: =12
-                                          Text: =ThisItem.Title
-                                          Width: =Parent.TemplateWidth
-                                          Y: =160
                               - NFRow1Empty:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#B8B8C4")
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     Size: =12
                                     Text: ="No matching titles. Try another search."
-                                    Visible: =CountRows(NFRow1Gallery.AllItems)=0
+                                    Visible: =CountRows(Filter(colChiruFlixCatalog,Category="Video Songs" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))))=0
                                     Width: =Parent.Width
                                     Y: =80
                         - NFRow2:
-                            Control: GroupContainer@1.5.0
+                            Control: GroupContainer
                             Variant: ManualLayout
                             Properties:
                               DropShadow: =DropShadow.None
@@ -546,7 +506,7 @@ Screens:
                               Y: =NFRow1.Y+NFRow1.Height
                             Children:
                               - NFRow2Heading:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#F7F7FA")
                                     FontWeight: =FontWeight.Semibold
@@ -557,65 +517,55 @@ Screens:
                                     Text: ="Comedy favourites"
                                     Width: =Parent.Width
                               - NFRow2Gallery:
-                                  Control: Gallery@2.15.0
-                                  Variant: Horizontal
+                                  Control: CodeComponent
+                                  ComponentName: dev_ChiruFlix.ChiruFlixCarousel
                                   Properties:
-                                    AccessibleLabel: ="Comedy favourites carousel"
-                                    BorderStyle: =BorderStyle.None
                                     Height: =244
-                                    Items: =Filter(colChiruFlixCatalog,Category="Comedy" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text)))
-                                    NavigationStep: =2
-                                    OnSelect: =Set(nfSelected,ThisItem); Set(nfWatching,true)
-                                    ShowNavigation: =true
-                                    ShowScrollbar: =false
-                                    TemplatePadding: =10
-                                    TemplateSize: =If(App.Width<600,Min(280,App.Width-64),300)
+                                    IsActive: =NFRow2.Visible && !Coalesce(nfWatching,false) && !Coalesce(nfInfo,false)
+                                    ItemsJson: |-
+                                      =JSON(
+                                          ShowColumns(
+                                              Filter(
+                                                  colChiruFlixCatalog,
+                                                  Category = "Comedy" &&
+                                                  (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))
+                                              ),
+                                              ID,
+                                              Title,
+                                              Movie,
+                                              Category,
+                                              ThumbnailURL,
+                                              YouTubeURL,
+                                              Channel
+                                          ),
+                                          JSONFormat.Compact
+                                      )
+                                    OnAction: |-
+                                      =Switch(
+                                          NFRow2Gallery.SelectedAction,
+                                          "Play",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow2Gallery.SelectedItemId)));
+                                              Set(nfWatching,true),
+                                          "MoreInfo",
+                                              Set(nfSelected,LookUp(colChiruFlixCatalog,ID=Value(NFRow2Gallery.SelectedItemId)));
+                                              Set(nfInfo,true)
+                                      )
+                                    RowLabel: ="Comedy favourites"
                                     Width: =Parent.Width
                                     Y: =50
-                                  Children:
-                                    - NFRow2Image:
-                                        Control: Image@2.2.3
-                                        Properties:
-                                          AccessibleLabel: ="Play " & ThisItem.Title
-                                          Height: =156
-                                          Image: =ThisItem.ThumbnailURL
-                                          ImagePosition: =ImagePosition.Fill
-                                          OnSelect: =Select(Parent)
-                                          RadiusBottomLeft: =12
-                                          RadiusBottomRight: =12
-                                          RadiusTopLeft: =12
-                                          RadiusTopRight: =12
-                                          Width: =Parent.TemplateWidth
-                                    - NFRow2Title:
-                                        Control: Label@2.5.1
-                                        Properties:
-                                          PaddingTop: =6
-                                          VerticalAlign: =VerticalAlign.Top
-                                          Wrap: =true
-                                          AutoHeight: =true
-                                          Color: =ColorValue("#F7F7FA")
-                                          FontWeight: =FontWeight.Semibold
-                                          Height: =58
-                                          OnSelect: =Select(Parent)
-                                          PaddingLeft: =0
-                                          PaddingRight: =0
-                                          Size: =12
-                                          Text: =ThisItem.Title
-                                          Width: =Parent.TemplateWidth
-                                          Y: =160
                               - NFRow2Empty:
-                                  Control: Label@2.5.1
+                                  Control: Label
                                   Properties:
                                     Color: =ColorValue("#B8B8C4")
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     Size: =12
                                     Text: ="No matching titles. Try another search."
-                                    Visible: =CountRows(NFRow2Gallery.AllItems)=0
+                                    Visible: =CountRows(Filter(colChiruFlixCatalog,Category="Comedy" && (IsBlank(NFSearch.Text) || StartsWith(Title,NFSearch.Text) || StartsWith(Movie,NFSearch.Text))))=0
                                     Width: =Parent.Width
                                     Y: =80
                         - NFFooter:
-                            Control: Label@2.5.1
+                            Control: Label
                             Properties:
                               Color: =ColorValue("#B8B8C4")
                               Height: =32
@@ -627,7 +577,7 @@ Screens:
                               X: =20
                               Y: =2000
                         - NFManage:
-                            Control: Classic/Button@2.2.0
+                            Control: Classic/Button
                             Properties:
                               BorderThickness: =0
                               Color: =ColorValue("#F7F7FA")
@@ -645,7 +595,7 @@ Screens:
                               X: =Parent.Width-140
                               Y: =1600
             - NFHeader:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -654,7 +604,7 @@ Screens:
                   Width: =Parent.Width
                 Children:
                   - NFLogo:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#E50924")
                         FontWeight: =FontWeight.Bold
@@ -667,7 +617,7 @@ Screens:
                         X: =20
                         Y: =15
                   - NFDevName:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#F7F7FA")
                         FontWeight: =FontWeight.Semibold
@@ -682,7 +632,7 @@ Screens:
                         X: =Parent.Width-337
                         Y: =16
                   - NFUserPhoto:
-                      Control: Image@2.2.3
+                      Control: Image
                       Properties:
                         AccessibleLabel: ="Signed in as " & User().FullName
                         Fill: =ColorValue("#3367AD")
@@ -697,7 +647,7 @@ Screens:
                         X: =Parent.Width-If(Parent.Width<600,55,156)
                         Y: =20
                   - NFUserName:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#F7F7FA")
                         FontWeight: =FontWeight.Semibold
@@ -711,7 +661,7 @@ Screens:
                         X: =Parent.Width-106
                         Y: =16
                   - NFNavHome:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
@@ -730,7 +680,7 @@ Screens:
                         X: =If(Parent.Width<1200,20,220)+0*If(Parent.Width<600,(Parent.Width-90)/4,92)
                         Y: =If(Parent.Width<1200,88,24)
                   - NFNavMovies:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
@@ -749,7 +699,7 @@ Screens:
                         X: =If(Parent.Width<1200,20,220)+1*If(Parent.Width<600,(Parent.Width-90)/4,92)
                         Y: =If(Parent.Width<1200,88,24)
                   - NFNavSongs:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
@@ -768,7 +718,7 @@ Screens:
                         X: =If(Parent.Width<1200,20,220)+2*If(Parent.Width<600,(Parent.Width-90)/4,92)
                         Y: =If(Parent.Width<1200,88,24)
                   - NFNavComedy:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
@@ -787,19 +737,19 @@ Screens:
                         X: =If(Parent.Width<1200,20,220)+3*If(Parent.Width<600,(Parent.Width-90)/4,92)
                         Y: =If(Parent.Width<1200,88,24)
                   - NFSearchToggle:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
-                        HoverColor: =ColorValue("#FFFFFF")
-                        FocusedBorderThickness: =0
-                        PressedColor: =ColorValue("#FFFFFF")
-                        PressedFill: =RGBA(0,0,0,0)
-                        Height: =44
                         BorderStyle: =BorderStyle.None
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
                         Fill: =RGBA(0,0,0,0)
+                        FocusedBorderThickness: =0
+                        Height: =44
+                        HoverColor: =ColorValue("#FFFFFF")
                         HoverFill: =RGBA(255,255,255,0.08)
                         OnSelect: =Set(nfSearchOpen,!Coalesce(nfSearchOpen,false)); Reset(NFSearch)
+                        PressedColor: =ColorValue("#FFFFFF")
+                        PressedFill: =RGBA(0,0,0,0)
                         RadiusBottomLeft: =24
                         RadiusBottomRight: =24
                         RadiusTopLeft: =24
@@ -811,27 +761,27 @@ Screens:
                         X: =If(Parent.Width<1200,Parent.Width-64,Parent.Width-220)
                         Y: =If(Parent.Width<1200,88,22)
                   - NFSearch:
-                      Control: Classic/TextInput@2.3.2
+                      Control: Classic/TextInput
                       Properties:
-                        HoverBorderColor: =ColorValue("#A6A1A8")
-                        FocusedBorderColor: =ColorValue("#A6A1A8")
-                        FocusedBorderThickness: =1
-                        BorderThickness: =1
-                        Height: =44
                         AccessibleLabel: ="Search ChiruFlix"
                         BorderColor: =ColorValue("#68636A")
+                        BorderThickness: =1
                         Color: =ColorValue("#F7F7FA")
                         Default: =""
                         DelayOutput: =true
                         Fill: =ColorValue("#111217")
+                        FocusedBorderColor: =ColorValue("#A6A1A8")
+                        FocusedBorderThickness: =1
+                        Height: =44
                         HintText: ="Titles, movies, songs"
+                        HoverBorderColor: =ColorValue("#A6A1A8")
                         Size: =12
                         Visible: =Coalesce(nfSearchOpen,false)
                         Width: =Max(100,NFSearchToggle.X-Self.X-12)
                         X: =If(Parent.Width<1200,20,220)
                         Y: =If(Parent.Width<1200,88,22)
             - NFWatch:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -842,7 +792,7 @@ Screens:
                   Width: =Parent.Width
                 Children:
                   - NFBack:
-                      Control: Classic/Button@2.2.0
+                      Control: Classic/Button
                       Properties:
                         BorderThickness: =0
                         Color: =ColorValue("#F7F7FA")
@@ -859,7 +809,7 @@ Screens:
                         X: =20
                         Y: =16
                   - NFNowTitle:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#F7F7FA")
                         FontWeight: =FontWeight.Semibold
@@ -872,7 +822,7 @@ Screens:
                         X: =20
                         Y: =74
                   - NFNowMeta:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#B8B8C4")
                         Height: =32
@@ -884,7 +834,7 @@ Screens:
                         X: =20
                         Y: =124
                   - NFVideo:
-                      Control: Video@2.4.2
+                      Control: Video
                       Properties:
                         AccessibleLabel: =nfSelected.Title
                         Fill: =ColorValue("#000000")
@@ -894,7 +844,7 @@ Screens:
                         X: =(Parent.Width-Self.Width)/2
                         Y: =170
                   - NFPlayNote:
-                      Control: Label@2.5.1
+                      Control: Label
                       Properties:
                         Color: =ColorValue("#B8B8C4")
                         Height: =44
@@ -906,7 +856,7 @@ Screens:
                         X: =20
                         Y: =NFVideo.Y+NFVideo.Height+10
             - NFInfo:
-                Control: GroupContainer@1.5.0
+                Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
                   DropShadow: =DropShadow.None
@@ -916,7 +866,7 @@ Screens:
                   Width: =Parent.Width
                 Children:
                   - NFInfoCard:
-                      Control: GroupContainer@1.5.0
+                      Control: GroupContainer
                       Variant: ManualLayout
                       Properties:
                         DropShadow: =DropShadow.None
@@ -931,13 +881,13 @@ Screens:
                         Y: =Max(12,(Parent.Height-Self.Height)/2)
                       Children:
                         - NFInfoImage:
-                            Control: Image@2.2.3
+                            Control: Image
                             Properties:
                               Height: =Parent.Height*0.43
                               Image: =nfSelected.ThumbnailURL
                               Width: =Parent.Width
                         - NFInfoClose:
-                            Control: Classic/Button@2.2.0
+                            Control: Classic/Button
                             Properties:
                               BorderThickness: =0
                               Color: =ColorValue("#F7F7FA")
@@ -954,7 +904,7 @@ Screens:
                               X: =Parent.Width-54
                               Y: =12
                         - NFInfoTitle:
-                            Control: Label@2.5.1
+                            Control: Label
                             Properties:
                               Color: =ColorValue("#F7F7FA")
                               FontWeight: =FontWeight.Bold
@@ -967,7 +917,7 @@ Screens:
                               X: =24
                               Y: =Parent.Height*0.45
                         - NFInfoMeta:
-                            Control: Label@2.5.1
+                            Control: Label
                             Properties:
                               Color: =ColorValue("#B8B8C4")
                               Height: =72
@@ -979,7 +929,7 @@ Screens:
                               X: =24
                               Y: =Parent.Height*0.45+64
                         - NFInfoPlay:
-                            Control: Classic/Button@2.2.0
+                            Control: Classic/Button
                             Properties:
                               BorderThickness: =0
                               Color: =ColorValue("#111116")
