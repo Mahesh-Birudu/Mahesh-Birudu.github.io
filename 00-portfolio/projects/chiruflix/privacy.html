@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'self'">
+    <title>ChiruFlix player privacy notice</title>
+    <link rel="stylesheet" href="./player.css">
+  </head>
+  <body>
+    <main class="policy-document">
+      <h1>ChiruFlix player privacy notice</h1>
+      <p>
+        ChiruFlix is operated by Mahesh Birudu, independent developer and project owner.
+        For questions about this project, contact
+        <a href="mailto:maheshbirudu94@gmail.com">maheshbirudu94@gmail.com</a>.
+      </p>
+      <p>
+        ChiruFlix is intended for personal, educational, demonstration, and portfolio purposes.
+        It is not a commercial streaming platform and is not specifically directed at children.
+      </p>
+      <p>
+        ChiruFlix uses the official YouTube IFrame Player API to play videos selected in the app.
+        YouTube API Services are provided by Google. Read the
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
+        and the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>.
+      </p>
+      <h2>Information handled by this player</h2>
+      <p>
+        The PCF extracts the selected YouTube video ID and sends it, a short-lived random session
+        nonce, and the playback delay to the hosted player. The nonce is used only for browser
+        messaging and is not sent to YouTube. The hosted player reports playback state and errors
+        back to the PCF. The full SharePoint URL and thumbnail are not sent to the hosted player.
+        The current player does not transfer SharePoint credentials, access tokens, or private
+        user records to the hosted player. It does not request YouTube credentials, use authorized
+        YouTube account data, or call the YouTube Data API.
+      </p>
+      <p>
+        The consent preference is stored in browser session storage for the current tab when
+        available. The hosted player does not use local storage, set its own cookies, or maintain
+        an independent visitor database. Closing the tab normally clears this preference, though
+        browser session restoration behavior can vary. You can also clear site data for the
+        hosted player origin in your browser settings.
+      </p>
+      <p>
+        ChiruFlix does not use custom analytics, advertising trackers, or third-party advertising
+        integrations. When a preview loads, your browser connects to YouTube. Google/YouTube may
+        receive the video ID, network and device information (such as your IP address and browser
+        details), referrer information, and playback interactions. YouTube may use cookies or
+        similar technologies, and videos may include advertising or third-party content. Those
+        services handle information under their own policies.
+      </p>
+      <p>
+        GitHub Pages hosts this static site. GitHub may independently process technical request
+        information, including IP addresses, under the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+        ChiruFlix does not operate a server-side player service, maintain a separate visitor
+        database, or control third-party log retention periods.
+      </p>
+      <h2>Your choice</h2>
+      <p>
+        The YouTube player is not initialized until you accept the notice in the app. You may
+        decline and continue using the app without loading this preview. You can clear the consent
+        preference by closing the tab, subject to browser session restoration behavior, or by
+        clearing site data for the hosted player origin.
+      </p>
+      <p>
+        This notice describes the current project implementation and third-party services. It is
+        not legal advice or a legal certification. Third-party services control their own
+        information handling and retention.
+      </p>
+      <p><a href="./index.html">Return to the player</a></p>
+    </main>
+  </body>
+</html>

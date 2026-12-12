@@ -5,6 +5,7 @@ function rewrite(s){for(const[from,to]of Object.entries(routes))for(const q of [
 function out(name,s){const file=path.join(dist,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,rewrite(s));}
 function render(name){return fs.readFileSync(path.join(root,'src/pages',name),'utf8').replace(/\{\{> (\w+)\}\}/g,(_,part)=>fs.readFileSync(path.join(root,'src/components',part+'.html'),'utf8'));}
 out('index.html',render('index.html'));out('projects/m365-profile-cards/index.html',render('m365-profile-cards.html'));
+out('projects/chiruflix/index.html',fs.readFileSync(path.join(root,'projects/chiruflix/index.html'),'utf8'));
 for(const[from,to]of [['styles/portfolio.css','assets/styles/portfolio.css'],['styles/project.css','assets/styles/project.css'],['scripts/portfolio.js','assets/scripts/portfolio.js'],['scripts/projects.js','assets/scripts/projects.js']])out(to,fs.readFileSync(path.join(root,'src',from),'utf8'));
 out('projects/m365-profile-cards/demo.html',fs.readFileSync(path.join(root,'projects/m365-profile-cards/demo.html'),'utf8').replace('Microsoft 365 profile cards · Local review','Microsoft 365 Profile Cards · React Demo'));
 out('404.html','<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Page not found</title><body><h1>Page not found</h1><a href="/">Return to portfolio</a></body></html>');
