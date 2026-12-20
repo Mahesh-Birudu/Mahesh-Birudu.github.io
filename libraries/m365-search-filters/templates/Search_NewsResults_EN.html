@@ -1,0 +1,999 @@
+<content id="data-content">
+
+  <style>
+    /* Container for the cards */
+    .template--cardContainer {
+      display: flex;
+      flex-direction: column;
+      /* Ensures cards are stacked one after another */
+      padding: 10px;
+    }
+    /* Hide first option */
+                    button[id^="Dropdown"][id$="-list0"] {
+                        display: none !important;
+                    }
+
+   
+    .template--header {
+      display: none;
+    }
+    .template--resultCount{
+        padding-left:0px !important;
+        padding-top:0px; !important;
+        margin-bottom:10px;
+      }
+
+    .CgiNews_SearchRslt {
+      display: grid;
+      /* grid-template-columns: 1fr 1fr !important; */
+      gap: 18px;
+    }
+
+    .CgiNews_SearchRslt .CgiNews_card {
+      width: 100% !important;
+      margin: 0px;
+    }
+
+    ;
+
+    .CgiNewsCard_layout {
+      display: block;
+      width: 100%;
+      margin: auto;
+      height: auto;
+      position: relative;
+      bottom: 20px;
+      top: 20px;
+      overflow: auto;
+
+    }
+
+    .CgiNews_card {
+      display: flex;
+      align-items: stretch;
+      background: rgb(255, 255, 255);
+      overflow: hidden;
+      margin: 15px auto;
+      height: 165px;
+      max-height: 165px;
+      container-type: inline-size;
+      position: relative;
+      /*border: 1px solid #d6d6d6;*/
+      /* display: grid;
+     grid-template-columns: 25% 75% */
+    }
+
+    .CgiNews_image {
+      flex: 1 30%;
+    }
+
+    .CgiNews_image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .CgiNews_content {
+      flex: 2 33%;
+      padding: 2px 20px 2px;
+      /*display: flex;*/
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: break-word;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card_content {
+      height: 108px;
+      /* Fixed height for 6 lines total (~18px per line) */
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .CgiNews_title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 0px;
+      color: #000;
+      line-height: 1.4;
+      letter-spacing: 0;
+      overflow: hidden;
+      line-clamp: 6;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      padding-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .CgiNews_description {
+      font-size: 12px;
+      font-weight: 400;
+      color: #505050;
+      margin-bottom: 1px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      overflow: hidden;
+      flex: 1;
+      padding-top: 5px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+    }
+
+    .CgiNews_more {
+      cursor: pointer;
+      transition: color 0.3s ease;
+      /*border-top: 1px solid #D8D8D8;*/
+      padding-top: 0px;
+    }
+
+    .CgiNews__newsDate {
+      display: inline;
+      line-height: 16px;
+      letter-spacing: 0;
+      font-weight: 400;
+      font-size: 10px;
+      color: #ababab;
+    }
+
+    .CgiNews__cardFrdIcon {
+      float: right;
+      color: #919191;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .CgiNews_more:hover {
+      color: #005a9e;
+    }
+
+    /* .CgiNews_Cmore {
+      display: inline-block;
+      float: right;
+      margin-right: 0px;
+      border-radius: 50px;
+      border: 1px solid #0000008C;
+      padding: 0px 12px;
+      align-items: center;
+    } */
+
+    .CgiNews_Cmore {
+      text-align: right;
+      color: #3F2E75;
+    }
+
+
+    .newsMore_btn {
+      background: transparent;
+      border: 1px solid rgb(77, 77, 77);
+      color: rgb(77, 77, 77);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .newsMore_btn:hover {
+      background: rgb(75, 42, 173) !important;
+      color: rgb(255, 255, 255) !important;
+    }
+
+    .newsMore_icon {
+      margin-left: 6px;
+      font-weight: lighter;
+      font-size: 14px;
+      opacity: 75%;
+    }
+
+    .CgiNews_moreTxt {
+      color: #4D4D4D;
+      line-height: 150%;
+      letter-spacing: 0;
+      font-weight: 600;
+      font-size: 12px;
+      margin-right: 10px;
+    }
+
+    .CgiNews_moreTxt:hover {
+      color: #3F2E75;
+      text-decoration: underline;
+    }
+
+    .CgiNews_Cmore a {
+      text-decoration: none;
+    }
+
+    .CgiNews__cardFrdIcon:hover {
+      color: #5c41b0;
+
+    }
+
+    .Cgi_newsTtle {
+      display: flex;
+      padding: 0px 0px 4px 0px;
+    }
+
+    .cgiNews_mainTtle {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 100%;
+      color: #200A58;
+    }
+
+    .cgiNews_maindesc {
+      display: block;
+      font-size: 14px;
+      /* font-weight: 500; */
+      letter-spacing: 0px;
+      line-height: 16px;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    /* Responsive behavior */
+    @media (max-width: 578px) {
+      .CgiNews_SearchRslt {
+        display: block !important;
+      }
+
+      .CgiNews_card {
+        flex-direction: column;
+        border-left: 1px solid #D6D6D6 !important;
+        height: auto !important;
+        max-height: fit-content !important;
+        margin: 15px auto !important;
+        /* display: grid;
+        grid-template-columns: 25% 75% */
+      }
+
+      .CgiNews_image {
+        height: 140px;
+        flex: auto;
+        max-width: 100% !important;
+      }
+
+      .CgiNews_image img {
+        height: 100%;
+      }
+
+      .CgiNews_more {
+        justify-content: flex-start;
+        margin-top: 10px;
+      }
+
+      .newsCategory {
+        bottom: auto !important;
+        top: 107px !important;
+      }
+    }
+
+    .CgiNews_Channel {
+      border: solid 1px;
+      border-radius: 35px;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 4px;
+      color: #6f57b9;
+    }
+
+    .CanvasSection-xl8 .CgiNews_image {
+      max-width: 20% !important;
+    }
+
+    .webpart-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (min-width: 200px) {
+      .CgiNews_image {
+        background: yellow !important;
+      }
+    }
+
+    @container (min-width: 400px) {
+      .CgiNews_image {
+        background: red !important;
+      }
+
+      .CgiNews_image {
+        flex: 1 20%;
+      }
+    }
+
+    @container (min-width: 800px) {
+      .CgiNews_image {
+        background: orange !important;
+      }
+    }
+
+
+
+    @container (max-width: 200px) {
+      .CgiNews_image {
+        background: yellow !important;
+      }
+    }
+
+    @container (max-width: 400px) {
+      .CgiNews_image {
+        background: red !important;
+      }
+    }
+
+    @container (max-width: 800px) {
+      .CgiNews_image {
+        background: orange !important;
+      }
+    }
+
+    .Cgi_newsTtle .CgiNews_image:nth-of-type(1) {
+      background: red;
+    }
+
+    .Cgi_newsTtle a .CgiNews_image:nth-of-type(1) {
+      background: blue;
+    }
+
+
+    .CanvasSection:nth-of-type(1) .CgiNews_image {
+      background: red;
+
+    }
+
+    /*new*/
+    .CgiNews_Channel {
+      border: solid 1px;
+      border-radius: 35px;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 4px;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 150px;
+      text-overflow: ellipsis;
+    }
+
+    .CgiNews_ChannelWrapper {
+      position: relative;
+    }
+
+    /* CSS-only solution - hide everything after ǂǂ and add +more text */
+    .CgiNews_ChannelWrapper[data-channels*="ǂǂ"] .CgiNews_Channel:after {
+      content: " +more";
+      color: #666;
+      font-style: italic;
+      font-size: 9px;
+      font-weight: normal;
+      position: absolute;
+      right: 5px;
+      top: 3px;
+      background: inherit;
+      padding-left: 3px;
+    }
+
+    /* Hide text after ǂǂ character using CSS */
+    .CgiNews_ChannelWrapper[data-channels*="ǂǂ"] .CgiNews_Channel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .CgiNews_MoreChannels {
+      color: #666;
+      font-style: italic;
+      font-size: 9px;
+      margin-left: 5px;
+      font-weight: normal;
+      display: inline;
+    }
+
+    .CgiNews_Channel_div {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .CgiNews_more {
+      display: grid !important;
+    }
+
+    .CgiNewsCard_list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* Desktop */
+      gap: 20px;
+    }
+
+    .CanvasZoneSectionContainer>div:first-child:nth-last-child(2),
+    .CanvasZoneSectionContainer>div:first-child:nth-last-child(2)+div .CgiNewsCard_list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr) !important;
+      /* Desktop */
+      gap: 20px;
+    }
+
+    .newsCategory {
+      display: flex;
+      position: absolute;
+      bottom: 0px;
+      left: 0px;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border-top-right-radius: 4px;
+      border-top: 1px solid #5236AB;
+      border-right: 1px solid #5236AB;
+      box-sizing: border-box;
+      max-width: 130px;
+    }
+
+    .news_icon {
+      height: 18px;
+      width: 18px;
+      flex: 0 0 18px;
+      line-height: 77%;
+    }
+
+    .CgiNewsCard_layout>a {
+      display: block;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 6px;
+    }
+
+    .CgiNews_image {
+      display: flex;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .CgiNewsCard_list {
+        display: block !important;
+      }
+    }
+
+    .filter-wrap:not(:has(.filter-item)) {
+    display: none;
+}
+
+
+   .filter-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            /* ✅ allows next line wrapping */
+            gap: 10px 16px;
+            /* row + column spacing */
+            align-items: center;
+            margin-bottom: 23px;
+        }
+
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      /* keeps label + values together */
+      gap: 6px;
+      white-space: nowrap;
+      /* prevents breaking inside one filter */
+    }
+
+    .filter-label {
+      font-weight: 600;
+      color: #333333;
+      flex-shrink: 0;
+    }
+
+    .filter-values {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      /* allows pills to wrap inside group */
+    }
+
+    .filter-pill {
+      background: linear-gradient(135deg, #fff, #fff);
+      color: #333;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      border: 1px solid #333;
+    }
+
+    /* Sorting css */
+
+    .intranet-search-sort-control .ms-Dropdown {
+      border: 1px solid rgb(107, 76, 230);
+      border-radius: 16px;
+      box-shadow: none;
+      min-width: 156px;
+      max-width: 164px;
+    }
+
+    .intranet-search-sort-control span.ms-Dropdown-title {
+      font-weight: 600;
+      line-height: 14px;
+      border: 0px solid transparent;
+      border-radius: 999px;
+      padding: 9px 12px;
+      color: rgb(82, 54, 171);
+      font-size: 12px;
+    }
+
+    .intranet-search-sort-control .is-open span.ms-Dropdown-title {
+      background: rgb(230, 227, 243) !important;
+    }
+
+    .intranet-search-sort-control .ms-Dropdown:focus::after {
+      border-radius: 16px;
+      /* border: 1.5px solid rgb(107, 76, 230); */
+      border: 1px solid transparent;
+    }
+
+    .intranet-search-sort-control .ms-Dropdown:focus-visible {
+      border-radius: 16px;
+      border: 2px solid rgb(107, 76, 230);
+
+    }
+
+    .intranet-search-sort-control .ms-Dropdown.is-open {
+      border: 1.5px solid rgb(107, 76, 230);
+      border-radius: 16px;
+    }
+
+    .intranet-search-sort-control .ms-Dropdown-caretDown {
+      color: #5236AB;
+      font-weight: 600;
+    }
+
+    .intranet-search-sort-control .ms-Dropdown.is-open i.ms-Dropdown-caretDown {
+      transform: rotate(180deg) !important;
+    }
+
+    .intranet-search-sort-control .ms-Icon.ms-Button-icon {
+      color: #5236AB !important;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .news-search-topbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1px;
+    }
+    .news-sort-container{
+        display:flex;
+        align-items:center;
+        gap: 14px;
+    }
+
+    .news-search-sort-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333333;
+      white-space: nowrap;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .news-search-topbar .template--sort {
+      display: flex;
+      align-items: center;
+      padding:0!important;
+
+    }
+     
+  </style>
+
+  <div class="template">
+
+
+{{#if @root.properties.showSelectedFilters}}
+
+<div class="filter-wrap">
+
+    {{!-- Personalization --}}
+    {{#unless (eq (lowercase (getUrlParameter 'ResultType')) 'all results')}}
+    <div class="filter-item">
+        <span class="filter-label">Personalization:</span>
+        <span class="filter-values">
+            <span class="filter-pill">
+                {{#if (getUrlParameter 'ResultType')}}
+                    {{getUrlParameter 'ResultType'}}
+                {{else}}
+                    My results
+                {{/if}}
+            </span>
+        </span>
+    </div>
+    {{/unless}}
+
+    {{!-- Selected Filters --}}
+    {{#each filters.selectedFilters as |filter|}}
+
+    <div class="filter-item">
+
+        <span class="filter-label">
+            {{getFilterLabel filter.filterName ../filters.filtersConfiguration}}:
+        </span>
+
+        <span class="filter-values">
+
+            {{!-- Date Filter --}}
+            {{#if (eq filter.filterName 'RefinableDate01')}}
+
+                <span class="filter-pill">
+
+                    {{getDate (lookup (lookup filter.values 0) 'name') 'MMMM D, YYYY'}}
+
+                    {{#if (lookup filter.values 1)}}
+                        to
+                        {{getDate (lookup (lookup filter.values 1) 'name') 'MMMM D, YYYY'}}
+                    {{/if}}
+
+                    {{#if @root.data.totalItemsCount}}
+                    <pnp-custom-clear-filter
+                        data-instance-id="{{@root.instanceId}}"
+                        data-filter-name="{{filter.filterName}}"
+                        data-values="{{JSONstringify filter.values}}"
+                        data-operator="{{filter.operator}}"
+                        data-label="{{filter.filterName}}">
+                    </pnp-custom-clear-filter>
+                    {{/if}}
+
+                </span>
+
+            {{!-- Other Filters --}}
+            {{else}}
+
+                {{#each filter.values as |val|}}
+
+                <span class="filter-pill">
+                    {{replace val.name "+" " "}}
+
+                    {{#if @root.data.totalItemsCount}}
+                    <pnp-custom-clear-filter
+                        data-instance-id="{{@root.instanceId}}"
+                        data-filter-name="{{filter.filterName}}"
+                        data-value="{{val.value}}"
+                        data-values="{{JSONstringify filter.values}}"
+                        data-operator="{{filter.operator}}"
+                        data-label="{{val.name}}">
+                    </pnp-custom-clear-filter>
+                    {{/if}}
+
+                </span>
+
+                {{/each}}
+
+            {{/if}}
+
+        </span>
+
+    </div>
+
+    {{/each}}
+
+    {{!-- Clear All Filters --}}
+    
+{{!-- Clear All: only when selected filters exist --}}
+{{#if @root.data.totalItemsCount}}
+    {{#if filters.selectedFilters}}
+        <pnp-custom-clear-filter
+            data-mode="all"
+            data-text="Clear all"
+            data-filters="{{JSONstringify filters.selectedFilters}}">
+        </pnp-custom-clear-filter>
+    {{/if}}
+{{/if}}
+
+
+</div>
+
+{{/if}}
+    <div class="template--header">
+    {{#if @root.properties.showResultsCount}}
+         <div class="template--resultCount">
+            <label class="ms-fontWeight-semibold">{{getCountMessage @root.data.totalItemsCount
+               @root.inputQueryText}}</label>
+         </div>
+         {{/if}}
+
+      <div class="template--toolbar">
+        {{#and properties.layoutProperties.enableDownload @root.properties.itemSelectionProps.allowItemSelection}}
+        <pnp-download-selected-items-button data-items="{{JSONstringify data.items}}"
+          data-context="{{JSONstringify (truncateContext @root)}}" data-theme-variant="{{JSONstringify @root.theme}}">
+        </pnp-download-selected-items-button>
+        {{/and}}
+
+        <div class="template--sort">
+          <pnp-sortfield data-fields="{{JSONstringify @root.properties.dataSourceProperties.sortList}}"
+            data-default-selected-field="{{sort.selectedSortFieldName}}"
+            data-default-direction="{{sort.selectedSortDirection}}" data-theme-variant="{{JSONstringify @root.theme}}">
+          </pnp-sortfield>
+          <style>
+          /* Hide first option */
+                    button[id^="Dropdown"][id$="-list0"] {
+                        display: none !important;
+                    }
+          </style>
+        </div>
+      </div>
+    </div>
+
+    <div class="CgiNewsCard_layout ">
+      <div class="news-search-topbar">
+          {{#if @root.properties.showResultsCount}}
+         <div class="template--resultCount">
+            <label class="ms-fontWeight-semibold">{{getCountMessage @root.data.totalItemsCount
+               @root.inputQueryText}}</label>
+         </div>
+         {{/if}}
+         <div class="news-sort-container">
+        <div class="news-search-sort-label">
+          Sort by
+        </div>
+
+        <div class="template--sort intranet-search-sort-control">
+          <pnp-sortfield data-fields="{{JSONstringify @root.properties.dataSourceProperties.sortList}}"
+            data-default-selected-field="{{sort.selectedSortFieldName}}"
+            data-default-direction="{{sort.selectedSortDirection}}" data-theme-variant="{{JSONstringify @root.theme}}">
+          </pnp-sortfield>
+        </div>
+         </div>
+
+      </div>
+      <div class="Cgi_newsTtle">
+        <div>
+        </div>
+
+      </div>
+      <div class="CgiNewsCard_list">
+        {{#each data.items as |item|}}
+        <m365-taxonomy-labels hidden data-values="{{item.RefinableString54}};{{item.RefinableString59}}"></m365-taxonomy-labels>
+<a href="{{slot item @root.slots.Path}}" style="text-decoration: none;" class="card-{{@index}}">
+          <div class="CgiNews_card">
+            <div class="CgiNews_image ">
+              <img src="{{slot item @root.slots.Thumbnail}}" alt="{{slot item @root.slots.Title}}" />
+              {{#each (split item.RefinableString59 ";") as |term|}}
+{{#if (contains term "L0|#")}}<div class="CgiNews__newsDate newsCategory" style="background:#5236AB;" aria-label="Article importance">{{#each (split term "|")}}{{#if @last}}{{this}}{{/if}}{{/each}}</div>{{/if}}
+{{/each}}
+            </div>
+            <div class="CgiNews_content">
+              <div class="CgiNews_Channel_div">
+                {{#each (split item.RefinableString54 ";") as |term|}}
+{{#if (contains term "L0|#")}}<span class="CgiNews_Channel">{{#each (split term "|")}}{{#if @last}}{{this}}{{/if}}{{/each}}</span>{{/if}}
+{{/each}}
+              </div>
+              <div class="card_content">
+
+                <span class="CgiNews_title">{{slot item @root.slots.Title}}</span>
+                <span class="CgiNews_description">
+                  {{#if item.RefinableString55}}{{item.RefinableString55}}{{else}}{{item.Description}}{{/if}}
+                </span>
+              </div>
+              <div class="CgiNews_more">
+                <!-- <span class="CgiNews__newsDate newsCategory">{{slot item @root.slots.NewsCategory}}</span> -->
+                <span class="CgiNews__newsDate">{{#if item.RefinableDate01}}{{getDate item.RefinableDate01 'MMMM DD, YYYY' 0 false}}{{else}}{{getDate item.FirstPublishedDate 'MMMM DD, YYYY' 0 false}}{{/if}}</span>
+                <!-- <span class="CgiNews__cardFrdIcon">➔<i class="fa fa-long-arrow-right" aria-hidden="true"></i></span> -->
+              </div>
+            </div>
+          </div>
+        </a>
+
+        {{/each}}
+      </div>
+
+      <!-- Generate fake items to correctly align cards on rows using flexbox -->
+      {{#times @root.properties.layoutProperties.preferedCardNumberPerRow}}
+      <pnp-documentcard class="template--card" data-ui-test-id="fakeCard"
+        data-theme-variant="{{JSONstringify @root.theme}}" style="visibility:hidden;height: 0;padding: 0">
+      </pnp-documentcard>
+      {{/times}}
+    </div>
+       {{#unless @root.data.totalItemsCount}}
+   <style>
+ .customerror-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            padding-top: 25px;
+            min-height: 180px;
+            font-family:var(--font-body-default-family);
+        } 
+
+.customerror-text-title {
+            font-family:var(--font-body-default-family);
+            font-size: 20px !important;
+            line-height: 26px !important;
+            font-weight: 400 !important;
+            color: #323130 !important;
+            margin: 0 0 2px 0 !important;
+        }
+
+       
+
+        .customerror-text-subtitle {
+            font-family:var(--font-body-default-family);
+            font-size: 15px !important;
+            line-height: 21px !important;
+            font-weight: 700 !important;
+            color: #32145f !important;
+            margin: 0 !important;
+        }		
+
+  @media (max-width: 600px) {
+
+            .customerror-text-container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .customerror-text-title {
+                font-size: 19px !important;
+            }
+
+            .customerror-text-subtitle {
+                font-size: 14px !important;
+            }
+        }
+  
+  </style>
+  <div class="customerror-text-container">
+
+                        <div class="people-search-icon">
+
+                            <svg
+    width="30"
+    height="30"
+    viewBox="0 0 30 30"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+
+                               
+
+                                <!-- MAGNIFYING GLASS -->
+
+                                <circle
+                                    cx="19.2"
+                                    cy="17.8"
+                                    r="4.3"
+                                    stroke="#171717"
+                                    stroke-width="1.9"
+                                    fill="none" />
+
+                                <!-- MAGNIFYING GLASS HANDLE -->
+
+                                <path
+                                    d="M22.3 20.9L25.8 24.4"
+                                    stroke="#171717"
+                                    stroke-width="1.9"
+                                    stroke-linecap="round"
+                                    fill="none" />
+
+                            </svg>
+
+                        </div>
+					 {{#if @root.filters.selectedFilters.length}}
+                     <div class="customerror-text-title">
+                           No results found.
+                        </div>
+		
+                        <div class="customerror-text-subtitle">
+                            Try a different keyword or adjust your filters.
+                        </div>
+					{{else}}
+					 <div class="customerror-text-title">
+                            No results found.
+                        </div>
+		
+                        <div class="customerror-text-subtitle">
+                            Try a different keyword.
+                        </div>
+					 {{/if}}
+                    </div>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+    {{/unless}}
+
+    {{#if @root.properties.paging.showPaging}}
+
+    {{#gt @root.data.totalItemsCount @root.properties.paging.itemsCountPerPage}}
+    <pnp-pagination data-total-items="{{@root.data.totalItemsCount}}"
+      data-hide-first-last-pages="{{@root.properties.paging.hideFirstLastPages}}"
+      data-hide-disabled="{{@root.properties.paging.hideDisabled}}"
+      data-hide-navigation="{{@root.properties.paging.hideNavigation}}"
+      data-range="{{@root.properties.paging.pagingRange}}"
+      data-items-count-per-page="{{@root.properties.paging.itemsCountPerPage}}"
+      data-current-page-number="{{@root.paging.currentPageNumber}}" data-theme-variant="{{JSONstringify @root.theme}}">
+    </pnp-pagination>
+    {{/gt}}
+
+    {{/if}}
+
+  </div>
+
+  <style>
+    /* 16 October 2026 - font - mahesh */
+    .pnp-modern-search,
+    .pnp-modern-search :not(i):not(.ms-Icon):not([data-icon-name]) {
+      font-family: var(--font-body-default-family);
+    }
+  </style>
+</content>
+
+<content id="placeholder-content">
+
+  <style>
+    /* Assign the correct size % ratio according to the number of wanted cards on a single row. We use flexbox instead of static grid to deal with SharePoint canvas sections*/
+    .template--card {
+      flex-grow: 1;
+      flex-shrink: 1;
+      min-width: 206px;
+
+      /* Min width of the Office UI Fabric document card */
+      flex-basis: {
+          {
+          @root.properties.layoutProperties.columnSizePercentage
+        }
+      }
+
+      %;
+    }
+  </style>
+
+  <div class="placeholder">
+
+    {{#if @root.properties.showResultsCount}}
+         <div class="template--resultCount">
+            <label class="ms-fontWeight-semibold">{{getCountMessage @root.data.totalItemsCount
+               @root.inputQueryText}}</label>
+         </div>
+         {{/if}}
+    <div class="template--cardContainer">
+
+      {{#times @root.properties.paging.itemsCountPerPage}}
+      <pnp-documentcardshimmers class="template--card" data-ui-test-id="fakeCard"
+        data-theme-variant="{{JSONstringify @root.theme}}"
+        data-is-compact="{{@root.properties.layoutProperties.isCompact}}">
+      </pnp-documentcardshimmers>
+      {{/times}}
+
+      <!-- Generate fake items to correctly align cards on rows using flexbox -->
+      {{#times @root.properties.layoutProperties.preferedCardNumberPerRow}}
+      <pnp-documentcard class="template--card" data-ui-test-id="fakeCard"
+        data-theme-variant="{{JSONstringify @root.theme}}" style="visibility:hidden;height: 0;padding: 0">
+      </pnp-documentcard>
+      {{/times}}
+    </div>
+
+  </div>
+</content>
+
+
+
+
+

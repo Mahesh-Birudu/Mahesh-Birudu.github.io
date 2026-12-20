@@ -33,6 +33,8 @@
           "showText": "Show container",
           "initiallyHidden": false,
           "gap": 16,
+          "columnPadding": [],
+          "removeWebPartPadding": true,
           "breakpoint": 768,
           "sectionClass": "CanvasSection",
           "webPartClass": "ControlZone"

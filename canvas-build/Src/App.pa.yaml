@@ -1,0 +1,16 @@
+App:
+  Properties:
+    OnStart: |-
+      =ClearCollect(
+          colChiruFlixCatalog,
+          ChiruFlixCatalog
+      );
+
+      Set(
+          varCarousel,
+          LookUp(
+              colChiruFlixCatalog,
+              Category = "Carousel"
+          )
+      );
+    Theme: =PowerAppsTheme

@@ -10,6 +10,7 @@ test("parses SharePoint field names and preserves available metadata", () => {
         Title: "Featured title",
         Movie: "Feature",
         Category: "Movies",
+        Channel: "ChiruFlix",
         Genre: "Action",
         ThumbnailURL: "https://example.test/thumbnail.jpg",
         YouTubeURL: "https://www.youtube.com/watch?v=abcdefghijk"
@@ -25,6 +26,7 @@ test("parses SharePoint field names and preserves available metadata", () => {
     videoUrl: "https://www.youtube.com/watch?v=abcdefghijk",
     movie: "Feature",
     category: "Movies",
+    channel: "ChiruFlix",
     genre: "Action"
   });
 });

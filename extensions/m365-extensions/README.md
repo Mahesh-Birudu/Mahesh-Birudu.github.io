@@ -1,5 +1,13 @@
 # Dev Stories extensions
 
+## Metrics site footer — version 1.8.12.0
+
+The existing Application Customizer also renders a responsive Bottom-placeholder footer on modern Metrics pages. Its logo is `/sites/metrics/SiteAssets/Devstories.svg`. The `Footer` list supplies Title, Sort Order, URL and Group Header; display names are resolved to internal field names. Headings display once per trimmed group, links follow numeric Sort Order then Id, and groups follow their first sorted item. Blank or unsafe URLs render plain text. Blank groups have no visible heading. No list data is rewritten.
+
+The footer imports `@mahesh/m365-cache-service` from `libraries/m365-cache-service`. Metadata is cached for five minutes and item pages for one minute in user-scoped memory, with concurrent request deduplication. Navigation reads use cached content until expiry; there is no background polling or persistent storage. Reloading the browser starts fresh. The footer remains independent of `disableSuiteIntegration`; existing header behavior is retained. The existing solution and component IDs are preserved.
+
+
+
 ## Compact sparkle launcher — version 1.7.1.0
 
 The launcher uses a clean four-point sparkle with a coral/red/charcoal gradient, replacing the previous multi-shape AI logo. The transparent button is 52px square on desktop and 44px on mobile, with a 32px icon in the panel heading. Its accessible name, tooltip, focus restoration and saved agent connection are retained. Reduced-motion preferences are respected. Both package and component versions are built together before deployment to avoid stale SPFx manifests.
@@ -93,3 +101,8 @@ The SharePoint mobile app supplies native navigation and may display its own flo
 ## Current live UI — 1.8.10
 
 The desktop launcher uses the portfolio circular gradient treatment. The chat opens as a compact desktop dialog and a flush bottom sheet on mobile, with short prompts, a signed-in user greeting, and a send arrow shown after typing. Existing authenticated agent invocation, permission checks and capacity requirements remain unchanged. The mobile filter drawer now includes global option search, Reset and Show results; the desktop toggle includes a funnel and state chevron. See [the deployment verification](../../docs/LIVE-DEPLOYMENT-2026-12-05.md) for versions and validation.
+
+
+### Footer placement compatibility
+
+SharePoint renders its Bottom placeholder outside the modern page scroll region. To keep the footer after page content, the extension places only its own footer host at the end of `[data-automation-id="contentScrollRegion"]`. A mutation observer reattaches it after navigation rebuilds, and disposal removes its host and observer. No native content is moved or styled. If the scroll region is absent, the Bottom placeholder is the fallback. This stable data attribute is still SharePoint markup and must be checked after Microsoft layout updates.

@@ -58,11 +58,13 @@ export class PageAdapter {
       }
     });
     try{
-      this.grid=this.doc.createElement('div');this.grid.className='m365-page-columns';this.grid.style.gap=`${options.gap}px`;
+      this.grid=this.doc.createElement('div');this.grid.className='m365-page-columns';this.grid.style.columnGap=`${options.gap}px`;this.grid.style.rowGap=`${options.stackGap??options.gap}px`;
       this.mount.append(this.grid);
       plan.forEach(group=>{
         const container=this.doc.createElement('section');container.className='m365-page-column';container.setAttribute('aria-label',group.name);container.dataset.containerName=group.name;
-        container.style.gap=`${options.gap}px`;this.grid?.append(container);this.containers.set(group.name,container);
+        container.style.gap=`${options.stackGap??options.gap}px`;
+        const padding=options.columnPadding?.find(c=>c.name===group.name);
+        for(const side of ['Top','Bottom','Left','Right'] as const)container.style.setProperty(`padding-${side.toLowerCase()}`,`${padding?.[`padding${side}`]??0}px`);this.grid?.append(container);this.containers.set(group.name,container);
         group.rows.forEach(row=>{
           const element=byId.get(row.webPartId) as HTMLElement;
           if(owners.has(element)||!element.parentNode)throw new Error('A web part cannot be acquired. Original layout restored.');
@@ -71,6 +73,10 @@ export class PageAdapter {
           const classAdded=!element.classList.contains('m365-page-managed-host');
           this.saved.push({element,marker,parent,next,classAdded});owners.set(element,this.owner);
           element.classList.add('m365-page-managed-host');
+          if(options.removeWebPartPadding!==false){
+            this.styles.push({element,value:element.getAttribute('style')});
+            element.style.setProperty('padding','0','important');
+          }
           // Native Flexible controls use absolute positioning; normalize only this selected control.
           element.querySelectorAll<HTMLElement>('[data-flex-control-id]').forEach(child=>{
             if(child.getAttribute('data-flex-control-id')!==row.webPartId)return;

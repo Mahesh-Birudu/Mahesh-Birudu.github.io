@@ -33,3 +33,10 @@ test('validates target, labels, advanced classes and availability',()=>{
  assert.throws(()=>validateOptions(base,new Set(['b'])));
  assert.equal(validateOptions({...base,toggleTarget:'User chosen',showText:'Expand tools',hideText:'Collapse tools'})[0].name,'User chosen');
 });
+
+test('validates named-column padding and retains legacy rows',()=>{
+ const base={...emptyOptions(),rows:[row('a','One','100',1)]};assert.equal(validateOptions(base).length,1);
+ assert.equal(validateOptions({...base,columnPadding:[{name:'One',paddingTop:0,paddingBottom:200}]}).length,1);
+ for(const paddingTop of [-1,201,1.5,NaN,Infinity])assert.throws(()=>validateOptions({...base,columnPadding:[{name:'One',paddingTop}]}),/padding/);
+ assert.equal(emptyOptions().showRestoreButton,false);
+});

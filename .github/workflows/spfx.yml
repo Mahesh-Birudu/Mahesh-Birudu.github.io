@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        project: [libraries/m365-profile-cards, libraries/m365-search-filters, webparts/m365-search-verticals, extensions/m365-extensions, webparts/m365-column-splitter, webparts/carousel]
+        project: [libraries/m365-profile-cards, libraries/m365-search-filters, webparts/m365-search-verticals, extensions/m365-extensions, webparts/m365-column-splitter, webparts/carousel, webparts/promoted-cards]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -29,3 +29,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run package
+
+  cache:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22.23.3
+      - run: node --test libraries/m365-cache-service/tests/*.test.cjs

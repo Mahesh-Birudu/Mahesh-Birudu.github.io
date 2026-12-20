@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "52373cf7-f040-43af-b9ed-0ed0ea6b5178",
+  "alias": "PromotedCardsWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage"
+  ],
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced"
+      },
+      "title": {
+        "default": "Promoted Cards"
+      },
+      "description": {
+        "default": "Scheduled, list-driven promoted stories with thumbnail images and calls to action."
+      },
+      "officeFabricIconFontName": "PictureCenter",
+      "properties": {
+        "siteUrl": "https://devstories.sharepoint.com/sites/metrics",
+        "listId": "PromotedCards",
+        "webpartTitle": "Growing our business",
+        "webpartSubtitle": "Latest client success story",
+        "buttonLabel": "View story",
+        "ctaLabel": "View more stories",
+        "ctaLink": "",
+        "maxItems": 1,
+        "openInNewTab": true
+      }
+    }
+  ]
+}

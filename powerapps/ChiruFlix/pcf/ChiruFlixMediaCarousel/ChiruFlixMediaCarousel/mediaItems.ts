@@ -5,6 +5,7 @@ export interface MediaItem {
   videoUrl: string;
   movie: string;
   category: string;
+  channel: string;
   genre: string;
 }
 
@@ -74,6 +75,7 @@ export function parseMediaItems(raw: string): MediaItemsResult {
       videoUrl: readText(record, "YouTubeURL", "VideoUrl", "videoUrl"),
       movie: readText(record, "Movie", "movie"),
       category: readText(record, "Category", "category"),
+      channel: readText(record, "Channel", "channel"),
       genre: readText(record, "Genre", "genre")
     });
   }

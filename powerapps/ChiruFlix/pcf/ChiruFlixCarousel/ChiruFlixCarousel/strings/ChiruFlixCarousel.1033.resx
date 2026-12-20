@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ChiruFlixCarousel_DisplayName" xml:space="preserve">
+    <value>ChiruFlix Carousel</value>
+  </data>
+  <data name="ChiruFlixCarousel_Description" xml:space="preserve">
+    <value>Accessible, keyboard-friendly movie carousel with catalog preview actions.</value>
+  </data>
+  <data name="ItemsJson_DisplayName" xml:space="preserve">
+    <value>Catalog items</value>
+  </data>
+  <data name="ItemsJson_Description" xml:space="preserve">
+    <value>JSON rows containing the catalog ID, title, thumbnail URL, movie, category, video URL, and channel.</value>
+  </data>
+  <data name="RowLabel_DisplayName" xml:space="preserve">
+    <value>Row label</value>
+  </data>
+  <data name="RowLabel_Description" xml:space="preserve">
+    <value>Accessible name for this carousel row.</value>
+  </data>
+  <data name="IsActive_DisplayName" xml:space="preserve">
+    <value>Is active</value>
+  </data>
+  <data name="IsActive_Description" xml:space="preserve">
+    <value>Whether this row is currently available.</value>
+  </data>
+  <data name="HasActivePreview_DisplayName" xml:space="preserve">
+    <value>Has active preview</value>
+  </data>
+  <data name="HasActivePreview_Description" xml:space="preserve">
+    <value>Whether a floating preview is open.</value>
+  </data>
+  <data name="SelectedAction_DisplayName" xml:space="preserve">
+    <value>Selected action</value>
+  </data>
+  <data name="SelectedAction_Description" xml:space="preserve">
+    <value>Last Play or More Info action selected in this carousel.</value>
+  </data>
+  <data name="SelectedItemId_DisplayName" xml:space="preserve">
+    <value>Selected item ID</value>
+  </data>
+  <data name="SelectedItemId_Description" xml:space="preserve">
+    <value>Stable catalog record identifier for the selected item.</value>
+  </data>
+  <data name="SelectedItemTitle_DisplayName" xml:space="preserve">
+    <value>Selected item title</value>
+  </data>
+  <data name="SelectedItemTitle_Description" xml:space="preserve">
+    <value>Title of the selected catalog item.</value>
+  </data>
+  <data name="SelectedMovie_DisplayName" xml:space="preserve">
+    <value>Selected movie</value>
+  </data>
+  <data name="SelectedMovie_Description" xml:space="preserve">
+    <value>Movie metadata for the selected catalog item, if available.</value>
+  </data>
+  <data name="SelectedCategory_DisplayName" xml:space="preserve">
+    <value>Selected category</value>
+  </data>
+  <data name="SelectedCategory_Description" xml:space="preserve">
+    <value>Category metadata for the selected catalog item, if available.</value>
+  </data>
+  <data name="SelectedChannel_DisplayName" xml:space="preserve">
+    <value>Selected channel</value>
+  </data>
+  <data name="SelectedChannel_Description" xml:space="preserve">
+    <value>Channel metadata for the selected catalog item, if available.</value>
+  </data>
+  <data name="SelectedVideoUrl_DisplayName" xml:space="preserve">
+    <value>Selected video URL</value>
+  </data>
+  <data name="SelectedVideoUrl_Description" xml:space="preserve">
+    <value>YouTube URL for the selected catalog item, if available.</value>
+  </data>
+  <data name="OnAction_DisplayName" xml:space="preserve">
+    <value>On carousel action</value>
+  </data>
+  <data name="OnAction_Description" xml:space="preserve">
+    <value>Runs when Play or More Info is selected.</value>
+  </data>
+</root>

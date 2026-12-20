@@ -1,0 +1,157 @@
+.ds-promoted {
+    font-family: "Segoe UI", sans-serif;
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    color: #333
+}
+
+.ds-promoted * {
+    box-sizing: border-box
+}
+
+.ds-promoted header {
+    display: grid;
+    gap: 10px
+}
+
+.ds-promoted h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0;
+    color: #292929
+}
+
+.ds-promoted-subtitle {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+    margin: 0
+}
+
+.ds-promoted-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px
+}
+
+.ds-promoted-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #f9fafb;
+    border: 1px solid #e7e7e7;
+    overflow: hidden
+}
+
+.ds-promoted-image {
+    width: 100%;
+    aspect-ratio: 16/7;
+    object-fit: cover;
+    display: block
+}
+
+.ds-promoted-placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 160px;
+    background: linear-gradient(120deg, #ece9e9, #f5e6e8);
+    font-size: 36px;
+    color: #a32439
+}
+
+.ds-promoted-content {
+    padding: 24px 20px;
+    display: grid;
+    gap: 12px;
+    flex: 1;
+    overflow-wrap: anywhere
+}
+
+.ds-promoted h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 600;
+    margin: 0
+}
+
+.ds-promoted-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    white-space: pre-line
+}
+
+.ds-promoted-button {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    background: linear-gradient(90deg, #5236ab, #a82465, #e31937);
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600
+}
+
+.ds-promoted-button:hover {
+    filter: brightness(.9);
+    text-decoration: none
+}
+
+.ds-promoted footer {
+    display: flex;
+    justify-content: flex-end
+}
+
+.ds-promoted-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: #5236ab;
+    text-decoration: none;
+    min-height: 44px
+}
+
+.ds-promoted-more:hover {
+    text-decoration: underline
+}
+
+.ds-promoted a:focus-visible {
+    outline: 3px solid #005a9e;
+    outline-offset: 3px
+}
+
+.ds-promoted-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%)
+}
+
+@media(max-width:480px) {
+    .ds-promoted h2 {
+        font-size: 24px
+    }
+
+    .ds-promoted-content {
+        padding: 20px 16px
+    }
+
+    .ds-promoted-button {
+        padding: 14px 16px
+    }
+}
+
+@media(forced-colors:active) {
+    .ds-promoted-button {
+        background: ButtonFace;
+        color: ButtonText !important;
+        border: 1px solid ButtonText
+    }
+}

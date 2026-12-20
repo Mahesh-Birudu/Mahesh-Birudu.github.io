@@ -1,0 +1,13 @@
+{
+  "solution": {
+    "name": "dev-stories-promoted-cards-client-side-solution",
+    "id": "3a43fda4-253b-475d-84fb-312cb4a4dc1d",
+    "version": "1.0.1.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  },
+  "paths": {
+    "zippedPackage": "solution/dev-stories-promoted-cards.sppkg"
+  }
+}

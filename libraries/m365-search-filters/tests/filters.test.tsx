@@ -81,3 +81,14 @@ test('option search exists even with two values and selection sorting does not m
 
 test('mobile global option search survives PnP remount and does not change selections',()=>{const state={mobileOpen:true,expanded:{},queries:{},globalQuery:''};const v=setup({viewState:state});try{const input=v.host.querySelector('input[aria-label="Find a filter option"]') as HTMLInputElement;act(()=>{input.value='engineer';Simulate.change(input);});assert.match(v.host.querySelector('.m365-filters-drawer-body')!.textContent||'',/Engineering/);assert.equal(v.host.querySelectorAll('.m365-filters-option').length,1);assert.equal(v.calls.length,0);v.remount();assert.equal((v.host.querySelector('input[aria-label="Find a filter option"]') as HTMLInputElement).value,'engineer');assert.equal(v.host.querySelectorAll('.m365-filters-option').length,1);}finally{v.cleanup();}});
 test('mobile Show results applies a pending draft and closes the drawer',()=>{const state={mobileOpen:true,expanded:{},queries:{},appliedSelection:'[]'};const v=setup({viewState:state});try{act(()=>{(v.host.querySelector('.m365-filters-show-results') as HTMLButtonElement).click();});assert.deepEqual(v.calls,[['apply']]);assert.equal(v.host.querySelector('dialog'),null);}finally{v.cleanup();}});
+
+import {filterLabel} from '../src/components/filterLabel';
+test('date filter labels hide technical timestamps while retaining original query tokens',()=>{const value={name:'From 2026-11-20T03:14:28.2640000Z up to 2026-12-13T03:14:28.2640000Z',value:'range(opaque)',selected:false};const filter={...group,filterName:'Created',selectedTemplate:'DateRangeFilterTemplate'};assert.equal(filterLabel(filter,value),'From 20 Nov 2026 up to 13 Dec 2026');assert.equal(value.value,'range(opaque)');assert.equal(filterLabel(group,value),value.name);});
+
+import {rememberTaxonomyLabels} from '../src/components/taxonomyLabels';
+test('indexed taxonomy labels replace IDs without altering filter tokens',()=>{
+ const raw='GP0|#b86b1378-f28f-41f8-ad48-ca1c441f40a0;L0|#0b86b1378-f28f-41f8-ad48-ca1c441f40a0|Germany;GTSet|#f12a2502-8ebe-4887-bba7-6668def3151f';
+ assert.equal(rememberTaxonomyLabels(raw),true);assert.equal(rememberTaxonomyLabels(raw),false);
+ const value={name:'or(GP0|#b86b1378-f28f-41f8-ad48-ca1c441f40a0,L0|#0b86b1378-f28f-41f8-ad48-ca1c441f40a0)',value:'or(GP0|#b86b1378-f28f-41f8-ad48-ca1c441f40a0,L0|#0b86b1378-f28f-41f8-ad48-ca1c441f40a0)',selected:false};
+ const token=value.value;assert.equal(filterLabel({...group,filterName:'RefinableString54'},value),'Germany');assert.equal(value.value,token);
+});

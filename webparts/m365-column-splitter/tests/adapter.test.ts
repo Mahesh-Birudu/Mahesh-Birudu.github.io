@@ -67,3 +67,14 @@ test('mobile media changes stack columns and unregister on restoration',()=>{
  f.adapter.apply(f.options,validateOptions(f.options),()=>{});assert.equal((f.mount.firstElementChild as HTMLElement).style.gridTemplateColumns,'minmax(0, 1fr)');
  change!({matches:false});assert.equal((f.mount.firstElementChild as HTMLElement).style.gridTemplateColumns,'minmax(0, 25fr) minmax(0, 75fr)');f.adapter.restore();assert.equal(removed,true);f.dom.window.close();
 });
+
+test('column padding is isolated and native wrapper styles restore exactly',()=>{
+ const f=fixture();const first=f.doc.getElementById(ids[0])!,second=f.doc.getElementById(ids[1])!;first.setAttribute('style','padding: 3px 4px; color: red;');const before=first.getAttribute('style');
+ f.options.columnPadding=[{name:'Tools',paddingTop:20,paddingBottom:0,paddingLeft:12,paddingRight:8}];f.adapter.apply(f.options,validateOptions(f.options),()=>{});
+ const column=f.mount.querySelector<HTMLElement>('[data-container-name="Tools"]')!;assert.equal(column.style.paddingTop,'20px');assert.equal(column.style.paddingBottom,'0px');assert.equal(column.style.paddingLeft,'12px');assert.equal(column.style.paddingRight,'8px');assert.equal(first.style.paddingTop,'0px');assert.equal(second.style.paddingTop,'0px');assert.equal(f.controller.style.padding,'');
+ f.adapter.restore();assert.equal(first.getAttribute('style'),before);assert.equal(second.getAttribute('style'),null);f.dom.window.close();
+});
+test('native padding can be retained when removal is disabled',()=>{
+ const f=fixture();const first=f.doc.getElementById(ids[0])!;first.style.paddingTop='9px';f.options.removeWebPartPadding=false;
+ f.adapter.apply(f.options,validateOptions(f.options),()=>{});assert.equal(first.style.paddingTop,'9px');f.adapter.restore();assert.equal(first.style.paddingTop,'9px');f.dom.window.close();
+});

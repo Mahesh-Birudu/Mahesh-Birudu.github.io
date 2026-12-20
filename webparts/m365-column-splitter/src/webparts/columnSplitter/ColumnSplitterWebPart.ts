@@ -1,3 +1,4 @@
+import {HomePageAlignment} from './HomePageAlignment';
 import * as React from 'react';
 import * as ReactDom from 'react-dom';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
@@ -15,11 +16,13 @@ export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProper
   private theme:SearchTheme|undefined;
   private hasRendered=false;
   private editorOpen=false;
+  private homeAlignment:HomePageAlignment|undefined;
   private get options():LayoutOptions{return {...emptyOptions(),...this.properties.layoutOptions};}
   protected onThemeChanged(theme:SearchTheme|undefined):void {this.theme=theme;if(this.hasRendered)this.render();}
   public render():void {
     this.hasRendered=true;
     // Restore moved native nodes before SharePoint/React replaces our own rendering tree.
+    this.homeAlignment?.dispose();this.homeAlignment=undefined;
     ReactDom.unmountComponentAtNode(this.domElement);
     const options=this.options;
     const editing=this.displayMode===DisplayMode.Edit;
@@ -39,8 +42,9 @@ export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProper
       children.push(React.createElement(PageLayoutView,{key:'runtime',options,controller:this.domElement}));
     }
     ReactDom.render(React.createElement('div',{className:'m365-page-controller',style:brandStyle(this.theme) as React.CSSProperties},children),this.domElement);
+    if(!editing&&this.properties.enabled!==false){this.homeAlignment=new HomePageAlignment(this.domElement);this.homeAlignment.start();}
   }
-  protected onDispose():void {this.domElement.closest('[data-automation-id="CanvasControl"]')?.classList.remove('m365-layout-controller-host');ReactDom.unmountComponentAtNode(this.domElement);}
+  protected onDispose():void {this.homeAlignment?.dispose();this.domElement.closest('[data-automation-id="CanvasControl"]')?.classList.remove('m365-layout-controller-host');ReactDom.unmountComponentAtNode(this.domElement);}
   protected getPropertyPaneConfiguration():IPropertyPaneConfiguration {return {pages:[{header:{description:'Arrange selected existing page web parts into your named containers. Configure all widths and orders yourself.'},groups:[{groupName:'Page layout',groupFields:[
     PropertyPaneToggle('enabled',{label:'Enable configured layout',onText:'On',offText:'Off'}),
     PropertyPaneTextField('groupName',{label:'Controller label'}),

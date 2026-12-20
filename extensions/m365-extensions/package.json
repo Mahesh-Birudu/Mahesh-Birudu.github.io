@@ -1,6 +1,6 @@
 {
   "name": "m365-extensions",
-  "version": "1.8.10",
+  "version": "1.8.14",
   "private": true,
   "engines": {
     "node": ">=22.22.2 <23"
@@ -23,7 +23,8 @@
     "react-dom": "17.0.1",
     "tslib": "2.8.1",
     "@fluentui/react": "8.125.8",
-    "@microsoft/sp-page-context": "1.23.0"
+    "@microsoft/sp-page-context": "1.23.0",
+    "@mahesh/m365-cache-service": "file:../../libraries/m365-cache-service"
   },
   "devDependencies": {
     "@microsoft/spfx-web-build-rig": "1.23.0",

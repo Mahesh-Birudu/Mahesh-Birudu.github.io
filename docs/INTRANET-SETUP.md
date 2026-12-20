@@ -6,12 +6,12 @@ This guide describes the source published with the portfolio, not a tenant provi
 
 | Component | Folder | Package version | Purpose |
 | --- | --- | --- | --- |
-| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.8.10.0 | Application Customizer with modules and owner settings |
+| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.8.12.0 | Application Customizer with modules and owner settings |
 | Home carousel | webparts/carousel | 1.0.1.0 | Static page properties, inline editor, image frame and quick links |
 | People profile cards | libraries/m365-profile-cards | 1.5.2.0 | PnP extensibility library, Graph profiles/photos/presence, right slide-out |
 | Search filters | libraries/m365-search-filters | 1.0.11.0 | Searchable popup options, Apply/Clear and selected chips |
 | Search verticals | webparts/m365-search-verticals | 1.0.1.0 | Configurable tabs and PnP dynamic-data source |
-| Page Column Controller | webparts/m365-column-splitter | 2.0.4.0 | Groups existing web parts by container name and percentage |
+| Page Column Controller | webparts/m365-column-splitter | 2.0.5.0 | Groups existing web parts by container name and percentage |
 | Shared brand tokens | libraries/m365-search-brand | 1.0.0 | Local package consumed by sibling projects; no SPPKG |
 
 The validated integration target is PnP Modern Search 4.25.0, SPFx 1.23.0, React 17.0.1, TypeScript 5.8.3, Heft 1.3.3 and Node 22.23.3. PnPjs is 4.22.0 where used. These are pinned project versions, not a recommendation to upgrade unrelated tenants to whatever is newest. Keep sibling folders together because file dependencies resolve relatively.
@@ -184,7 +184,7 @@ In Manage columns select actual web-part instances and enter container name, wid
 
 Source inspection and project behavior were reviewed on 2026-10-25. Administrative interfaces and provider availability can change; verify permissions and compatibility before adopting a different version.
 
-The header mega menu in 1.8.10.0 uses a compact photo tile, grouped links, a 1200px width limit and a viewport-aware scroll area. Existing menu settings stay compatible; direct child links are grouped under Explore. Owners can replace the featured image through Edit.
+The header mega menu in 1.8.12.0 uses a compact photo tile, grouped links, a 1200px width limit and a viewport-aware scroll area. Existing menu settings stay compatible; direct child links are grouped under Explore. Owners can replace the featured image through Edit.
 
 The suite header displays INTRANET | Dev Stories, centers the brand-outlined native search, hides Next steps, Feedback and Help, and positions native Settings beside stock. Owners can update each corresponding Microsoft selector in Navigation configuration. Settings stays inside Microsoft's own event container.
 
@@ -192,3 +192,22 @@ The suite header displays INTRANET | Dev Stories, centers the brand-outlined nat
 ## Intranet assistant update
 
 The company-header package now contains the compact branded in-page chat panel with Fluent UI controls and a growing composer. Setup and security boundaries are documented in extensions/m365-extensions/docs/COPILOT-SETUP.md. Live AI replies require authorized Copilot Studio capacity; the verified tenant has no credits and paid billing remains disabled.
+
+
+## Optional Promoted Cards web part
+
+Promoted Cards is a separate list-driven web part, version **1.0.0.0**, in webparts/promoted-cards/. It is not included in the existing six-package intranet download bundle. Build and deploy its own SPPKG; follow [its setup instructions](../webparts/promoted-cards/README.md) for the PromotedCards list schema, scheduling and thumbnail URLs.
+
+
+### Column controller 2.0.5.0 — per-web-part spacing
+
+After Stack order, set independent top, bottom, left and right padding in pixels for each assigned web part (0–200). Blank keeps its existing padding; zero removes that side. Padding does not affect the controller or entire column and original styles are restored in edit/recovery mode. Under Visibility control, enable Show Restore original layout button only when needed; it is hidden by default, including existing saved configurations. Automatic edit-mode restoration remains enabled.
+
+
+## Metrics site footer (1.8.12.0)
+
+The existing company-header extension also owns the Bottom placeholder on modern pages in the Metrics site. Upload the logo as `SiteAssets/Devstories.svg`. Maintain the `Footer` list columns Title, Sort Order (Number), URL (Hyperlink or text), and Group Header (text). Equal trimmed group names share one visible heading and a vertical list of links. Groups follow their lowest Sort Order; links follow numeric Sort Order then item ID. Blank group names render links without a heading. Blank or unsafe URLs render text. Existing data is never rewritten.
+
+The footer uses the shared `libraries/m365-cache-service` package, with five-minute field metadata and one-minute list-page caches scoped to the signed-in user and source site. Concurrent requests are deduplicated. Cache is memory-only; navigation reuses entries until expiry and a browser reload starts fresh. List edits appear on the next load after expiry, without polling.
+
+Update the existing SPPKG in App Catalog and upgrade the installed app on Metrics if SharePoint offers an update. Keep the existing solution/component GUIDs and registration. Verify the footer on Home and another modern page, grouped sorting, logo rendering, wrapping, keyboard focus, and the unchanged header. List/library administration screens are excluded.

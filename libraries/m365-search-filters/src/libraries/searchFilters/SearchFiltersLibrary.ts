@@ -1,3 +1,4 @@
+import {TaxonomyLabelsWebComponent} from '../../webComponents/TaxonomyLabelsWebComponent';
 import { ServiceKey } from '@microsoft/sp-core-library';
 import { BaseLayout,IExtensibilityLibrary,IComponentDefinition,ILayoutDefinition,LayoutType,IFilterControlDefinition,FilterType } from '@pnp/modern-search-extensibility';
 import { SearchFiltersWebComponent,FilterOptionsWebComponent } from '../../webComponents/SearchFiltersWebComponent';
@@ -5,6 +6,7 @@ class SoftFiltersLayout extends BaseLayout<Record<string,never>> {}
 export const filterTemplate='<content id="data-content"><m365-search-filters data-instance-id="{{instanceId}}" data-filters="{{JSONstringify filters}}" data-theme-variant="{{JSONstringify theme}}"></m365-search-filters></content>';
 export class SearchFiltersLibrary implements IExtensibilityLibrary {
   public getCustomWebComponents():IComponentDefinition<unknown>[]{return [
+    {componentName:'m365-taxonomy-labels',componentClass:TaxonomyLabelsWebComponent},
     {componentName:'m365-search-filters',componentClass:SearchFiltersWebComponent},
     {componentName:'m365-filter-options',componentClass:FilterOptionsWebComponent}
   ];}

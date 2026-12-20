@@ -48,6 +48,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ChiruFlixVideoPlayer\ChiruFlixVideoPlayer.pcfproj" />
     <ProjectReference Include="..\ChiruFlixMediaCarousel\ChiruFlixMediaCarousel.pcfproj" />
+    <ProjectReference Include="..\ChiruFlixCarousel\ChiruFlixCarousel.pcfproj" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

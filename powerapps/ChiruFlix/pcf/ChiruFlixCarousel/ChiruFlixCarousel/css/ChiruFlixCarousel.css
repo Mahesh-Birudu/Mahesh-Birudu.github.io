@@ -1,0 +1,378 @@
+.chiruflix-carousel {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  color: #f7f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.chiruflix-carousel__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.chiruflix-carousel__scroller {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  outline: none;
+  touch-action: pan-x pan-y;
+}
+
+.chiruflix-carousel__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.chiruflix-carousel__scroller:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.chiruflix-carousel__track {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: max-content;
+  padding: 18px 56px;
+}
+
+.chiruflix-carousel__card {
+  flex: 0 0 clamp(200px, 22vw, 280px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  background: #17181e;
+  scroll-snap-align: start;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.chiruflix-carousel__card:hover,
+.chiruflix-carousel__card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.chiruflix-carousel__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101116;
+}
+
+.chiruflix-carousel__media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chiruflix-carousel__no-art {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  place-items: center;
+  color: #b8b8c4;
+  background: linear-gradient(135deg, #242631, #111217);
+  font-size: 13px;
+}
+
+.chiruflix-carousel__card-details {
+  min-height: 52px;
+  padding: 8px 10px 10px;
+}
+
+.chiruflix-carousel__card-details h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chiruflix-carousel__card-details p {
+  overflow: hidden;
+  margin: 4px 0 0;
+  color: #b8b8c4;
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chiruflix-carousel__arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(20, 20, 25, 0.94);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.chiruflix-carousel__arrow:hover {
+  background: #34343c;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.chiruflix-carousel__arrow--previous {
+  left: 6px;
+}
+
+.chiruflix-carousel__arrow--next {
+  right: 6px;
+}
+
+.chiruflix-carousel__arrow svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.chiruflix-carousel__preview {
+  position: fixed;
+  z-index: 2147483000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  color: #f7f7fa;
+  background: #17181e;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.72);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.chiruflix-carousel__preview-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101116;
+}
+
+.chiruflix-carousel__preview-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chiruflix-carousel__preview .chiruflix-carousel__no-art {
+  min-height: 160px;
+}
+
+.chiruflix-carousel__close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.84);
+  cursor: pointer;
+}
+
+.chiruflix-carousel__close svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.chiruflix-carousel__preview-content {
+  padding: 14px;
+}
+
+.chiruflix-carousel__preview-content h3 {
+  margin: 0 38px 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.chiruflix-carousel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chiruflix-carousel__action {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  color: #fff;
+  background: #272830;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chiruflix-carousel__action:hover:not(:disabled) {
+  background: #3a3b45;
+}
+
+.chiruflix-carousel__action--play {
+  border-color: #e50914;
+  background: #e50914;
+  font-weight: 700;
+}
+
+.chiruflix-carousel__action--play:hover:not(:disabled) {
+  background: #ba0610;
+}
+
+.chiruflix-carousel__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chiruflix-carousel__action svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.chiruflix-carousel__action--play svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chiruflix-carousel__metadata {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: #c9c9d2;
+  font-size: 12px;
+}
+
+.chiruflix-carousel__metadata > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.chiruflix-carousel__metadata dt {
+  color: #9c9da7;
+  font-weight: 600;
+}
+
+.chiruflix-carousel__metadata dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #f7f7fa;
+}
+
+.chiruflix-carousel__session-note {
+  margin: 12px 0 0;
+  color: #9c9da7;
+  font-size: 11px;
+}
+
+.chiruflix-carousel__touch-preview {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: none;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.88);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chiruflix-carousel__card:focus-within .chiruflix-carousel__touch-preview {
+  display: block;
+}
+
+.chiruflix-carousel__touch-preview:focus-visible,
+.chiruflix-carousel__close:focus-visible,
+.chiruflix-carousel__action:focus-visible,
+.chiruflix-carousel__arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.chiruflix-carousel__error {
+  padding: 12px;
+  border: 1px solid rgba(255, 110, 110, 0.65);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(70, 10, 10, 0.8);
+  font-size: 13px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .chiruflix-carousel__touch-preview {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .chiruflix-carousel__track {
+    gap: 12px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .chiruflix-carousel__card {
+    flex-basis: max(200px, min(74vw, 240px));
+  }
+
+  .chiruflix-carousel__preview-content {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chiruflix-carousel__scroller {
+    scroll-behavior: auto;
+  }
+
+  .chiruflix-carousel__card,
+  .chiruflix-carousel__arrow {
+    transition: none;
+  }
+}

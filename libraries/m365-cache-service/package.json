@@ -1,0 +1,11 @@
+{
+  "name": "@mahesh/m365-cache-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  }
+}

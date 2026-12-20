@@ -22,6 +22,7 @@ See [folder rules and migration map](docs/PROJECT-STRUCTURE.md). Future projects
 | --- | --- |
 | 00-portfolio/ | Portfolio pages, interactive sandbox, guided tour, public documentation and selected downloads |
 | extensions/m365-extensions/ | Company header, user-profile callout, stock drawer/API configuration, cascading menu and owner settings |
+| webparts/promoted-cards/ | Scheduled list-driven promoted stories and configurable calls to action |
 | webparts/carousel/ | Static configurable carousel, image frame, slide editor and quick access |
 | libraries/m365-profile-cards/ | Graph-backed people cards, photos, presence and right-side profile slide-out |
 | libraries/m365-search-filters/ | Searchable popup filters, compact Apply/Clear and immediate chip removal |
@@ -47,10 +48,12 @@ Suite-bar integration and DOM column rearrangement depend on Microsoft HTML and 
 
 | Solution | Version |
 |---|---|
-| Company header | 1.8.10.0 |
+| Company header | 1.8.12.0 |
 | Search filters | 1.0.11.0 |
 | Profile cards | 1.5.2.0 |
-| Column splitter | 2.0.4.0 |
+| Column splitter | 2.0.6.0 |
 | Search verticals | 1.0.1.0 |
 
 See [live UI deployment and verification](docs/LIVE-DEPLOYMENT-2026-12-05.md). These packages preserve existing component IDs. Reuse requires your own SharePoint configuration and published agent; no paid AI capacity is included.
+
+Shared cache utility: [libraries/m365-cache-service](libraries/m365-cache-service/) (1.0.0); consumed by Promoted Cards 1.0.1.0.

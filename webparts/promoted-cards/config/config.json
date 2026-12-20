@@ -1,0 +1,15 @@
+{
+  "version": "2.0",
+  "bundles": {
+    "promoted-cards-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/promotedCards/PromotedCardsWebPart.js",
+          "manifest": "./src/webparts/promotedCards/PromotedCardsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {}
+}
