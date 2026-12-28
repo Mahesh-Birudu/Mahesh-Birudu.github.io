@@ -30,9 +30,9 @@ jobs:
         run: |
           npm --prefix ../../libraries/m365-profile-cards ci --no-fund --no-audit --legacy-peer-deps
           npm --prefix ../../libraries/m365-profile-cards run build
+      - run: npm run build
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
       - run: npm run package
 
   cache:
