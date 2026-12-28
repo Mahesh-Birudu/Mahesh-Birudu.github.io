@@ -57,3 +57,7 @@ Suite-bar integration and DOM column rearrangement depend on Microsoft HTML and 
 See [live UI deployment and verification](docs/LIVE-DEPLOYMENT-2026-12-05.md). These packages preserve existing component IDs. Reuse requires your own SharePoint configuration and published agent; no paid AI capacity is included.
 
 Shared cache utility: [libraries/m365-cache-service](libraries/m365-cache-service/) (1.0.0); consumed by Promoted Cards 1.0.1.0.
+
+## Current release and public project guides
+
+See [verified versions and validation limits](docs/RELEASE-2026-12.md). Latest layout solution: 2.0.15.0; shared profile/document panels: 1.7.1.0; IT solution: 1.1.0.2. Public guides: [News Search](https://mahesh-birudu.github.io/projects/news-search/), [Document Management](https://mahesh-birudu.github.io/projects/document-management/), and [Information Technology](https://mahesh-birudu.github.io/projects/information-technology/).

@@ -18,3 +18,8 @@
 
 /* A complete slide occupies the track; no neighbouring project peeks through. */
 .project-track{gap:0;scrollbar-width:none;padding-bottom:0}.project-track::-webkit-scrollbar{display:none}.project-slide{flex:0 0 100%;min-width:100%;scroll-snap-stop:always}.project-visual img{object-fit:contain;background:#f4f4f2}.nav-cta{display:inline-flex;align-items:center;gap:12px}.nav-cta .ui-icon{width:20px;height:20px;flex:0 0 20px}
+
+.project-live-frame{width:100%;height:100%;min-height:420px;border:0;background:#fff;pointer-events:none}.project-visual:has(.project-live-frame){overflow:hidden}.project-links{flex-wrap:wrap}
+
+/* Preserve the palette with readable small supporting text. */
+.experience-intro>.eyebrow,.credential-note>span,.timeline-date{color:#795a3d}.client-note{color:#62625d}

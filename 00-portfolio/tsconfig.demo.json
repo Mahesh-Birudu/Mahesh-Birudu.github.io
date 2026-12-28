@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowJs": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "baseUrl": "..",
+    "paths": {
+      "react": [
+        "webparts/carousel/node_modules/@types/react"
+      ],
+      "react-dom": [
+        "webparts/carousel/node_modules/@types/react-dom"
+      ],
+      "@fluentui/react": [
+        "webparts/carousel/node_modules/@fluentui/react"
+      ],
+      "@mahesh/m365-search-brand": [
+        "libraries/m365-search-brand/index.d.ts"
+      ],
+      "@mahesh/m365-search-brand/homepage": [
+        "libraries/m365-search-brand/homepage.d.ts"
+      ],
+      "@fluentui/react/*": [
+        "webparts/carousel/node_modules/@fluentui/react/*"
+      ]
+    },
+    "typeRoots": [
+      "../webparts/carousel/node_modules/@types",
+      "../libraries/m365-profile-cards/node_modules/@types"
+    ],
+    "types": [
+      "webpack-env"
+    ]
+  },
+  "include": [
+    "projects/dev-stories-intranet/demo-src/**/*",
+    "../libraries/m365-profile-cards/src/**/*.d.ts"
+  ]
+}

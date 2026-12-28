@@ -10,3 +10,7 @@
 
 /* Dev Stories showcase palette. */
 :root{--ink:#2d2d2d;--muted:#656560;--line:#ddd;--accent:#cb202d;--paper:#fcfbf8}.tech-tags span{color:#656560}.action{border-color:#ddd}.action:hover{background:#fff3f4}.action.primary{background:#cb202d;border-color:#cb202d;color:#fff}.action.primary:hover{background:#a61d28;border-color:#a61d28}.setup-panel a:not(.guide-link){color:#a61d28}.video-shell{background:#2d2d2d;border-color:#454545;box-shadow:0 16px 40px #2d2d2d12}video{background:#2d2d2d}code{background:#f4f4f2}th{background:#f4f4f2}.interactive-section{background:#f4f4f2}.feature-grid article{border-top:3px solid #cb202d}
+
+.setup-panel{margin:24px auto;padding:24px;max-width:1180px}.setup-panel pre{overflow:auto;padding:20px;background:#2d2d2d;color:white;white-space:pre}.setup-panel p,.setup-panel li{line-height:1.8}.public-owner{font-size:13px;display:flex;gap:6px;align-items:center}
+
+code{color:#343b43}pre code{color:inherit;background:transparent}

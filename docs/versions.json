@@ -1,0 +1,183 @@
+{
+  "verifiedFrom": "local package.json and config/package-solution.json",
+  "projects": [
+    {
+      "path": "webparts/carousel",
+      "name": "dev-stories-carousel",
+      "npm": "1.0.2",
+      "solution": "1.0.2.0",
+      "solutionId": "a13fc128-617d-4f88-97d9-d692a28d64a4",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-webpart-base": "1.23.0",
+        "@microsoft/sp-property-pane": "1.23.0",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@fluentui/react": "8.125.8",
+        "@microsoft/sp-page-context": "1.23.0"
+      },
+      "engine": ">=22.22.2 <23"
+    },
+    {
+      "path": "webparts/information-technology",
+      "name": "information-technology",
+      "npm": "1.1.2",
+      "solution": "1.1.0.2",
+      "solutionId": "da5d6124-f0e6-480b-a878-ab270da9cb08",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-webpart-base": "1.23.0",
+        "@microsoft/sp-property-pane": "1.23.0",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@fluentui/react": "8.125.8",
+        "@microsoft/sp-page-context": "1.23.0",
+        "@microsoft/sp-http": "1.23.0",
+        "@mahesh/m365-cache-service": "file:../../libraries/m365-cache-service",
+        "@mahesh/m365-search-brand": "file:../../libraries/m365-search-brand",
+        "@pnp/sp": "4.22.0",
+        "m365-profile-cards": "file:../../libraries/m365-profile-cards"
+      },
+      "engine": ">=22.22.2 <23"
+    },
+    {
+      "path": "webparts/m365-column-splitter",
+      "name": "m365-column-splitter",
+      "npm": "2.0.15",
+      "solution": "2.0.15.0",
+      "solutionId": "9cc73b15-92ab-4e47-8cb5-d7e1caf015e5",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-webpart-base": "1.23.0",
+        "@microsoft/sp-property-pane": "1.23.0",
+        "@mahesh/m365-search-brand": "file:../../libraries/m365-search-brand",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1"
+      },
+      "engine": ">=22.22.2 <23"
+    },
+    {
+      "path": "webparts/m365-search-verticals",
+      "name": "m365-search-verticals",
+      "npm": "1.0.1",
+      "solution": "1.0.1.0",
+      "solutionId": "e0601419-0d36-419b-ab91-64a218e6aa36",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-webpart-base": "1.23.0",
+        "@microsoft/sp-property-pane": "1.23.0",
+        "@mahesh/m365-search-brand": "file:../../libraries/m365-search-brand",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@microsoft/sp-dynamic-data": "1.23.0",
+        "@fluentui/react": "8.125.8"
+      },
+      "engine": ">=22.22.2 <23"
+    },
+    {
+      "path": "webparts/promoted-cards",
+      "name": "dev-stories-promoted-cards",
+      "npm": "1.0.1",
+      "solution": "1.0.1.0",
+      "solutionId": "3a43fda4-253b-475d-84fb-312cb4a4dc1d",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-webpart-base": "1.23.0",
+        "@microsoft/sp-property-pane": "1.23.0",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@fluentui/react": "8.125.8",
+        "@microsoft/sp-page-context": "1.23.0",
+        "@microsoft/sp-http": "1.23.0",
+        "@mahesh/m365-cache-service": "file:../../libraries/m365-cache-service"
+      },
+      "engine": ">=22.22.2 <23"
+    },
+    {
+      "path": "libraries/m365-cache-service",
+      "name": "@mahesh/m365-cache-service",
+      "npm": "1.0.0",
+      "solution": null,
+      "solutionId": null,
+      "dependencies": {},
+      "engine": null
+    },
+    {
+      "path": "libraries/m365-profile-cards",
+      "name": "m365-profile-cards",
+      "npm": "1.7.1",
+      "solution": "1.7.1.0",
+      "solutionId": "a1fca27b-298d-40e5-b15d-a86d6a3944db",
+      "dependencies": {
+        "@fluentui/react": "8.125.8",
+        "@mahesh/m365-search-brand": "file:../m365-search-brand",
+        "@microsoft/sp-component-base": "1.23.0",
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-http": "1.23.0",
+        "@microsoft/sp-lodash-subset": "1.23.0",
+        "@microsoft/sp-page-context": "1.23.0",
+        "@pnp/graph": "4.22.0",
+        "@pnp/modern-search-extensibility": "2.2.0",
+        "pdfjs-dist": "5.7.284",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@mahesh/m365-cache-service": "file:../m365-cache-service"
+      },
+      "engine": ">=22.22.2 <23.0.0"
+    },
+    {
+      "path": "libraries/m365-search-brand",
+      "name": "@mahesh/m365-search-brand",
+      "npm": "1.0.5",
+      "solution": null,
+      "solutionId": null,
+      "dependencies": {},
+      "engine": null
+    },
+    {
+      "path": "libraries/m365-search-filters",
+      "name": "m365-search-filters",
+      "npm": "1.0.14",
+      "solution": "1.0.14.0",
+      "solutionId": "e94b2619-5b52-47a4-a2d6-d8d01c9ac7a1",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@pnp/modern-search-extensibility": "2.2.0",
+        "tslib": "2.8.1",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "@microsoft/sp-component-base": "1.23.0",
+        "@microsoft/sp-lodash-subset": "1.23.0",
+        "@mahesh/m365-search-brand": "file:../m365-search-brand"
+      },
+      "engine": ">=22.22.2 <23.0.0"
+    },
+    {
+      "path": "extensions/m365-extensions",
+      "name": "m365-extensions",
+      "npm": "1.8.15",
+      "solution": "1.8.15.0",
+      "solutionId": "b823ce09-3f1a-48c4-b960-3b6d63536de9",
+      "dependencies": {
+        "@microsoft/sp-core-library": "1.23.0",
+        "@microsoft/sp-application-base": "1.23.0",
+        "@microsoft/sp-http": "1.23.0",
+        "@pnp/sp": "4.22.0",
+        "@mahesh/m365-search-brand": "file:../../libraries/m365-search-brand",
+        "react": "17.0.1",
+        "react-dom": "17.0.1",
+        "tslib": "2.8.1",
+        "@fluentui/react": "8.125.8",
+        "@microsoft/sp-page-context": "1.23.0",
+        "@mahesh/m365-cache-service": "file:../../libraries/m365-cache-service"
+      },
+      "engine": ">=22.22.2 <23"
+    }
+  ]
+}

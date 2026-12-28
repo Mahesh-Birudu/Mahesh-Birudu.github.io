@@ -4,7 +4,7 @@
 
 | Category | Meaning | Current projects |
 | --- | --- | --- |
-| webparts/ | A separately deployable SPFx WebPart component that page authors add to a page | carousel, m365-search-verticals, m365-column-splitter, promoted-cards |
+| webparts/ | A separately deployable SPFx WebPart component that page authors add to a page | carousel, m365-search-verticals, m365-column-splitter, promoted-cards, information-technology |
 | extensions/ | An SPFx extension that customizes the host experience, rather than a page web part | m365-extensions: company-header Application Customizer, profile callout, stock and cascading-menu modules |
 | libraries/ | PnP Search extensibility or registered custom web components consumed by other parts; also shared utility packages | m365-profile-cards, m365-search-filters, m365-search-brand, m365-cache-service |
 

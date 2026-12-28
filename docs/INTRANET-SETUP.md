@@ -6,22 +6,22 @@ This guide describes the source published with the portfolio, not a tenant provi
 
 | Component | Folder | Package version | Purpose |
 | --- | --- | --- | --- |
-| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.8.12.0 | Application Customizer with modules and owner settings |
+| Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.8.15.0 | Application Customizer with modules and owner settings |
 | Home carousel | webparts/carousel | 1.0.1.0 | Static page properties, inline editor, image frame and quick links |
-| People profile cards | libraries/m365-profile-cards | 1.5.2.0 | PnP extensibility library, Graph profiles/photos/presence, right slide-out |
+| People profile cards | libraries/m365-profile-cards | 1.7.1.0 | PnP extensibility library, Graph profiles/photos/presence, right slide-out |
 | Search filters | libraries/m365-search-filters | 1.0.11.0 | Searchable popup options, Apply/Clear and selected chips |
 | Search verticals | webparts/m365-search-verticals | 1.0.1.0 | Configurable tabs and PnP dynamic-data source |
-| Page Column Controller | webparts/m365-column-splitter | 2.0.5.0 | Groups existing web parts by container name and percentage |
+| Page Column Controller | webparts/m365-column-splitter | 2.0.15.0 | Groups existing web parts by container name and percentage |
 | Shared brand tokens | libraries/m365-search-brand | 1.0.0 | Local package consumed by sibling projects; no SPPKG |
 
-The validated integration target is PnP Modern Search 4.25.0, SPFx 1.23.0, React 17.0.1, TypeScript 5.8.3, Heft 1.3.3 and Node 22.23.3. PnPjs is 4.22.0 where used. These are pinned project versions, not a recommendation to upgrade unrelated tenants to whatever is newest. Keep sibling folders together because file dependencies resolve relatively.
+The validated integration target is PnP Modern Search 4.25.0, SPFx 1.23.0, React 17.0.1, TypeScript 5.8.3, Heft 1.3.3 and Node 22.x (local verification: 22.24.0). PnPjs is 4.22.0 where used. These are pinned project versions, not a recommendation to upgrade unrelated tenants to whatever is newest. Keep sibling folders together because file dependencies resolve relatively.
 
 ## 2. Prerequisites and responsibilities
 
 - A SharePoint Online development site, tenant or site app catalog, page editing rights and site-owner access for configuration.
 - An administrator who can deploy reviewed SPFx packages and approve the requested delegated Microsoft Graph access.
 - A directory administrator/data owner who maintains people's organization and contact attributes.
-- Node 22.23.3 and npm 10.9.9 for reproducible builds. Heft is installed per project; do not use Gulp for these projects.
+- Node 22.x (local verification: 22.24.0) and npm 10.9.9 for reproducible builds. Heft is installed per project; do not use Gulp for these projects.
 - Test first on a separate page. Keep the previous packages, page versions and Site Assets templates for rollback.
 
 The header's native Microsoft suite-bar adapter and the column controller's page rearrangement depend on Microsoft DOM structure. They are not supported Microsoft customization APIs. The supported SPFx Top placeholder hosts the cascading menu. Organization branding is configured separately through Microsoft 365 settings. A fully flash-free first frame before SPFx loads cannot be guaranteed.
@@ -184,7 +184,7 @@ In Manage columns select actual web-part instances and enter container name, wid
 
 Source inspection and project behavior were reviewed on 2026-10-25. Administrative interfaces and provider availability can change; verify permissions and compatibility before adopting a different version.
 
-The header mega menu in 1.8.12.0 uses a compact photo tile, grouped links, a 1200px width limit and a viewport-aware scroll area. Existing menu settings stay compatible; direct child links are grouped under Explore. Owners can replace the featured image through Edit.
+The header mega menu in 1.8.15.0 uses a compact photo tile, grouped links, a 1200px width limit and a viewport-aware scroll area. Existing menu settings stay compatible; direct child links are grouped under Explore. Owners can replace the featured image through Edit.
 
 The suite header displays INTRANET | Dev Stories, centers the brand-outlined native search, hides Next steps, Feedback and Help, and positions native Settings beside stock. Owners can update each corresponding Microsoft selector in Navigation configuration. Settings stays inside Microsoft's own event container.
 
@@ -196,18 +196,49 @@ The company-header package now contains the compact branded in-page chat panel w
 
 ## Optional Promoted Cards web part
 
-Promoted Cards is a separate list-driven web part, version **1.0.0.0**, in webparts/promoted-cards/. It is not included in the existing six-package intranet download bundle. Build and deploy its own SPPKG; follow [its setup instructions](../webparts/promoted-cards/README.md) for the PromotedCards list schema, scheduling and thumbnail URLs.
+Promoted Cards is a separate list-driven web part, version **1.0.1.0**, in webparts/promoted-cards/. It is included in the refreshed complete intranet download bundle. Build and deploy its own SPPKG; follow [its setup instructions](../webparts/promoted-cards/README.md) for the PromotedCards list schema, scheduling and thumbnail URLs.
 
 
-### Column controller 2.0.5.0 — per-web-part spacing
+### Column controller 2.0.15.0 — per-web-part spacing
 
 After Stack order, set independent top, bottom, left and right padding in pixels for each assigned web part (0–200). Blank keeps its existing padding; zero removes that side. Padding does not affect the controller or entire column and original styles are restored in edit/recovery mode. Under Visibility control, enable Show Restore original layout button only when needed; it is hidden by default, including existing saved configurations. Automatic edit-mode restoration remains enabled.
 
 
-## Metrics site footer (1.8.12.0)
+## Metrics site footer (1.8.15.0)
 
 The existing company-header extension also owns the Bottom placeholder on modern pages in the Metrics site. Upload the logo as `SiteAssets/Devstories.svg`. Maintain the `Footer` list columns Title, Sort Order (Number), URL (Hyperlink or text), and Group Header (text). Equal trimmed group names share one visible heading and a vertical list of links. Groups follow their lowest Sort Order; links follow numeric Sort Order then item ID. Blank group names render links without a heading. Blank or unsafe URLs render text. Existing data is never rewritten.
 
 The footer uses the shared `libraries/m365-cache-service` package, with five-minute field metadata and one-minute list-page caches scoped to the signed-in user and source site. Concurrent requests are deduplicated. Cache is memory-only; navigation reuses entries until expiry and a browser reload starts fresh. List edits appear on the next load after expiry, without polling.
 
 Update the existing SPPKG in App Catalog and upgrade the installed app on Metrics if SharePoint offers an update. Keep the existing solution/component GUIDs and registration. Verify the footer on Home and another modern page, grouped sorting, logo rendering, wrapping, keyboard focus, and the unchanged header. List/library administration screens are excluded.
+
+
+## 16. Current search, documents and IT rollout
+
+See [the verified December release manifest](https://github.com/Mahesh-Birudu/Mahesh-Birudu.github.io/blob/main/docs/RELEASE-2026-12.md) for all ten actual project versions. Column Controller is 2.0.15.0 and Profile Cards is 1.7.1.0. The IT solution is 1.1.0.2 (npm 1.1.2).
+
+Keep existing page queries, refiners and column assignments. Enable the same Column Controller on News.aspx, ModernPnp.aspx, DocumentManagement.aspx and InformationTechnology.aspx. It reuses the homepage sizing, keeps the header gradient through the selected description, and restores authoring layout in edit mode. Its route scope is currently the Metrics page paths; adapt and retest that explicit scope for another site.
+
+The reviewed News template is SiteAssets/News/news-results.html. It preserves the existing custom metadata bindings, including RefinableString54/55/59 and the configured Channel/Article Importance fields. Do not replace mappings or queries blindly. The document templates live in libraries/m365-profile-cards/templates/document-results.html and SiteAssets/InformationTechnology/document-results.html; selected properties must include Path, FileType, SPWebUrl, ServerRedirectedEmbedURL and ServerRedirectedURL. Directory templates seed the visible Search fields and provide an initial loading skeleton.
+
+```powershell
+Connect-PnPOnline -Url 'https://yourtenant.sharepoint.com/sites/intranet' -ClientId '<existing-approved-client-id>' -Interactive
+# Upload only after reviewing the target site's existing configuration.
+Resolve-PnPFolder -SiteRelativePath 'SiteAssets/News'
+Add-PnPFile -Path './SiteAssets/News/news-results.html' -Folder 'SiteAssets/News' -NewFileName 'news-results.v20261228.html'
+# Select the versioned template in the existing PnP Results custom layout; preserve its query and refiners.
+Add-PnPApp -Path './m365-column-splitter.sppkg' -Scope Tenant -Overwrite -Publish
+Add-PnPApp -Path './m365-profile-cards.sppkg' -Scope Tenant -Overwrite -Publish
+```
+
+These are deployment instructions, not actions performed by the portfolio. Use the existing catalog scope, inspect catalog and installed versions, update already-installed apps when required, and retain previous packages/templates for rollback. IT requires its existing My IT Requests and IT Announcements list schemas and the IT term-set properties documented in webparts/information-technology/README.md. Public demo links are synthetic substitutes for those destinations.
+
+## 17. Preview and performance troubleshooting
+
+For a PDF, check that the worker asset URL is flat at ClientSideAssets, returns JavaScript, and matches PDF.js 5.7.284. Verify the file response is authenticated PDF bytes rather than a sign-in page. Retry is bounded; document switching cancels work. For Office, check security-trimmed Search viewer fields and try the native View link. Iframe transport success alone does not prove document rendering. A Graph file-preview fallback may need separately approved delegated file permissions; the standard package does not request those scopes automatically.
+
+CacheService is memory-only, scoped by tenant/authenticated user, with separate profile/photo/presence TTLs and failed-request eviction. Do not persist document bytes or temporary preview URLs in localStorage. Seed name/job/department from Search rather than waiting for Graph; fetch extended details when the profile opens. In public previews, APIs and authentication are mocked and Office is a labeled simulation.
+
+## 18. Validation status and limits
+
+Five live pages were inspected read-only on 2026-12-28. Profile slide-out and TXT rendering were observed. A complete live PDF/Office retest was not performed in this review. The public demo cannot establish tenant permissions, search indexing, real presence, Graph throttling or Office embedding compatibility. Run the repository checks and repeat acceptance with an authenticated restricted account after an authorized SharePoint deployment. No SharePoint deployment is part of publishing this portfolio.

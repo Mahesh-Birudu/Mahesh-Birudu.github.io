@@ -1,0 +1,4 @@
+Dev Stories public sample
+
+Original synthetic document. No tenant or employee data.
+Browse search results, apply filters and open the detail panel.

@@ -1,0 +1,69 @@
+{
+  "eligibleFiles": 790,
+  "changedPaths": 412,
+  "potentialSecrets": [],
+  "unsafePaths": [],
+  "largeFilesOver50MB": [],
+  "archives": [
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/dev-stories-carousel.sppkg",
+      "entries": 16,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/dev-stories-intranet-packages.zip",
+      "entries": 15,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/dev-stories-intranet-source.zip",
+      "entries": 378,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/dev-stories-promoted-cards.sppkg",
+      "entries": 15,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/information-technology.sppkg",
+      "entries": 21,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/m365-column-splitter.sppkg",
+      "entries": 15,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/m365-company-header.sppkg",
+      "entries": 17,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/m365-profile-cards.sppkg",
+      "entries": 207,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/m365-search-filters.sppkg",
+      "entries": 16,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/dev-stories-intranet/downloads/m365-search-verticals.sppkg",
+      "entries": 15,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/m365-profile-cards/downloads/m365-profile-cards.sppkg",
+      "entries": 207,
+      "unsafePaths": []
+    },
+    {
+      "path": "00-portfolio/projects/m365-profile-cards/downloads/source.zip",
+      "entries": 102,
+      "unsafePaths": []
+    }
+  ]
+}

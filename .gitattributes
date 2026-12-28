@@ -4,6 +4,9 @@
 *.docx binary
 *.zip binary
 *.sppkg binary
+*.pdf binary
+# Keep upstream PDF.js font licenses byte-for-byte.
+00-portfolio/projects/dev-stories-intranet/pdf/LICENSE* -whitespace
 portfolio/projects/m365-profile-cards/demo.js linguist-generated=true
 
 portfolio/projects/**/demo.js -whitespace

@@ -1,0 +1,171 @@
+{
+  "results": [
+    {
+      "name": "six dynamic project slides",
+      "passed": true
+    },
+    {
+      "name": "carousel End key and dynamic count",
+      "passed": true
+    },
+    {
+      "name": "carousel arrows and Home key",
+      "passed": true
+    },
+    {
+      "name": "project guide news-search",
+      "passed": true
+    },
+    {
+      "name": "project guide document-management",
+      "passed": true
+    },
+    {
+      "name": "project guide information-technology",
+      "passed": true
+    },
+    {
+      "name": "project guide m365-profile-cards",
+      "passed": true
+    },
+    {
+      "name": "homepage hero and lower sections",
+      "passed": true
+    },
+    {
+      "name": "seeded people summaries without loading text",
+      "passed": true
+    },
+    {
+      "name": "profile panel opens",
+      "passed": true
+    },
+    {
+      "name": "PDF visibly renders",
+      "passed": true
+    },
+    {
+      "name": "PDF pagination",
+      "passed": true
+    },
+    {
+      "name": "PDF zoom",
+      "passed": true
+    },
+    {
+      "name": "Office preview is explicitly simulated",
+      "passed": true
+    },
+    {
+      "name": "search pagination",
+      "passed": true
+    },
+    {
+      "name": "refiner Apply changes results",
+      "passed": true
+    },
+    {
+      "name": "IT sections and latest five",
+      "passed": true
+    },
+    {
+      "name": "IT carousel navigation",
+      "passed": true
+    },
+    {
+      "name": "reflow home 390",
+      "passed": true
+    },
+    {
+      "name": "reflow news 390",
+      "passed": true
+    },
+    {
+      "name": "reflow people 390",
+      "passed": true
+    },
+    {
+      "name": "reflow documents 390",
+      "passed": true
+    },
+    {
+      "name": "reflow it 390",
+      "passed": true
+    },
+    {
+      "name": "reflow home 768",
+      "passed": true
+    },
+    {
+      "name": "reflow news 768",
+      "passed": true
+    },
+    {
+      "name": "reflow people 768",
+      "passed": true
+    },
+    {
+      "name": "reflow documents 768",
+      "passed": true
+    },
+    {
+      "name": "reflow it 768",
+      "passed": true
+    },
+    {
+      "name": "reflow home 1440",
+      "passed": true
+    },
+    {
+      "name": "reflow news 1440",
+      "passed": true
+    },
+    {
+      "name": "reflow people 1440",
+      "passed": true
+    },
+    {
+      "name": "reflow documents 1440",
+      "passed": true
+    },
+    {
+      "name": "reflow it 1440",
+      "passed": true
+    },
+    {
+      "name": "reflow home 1920",
+      "passed": true
+    },
+    {
+      "name": "reflow news 1920",
+      "passed": true
+    },
+    {
+      "name": "reflow people 1920",
+      "passed": true
+    },
+    {
+      "name": "reflow documents 1920",
+      "passed": true
+    },
+    {
+      "name": "reflow it 1920",
+      "passed": true
+    },
+    {
+      "name": "in-memory feedback",
+      "passed": true
+    },
+    {
+      "name": "axe WCAG A/AA checks on seven public views",
+      "passed": true
+    },
+    {
+      "name": "no tenant API requests or browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "prohibitedRequests": 0,
+  "validation": "Headless Edge against local public artifacts; not authenticated SharePoint"
+}
