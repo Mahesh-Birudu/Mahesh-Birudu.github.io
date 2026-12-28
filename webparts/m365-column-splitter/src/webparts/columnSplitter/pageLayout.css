@@ -11,3 +11,13 @@
 @media(min-width:761px){.m365-page-column:has(m365-search-filters){position:relative;z-index:20}}
 
 .m365-layout-controller-host{margin-block:0!important;padding-block:0!important}.m365-page-controller .m365-layout-toolbar .m365-layout-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;color:#655b6c}.m365-layout-primary svg{flex:none}.m365-layout-toolbar{margin-top:0!important;margin-bottom:10px!important}@media(max-width:760px){.m365-page-controller{padding-top:0}.m365-page-layout{margin-top:0}}
+
+/* Stable ordered slots reserve a pending control's position without a blocking message. */
+.m365-page-slot{min-width:0;max-width:100%}.m365-page-slot[data-pending=true]{min-height:1px}
+
+/* Home(1).aspx only: one owner for the gap above the managed News/business row.
+   Keep the hero and all horizontal sizing untouched; remove additive native insets. */
+[data-ds-home-layout] [data-ds-home-row]:has(.m365-page-columns){margin-block-start:22px!important;padding-block-start:0!important}
+[data-ds-home-layout] [data-ds-home-row]:has(.m365-page-columns) :is(.CanvasZoneSectionContainer,.CanvasSection,.m365-page-controller,.m365-page-layout,.m365-page-columns,.m365-page-column){margin-block-start:0!important;padding-block-start:0!important}
+[data-ds-home-layout] [data-ds-home-row]:has(.m365-page-columns) .m365-page-column>.m365-page-slot:first-child{margin-block-start:0!important;padding-block-start:0!important}
+[data-ds-home-layout] [data-ds-home-row]:has(.m365-page-columns) .m365-page-column>.m365-page-slot:first-child>:is(.m365-page-managed-host,.ControlZone,[data-automation-id="CanvasControl"]){margin-block-start:0!important;padding-block-start:0!important}

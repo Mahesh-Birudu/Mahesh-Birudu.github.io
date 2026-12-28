@@ -1,13 +1,13 @@
-/** Keep news searches on the news center; retain the established people destination elsewhere. */
+/** Keep content searches on their current center; retain the established people destination elsewhere. */
 export function searchDestination(site:string,path:string,query:string):string{
- const target=/\/SitePages\/News\.aspx$/i.test(path)?new URL(path,site):new URL(site.replace(/\/$/,'')+'/SitePages/ModernPnp.aspx');
+ const target=/\/SitePages\/(?:News|DocumentManagement)\.aspx$/i.test(path)?new URL(path,site):new URL(site.replace(/\/$/,'')+'/SitePages/ModernPnp.aspx');
  target.searchParams.set('q',query.trim());target.searchParams.set('k',query.trim());return target.href;
 }
 export class NewsSearchRoute {
  private handler?:EventListener;
  start(site:string,selector:string,navigate:(url:string)=>void=(url)=>window.location.assign(url)):void{
   this.dispose();this.handler=(event:Event):void=>{
-   if(!/\/SitePages\/News\.aspx$/i.test(window.location.pathname))return;
+   if(!/\/SitePages\/(?:News|DocumentManagement)\.aspx$/i.test(window.location.pathname))return;
    const target=event.target as HTMLElement;const box=target.closest(selector);if(!box)return;
    if(event.type==='keydown'&&((event as KeyboardEvent).key!=='Enter'||(event as KeyboardEvent).isComposing))return;
    if(event.type==='click'&&!target.closest('[role="button"],button'))return;

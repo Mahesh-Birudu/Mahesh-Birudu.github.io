@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "bundles": {
+    "information-technology-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/informationTechnology/InformationTechnologyWebPart.js",
+          "manifest": "./src/webparts/informationTechnology/InformationTechnologyWebPart.manifest.json"
+        }
+      ]
+    },
+    "it-announcements-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/itAnnouncements/ITAnnouncementsWebPart.js",
+          "manifest": "./src/webparts/itAnnouncements/ITAnnouncementsWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {}
+}

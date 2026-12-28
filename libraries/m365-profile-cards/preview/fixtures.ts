@@ -18,5 +18,6 @@ export class MockProfileProvider implements ProfileProvider {
     if (!profile) throw new ProfileError(404);
     return profile;
   }
+  public getProfileDetails(identity:string):Promise<Profile>{return this.getProfile(identity);}
   public async getPhoto(): Promise<undefined> { return undefined; }
 }

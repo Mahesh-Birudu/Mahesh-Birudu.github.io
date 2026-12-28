@@ -1,0 +1,5 @@
+const fs=require('fs');const {readCanvas,writeCanvas}=require('../../../scripts/search/search-pages.cjs');
+const [canvasPath,knowledgePath,output]=process.argv.slice(2);const raw=fs.readFileSync(canvasPath,'utf8');const canvas=readCanvas(raw).canvas;const data=JSON.parse(fs.readFileSync(knowledgePath,'utf8'));const pairs=['filters','results'].map(key=>({source:data[key],target:canvas.find(c=>c.webPartData?.id===data[key].id)}));
+if(pairs.some(p=>!p.target))throw Error('New page does not contain both PnP controls.');const replacements=pairs.map(p=>[p.source.instanceId,p.target.webPartData.instanceId]);
+for(const p of pairs){let text=JSON.stringify(p.source);for(const [before,after]of replacements){if(!before||!after)throw Error('Missing source or target instance ID.');text=text.split(before).join(after);}p.target.webPartData=JSON.parse(text);}
+fs.writeFileSync(output,writeCanvas(raw,canvas));console.log('Preserved full PnP payloads, native query bindings, document panel configuration and filter/results connections.');

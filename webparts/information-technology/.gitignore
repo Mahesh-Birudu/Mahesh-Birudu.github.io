@@ -1,0 +1,9 @@
+node_modules/
+lib/
+temp/
+dist/
+release/
+sharepoint/solution/
+preview/bundle.js
+preview/bundle.css
+preview/index.html

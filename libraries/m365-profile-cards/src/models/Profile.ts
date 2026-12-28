@@ -16,9 +16,10 @@ export interface Profile {
   streetAddress?: string;
 }
 export interface ProfileProvider {
-  getPresence?(userId: string): Promise<Presence>;
-  getProfile(identity: string): Promise<Profile>;
-  getPhoto(identity: string): Promise<Blob | undefined>;
+  getProfileDetails?(identity:string,signal?:AbortSignal):Promise<Profile>;
+  getPresence?(userId: string,signal?:AbortSignal): Promise<Presence>;
+  getProfile(identity: string,signal?:AbortSignal): Promise<Profile>;
+  getPhoto(identity: string,signal?:AbortSignal): Promise<Blob | undefined>;
 }
 export interface Presence { availability?: string; activity?: string; }
 export function presenceDisplay(presence?: Presence): { state: string; label: string } {
@@ -47,4 +48,18 @@ export function normalizeIdentity(value: string): string {
   if (!identity || identity.length > 320 || /[\s/\\?\u0000-\u001f]/.test(identity)) throw new Error('A valid user ID or user principal name is required.');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(identity) && !/^[^@]+@[^@]+\.[^@]+$/.test(identity)) throw new Error('Use a user principal name or Entra object ID.');
   return identity;
+}
+
+
+/** Only known search fields are mapped; OData metadata and SharePoint profile GUIDs are never Graph IDs. */
+export function profileFromSearch(row:Record<string,unknown>,identity:string):Profile|undefined {
+ const text=(...keys:string[]):string|undefined=>{for(const key of keys){const value=row[key];if(typeof value==='string'&&value.trim())return value.trim();}return undefined;};
+ let id:string;try{id=normalizeIdentity(identity||text('AccountName','UserPrincipalName','WorkEmail')||'');}catch{return undefined;}
+ const displayName=text('PreferredName','DisplayName','Title');if(!displayName)return undefined;
+ const phone=text('WorkPhone','BusinessPhone');
+ return{id,displayName,userPrincipalName:text('UserPrincipalName')||id,mail:text('WorkEmail','Email'),jobTitle:text('JobTitle'),department:text('Department'),companyName:text('Company','CompanyName'),businessPhones:phone?[phone]:undefined,mobilePhone:text('MobilePhone'),officeLocation:text('OfficeNumber','OfficeLocation')};
+}
+export function searchPhotoUrl(row:Record<string,unknown>):string|undefined {
+ const value=row.PictureURL;if(typeof value!=='string'||!value)return undefined;
+ try{const url=new URL(value,typeof location==='undefined'?'https://invalid.local':location.href);return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:undefined;}catch{return undefined;}
 }

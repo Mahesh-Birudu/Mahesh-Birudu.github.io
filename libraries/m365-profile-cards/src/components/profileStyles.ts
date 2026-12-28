@@ -28,4 +28,16 @@ m365-profile-details{display:block;min-width:0}m365-profile-details [hidden]{dis
 @media(prefers-reduced-motion:reduce){.m365-profile-panel,.m365-profile-card,.m365-profile-image-action{animation:none!important;transition:none!important}}
 
 @media(max-width:760px){.m365-profile-summary{padding:14px 12px!important}.m365-profile-name{margin:0 0 9px;line-height:1.45;min-height:24px;height:auto;overflow:visible}.m365-profile-name button{display:flex;align-items:flex-start;gap:7px;padding:0;line-height:1.45;font-size:15px;font-weight:600;white-space:normal;overflow-wrap:anywhere;height:auto;min-height:24px;text-align:left}.m365-profile-name button i{flex:none;line-height:1.45}}
+
+.m365-profile-shimmer{display:inline-block;background:linear-gradient(100deg,var(--m365-soft,#f4f4f2) 30%,var(--m365-border,#e3e3df) 50%,var(--m365-soft,#f4f4f2) 70%);background-size:240% 100%;animation:m365-profile-shimmer 1.4s ease-in-out infinite;border-radius:3px;vertical-align:middle}
+.m365-profile-skeleton .m365-profile-photo-frame{display:block;border-radius:0;height:145px;width:100%}
+.m365-profile-skeleton-name{width:75%;height:20px}.m365-profile-skeleton-title{width:105px;height:15px}.m365-profile-skeleton-line{width:80%;height:16.5px}.m365-profile-skeleton-presence{width:95px;height:16.5px}
+.m365-profile-skeleton .m365-profile-title{background:transparent}.m365-profile-details-progress{margin-top:20px}.m365-profile-department{color:var(--m365-muted,#656560)}
+.m365-profile-grid[aria-busy=true]{min-height:320px}.m365-profile-loading-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@keyframes m365-profile-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.m365-profile-shimmer{animation:none}}
+
+.m365-profile-photo-frame{position:relative}.m365-profile-photo{position:absolute;inset:0;transition:opacity .15s ease-out}
+.m365-profile-title:has(.m365-profile-department){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.m365-profile-photo{transition:none}}
 `;

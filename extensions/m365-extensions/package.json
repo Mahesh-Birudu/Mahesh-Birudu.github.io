@@ -1,6 +1,6 @@
 {
   "name": "m365-extensions",
-  "version": "1.8.14",
+  "version": "1.8.15",
   "private": true,
   "engines": {
     "node": ">=22.22.2 <23"

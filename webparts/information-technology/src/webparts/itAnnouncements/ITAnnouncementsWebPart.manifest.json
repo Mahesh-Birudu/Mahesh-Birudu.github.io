@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "32f1f7ca-90b8-4b4c-906e-d81fd83b7a2d",
+  "alias": "ITAnnouncementsWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart"
+  ],
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced"
+      },
+      "title": {
+        "default": "IT Announcements"
+      },
+      "description": {
+        "default": "Latest five IT announcements in an accessible carousel."
+      },
+      "officeFabricIconFontName": "Megaphone",
+      "properties": {
+        "title": "IT Announcements",
+        "siteUrl": "",
+        "listName": "IT Announcements"
+      }
+    }
+  ]
+}

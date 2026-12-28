@@ -13,3 +13,6 @@ sharepoint/solution/debug/
 lib-dts/
 
 lib-esm/
+
+# Generated public React panel distribution
+shared/

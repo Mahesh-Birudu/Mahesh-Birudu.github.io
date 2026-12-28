@@ -1,9 +1,10 @@
+import {HomepageOptions} from '@mahesh/m365-search-brand/homepage';
 import {HomePageAlignment} from './HomePageAlignment';
 import * as React from 'react';
 import * as ReactDom from 'react-dom';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 import { DisplayMode } from '@microsoft/sp-core-library';
-import { IPropertyPaneConfiguration, PropertyPaneButton, PropertyPaneButtonType, PropertyPaneTextField, PropertyPaneToggle } from '@microsoft/sp-property-pane';
+import { IPropertyPaneConfiguration, PropertyPaneButton, PropertyPaneButtonType, PropertyPaneTextField, PropertyPaneToggle, PropertyPaneSlider } from '@microsoft/sp-property-pane';
 import { brandStyle, SearchTheme } from '@mahesh/m365-search-brand';
 import { ConfigurationEditor } from './ConfigurationEditor';
 import { PageLayoutView } from './PageLayoutView';
@@ -11,7 +12,7 @@ import { discoverWebParts } from './PageAdapter';
 import { emptyOptions, LayoutOptions } from './model';
 import './pageLayout.css';
 
-interface IProperties { enabled:boolean; groupName:string; layoutOptions?:LayoutOptions; }
+interface IProperties { enabled:boolean; groupName:string; layoutOptions?:LayoutOptions; homepageLayout?:HomepageOptions; }
 export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProperties> {
   private theme:SearchTheme|undefined;
   private hasRendered=false;
@@ -42,12 +43,17 @@ export default class ColumnSplitterWebPart extends BaseClientSideWebPart<IProper
       children.push(React.createElement(PageLayoutView,{key:'runtime',options,controller:this.domElement}));
     }
     ReactDom.render(React.createElement('div',{className:'m365-page-controller',style:brandStyle(this.theme) as React.CSSProperties},children),this.domElement);
-    if(!editing&&this.properties.enabled!==false){this.homeAlignment=new HomePageAlignment(this.domElement);this.homeAlignment.start();}
+    if(!editing&&this.properties.enabled!==false){this.homeAlignment=new HomePageAlignment(this.domElement,this.properties.homepageLayout);this.homeAlignment.start();}
   }
+  protected onDisplayModeChanged(_oldDisplayMode:DisplayMode):void {this.render();}
   protected onDispose():void {this.homeAlignment?.dispose();this.domElement.closest('[data-automation-id="CanvasControl"]')?.classList.remove('m365-layout-controller-host');ReactDom.unmountComponentAtNode(this.domElement);}
   protected getPropertyPaneConfiguration():IPropertyPaneConfiguration {return {pages:[{header:{description:'Arrange selected existing page web parts into your named containers. Configure all widths and orders yourself.'},groups:[{groupName:'Page layout',groupFields:[
     PropertyPaneToggle('enabled',{label:'Enable configured layout',onText:'On',offText:'Off'}),
     PropertyPaneTextField('groupName',{label:'Controller label'}),
+    PropertyPaneSlider('homepageLayout.maxWidth',{label:'Homepage maximum content width (Home(1).aspx only)',min:960,max:2400,step:40,value:this.properties.homepageLayout?.maxWidth??1600}),
+    PropertyPaneSlider('homepageLayout.pagePadding',{label:'Homepage horizontal padding',min:16,max:96,step:4,value:this.properties.homepageLayout?.pagePadding??32}),
+    PropertyPaneSlider('homepageLayout.sectionSpacing',{label:'Homepage section spacing',min:0,max:96,step:4,value:this.properties.homepageLayout?.sectionSpacing??32}),
+    PropertyPaneSlider('homepageLayout.columnGap',{label:'Homepage column gap',min:0,max:64,step:4,value:this.properties.homepageLayout?.columnGap??28}),
     PropertyPaneButton('manageColumns',{text:'Manage columns',buttonType:PropertyPaneButtonType.Primary,onClick:()=>{this.editorOpen=true;this.render();}})
   ]}]}]};}
 }

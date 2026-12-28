@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "f1b3c6c9-1fba-4961-b673-94b78d09691c",
+  "alias": "InformationTechnologyWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart"
+  ],
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced"
+      },
+      "title": {
+        "default": "Information Technology"
+      },
+      "description": {
+        "default": "Personalized IT services, requests, announcements, workspace and service health."
+      },
+      "officeFabricIconFontName": "Devices3",
+      "properties": {}
+    }
+  ]
+}

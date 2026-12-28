@@ -1,0 +1,13 @@
+{
+  "solution": {
+    "name": "information-technology",
+    "id": "da5d6124-f0e6-480b-a878-ab270da9cb08",
+    "version": "1.1.0.2",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  },
+  "paths": {
+    "zippedPackage": "solution/information-technology.sppkg"
+  }
+}

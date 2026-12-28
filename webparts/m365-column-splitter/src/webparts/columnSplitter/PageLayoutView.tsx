@@ -9,25 +9,13 @@ export const PageLayoutView:React.FC<{options:LayoutOptions;controller:HTMLEleme
   React.useLayoutEffect(()=>{
     if(!active||!mount.current)return;
     const instance=new PageAdapter(controller.ownerDocument,mount.current,controller);adapter.current=instance;
-    let cancelled=false;let timer:ReturnType<typeof setTimeout>|undefined;let waiting:MutationObserver|undefined;
-    const start=():void=>{
-      if(cancelled)return;
-      try{
-        const plan=validateOptions(options);
-        instance.apply(options,plan,message=>{if(!cancelled){setStatus(message);setActive(false);}});
-        waiting?.disconnect();waiting=undefined;
-        setHidden(options.initiallyHidden);setStatus('');
-      }catch(error){
-        const message=(error as Error).message;
-        if(message.includes('missing')){
-          setStatus('Waiting for the selected web parts to load...');
-          const Observer=controller.ownerDocument.defaultView?.MutationObserver;
-          if(!waiting&&Observer){waiting=new Observer(()=>{if(timer)clearTimeout(timer);timer=setTimeout(start,100);});waiting.observe(controller.ownerDocument.documentElement,{childList:true,subtree:true});}
-        }
-        else setStatus(message);
-      }
-    };
-    start();return()=>{cancelled=true;waiting?.disconnect();if(timer)clearTimeout(timer);instance.restore();adapter.current=undefined;};
+    let cancelled=false;
+    try{
+      const plan=validateOptions(options);
+      instance.apply(options,plan,message=>{if(!cancelled)setStatus(message);});
+      setHidden(options.initiallyHidden);setStatus('');
+    }catch(error){setStatus((error as Error).message);}
+    return()=>{cancelled=true;instance.restore();adapter.current=undefined;};
   },[signature,active,controller]);
   return <div className="m365-page-layout">
     {(options.showRestoreButton===true || (active && !!options.toggleTarget)) && <div className="m365-layout-toolbar">

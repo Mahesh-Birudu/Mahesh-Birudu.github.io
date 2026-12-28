@@ -1,0 +1,35 @@
+{
+  "siteUrl": "https://devstories.sharepoint.com/sites/metrics",
+  "tenant": "devstories.onmicrosoft.com",
+  "peoplePage": "ModernPnp.aspx",
+  "newsPage": "News.aspx",
+  "documentPage": "DocumentManagement.aspx",
+  "title": "Document Management",
+  "description": "Browse documents across the intranet. Search by keyword or use the filters.",
+  "iconName": "Page",
+  "contentQuery": "ContentType:IntranetDocuments",
+  "resultSourceId": "8413cd39-2156-4e00-b54d-11efd9abdb89",
+  "dateProperties": {
+    "created": "Created",
+    "published": "FirstPublishedDate",
+    "modified": "LastModifiedTime"
+  },
+  "fields": {
+    "description": "IntranetDescription",
+    "category": "IntranetCategory",
+    "department": "IntranetDepartment",
+    "owner": "IntranetOwner",
+    "status": "IntranetStatus",
+    "confidentiality": "IntranetConfidentiality",
+    "keywords": "IntranetKeywords",
+    "reviewDate": "IntranetReviewDate"
+  },
+  "refiners": [
+    { "label": "Category", "property": "IntranetCategory" },
+    { "label": "Department", "property": "IntranetDepartment" },
+    { "label": "Owner", "property": "IntranetOwner" },
+    { "label": "Status", "property": "IntranetStatus" },
+    { "label": "Confidentiality", "property": "IntranetConfidentiality" },
+    { "label": "Keywords", "property": "IntranetKeywords" }
+  ]
+}

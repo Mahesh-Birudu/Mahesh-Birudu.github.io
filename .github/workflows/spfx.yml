@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        project: [libraries/m365-profile-cards, libraries/m365-search-filters, webparts/m365-search-verticals, extensions/m365-extensions, webparts/m365-column-splitter, webparts/carousel, webparts/promoted-cards]
+        project: [libraries/m365-profile-cards, libraries/m365-search-filters, webparts/m365-search-verticals, extensions/m365-extensions, webparts/m365-column-splitter, webparts/carousel, webparts/promoted-cards, webparts/information-technology]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -25,6 +25,11 @@ jobs:
         with:
           node-version: 22.23.3
       - run: npm ci --no-fund --no-audit --legacy-peer-deps
+      - name: Build shared panel producer for IT
+        if: matrix.project == 'webparts/information-technology'
+        run: |
+          npm --prefix ../../libraries/m365-profile-cards ci --no-fund --no-audit --legacy-peer-deps
+          npm --prefix ../../libraries/m365-profile-cards run build
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
