@@ -12,7 +12,7 @@ Versions are read from the repository manifests, not inferred from screenshots o
 | libraries/m365-cache-service | 1.0.0 | Utility; bundled by consumers |
 | libraries/m365-profile-cards | 1.7.1 | 1.7.1.0 |
 | libraries/m365-search-brand | 1.0.5 | Utility; bundled by consumers |
-| libraries/m365-search-filters | 1.0.13 | 1.0.13.0 |
+| libraries/m365-search-filters | 1.0.14 | 1.0.14.0 |
 | extensions/m365-extensions | 1.8.15 | 1.8.15.0 |
 
 The IT npm package is 1.1.2 while its SharePoint solution is 1.1.0.2. Both are reported explicitly; the deployed solution identity is unchanged.

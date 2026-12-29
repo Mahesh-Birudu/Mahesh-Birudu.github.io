@@ -7,12 +7,15 @@ This guide describes the source published with the portfolio, not a tenant provi
 | Component | Folder | Package version | Purpose |
 | --- | --- | --- | --- |
 | Company header, profile menu, stock, cascading navigation | extensions/m365-extensions | 1.8.15.0 | Application Customizer with modules and owner settings |
-| Home carousel | webparts/carousel | 1.0.1.0 | Static page properties, inline editor, image frame and quick links |
+| Home carousel | webparts/carousel | 1.0.2.0 | Static page properties, inline editor, image frame and quick links |
 | People profile cards | libraries/m365-profile-cards | 1.7.1.0 | PnP extensibility library, Graph profiles/photos/presence, right slide-out |
-| Search filters | libraries/m365-search-filters | 1.0.11.0 | Searchable popup options, Apply/Clear and selected chips |
+| Search filters | libraries/m365-search-filters | 1.0.14.0 | Searchable popup options, Apply/Clear and selected chips |
 | Search verticals | webparts/m365-search-verticals | 1.0.1.0 | Configurable tabs and PnP dynamic-data source |
 | Page Column Controller | webparts/m365-column-splitter | 2.0.15.0 | Groups existing web parts by container name and percentage |
-| Shared brand tokens | libraries/m365-search-brand | 1.0.0 | Local package consumed by sibling projects; no SPPKG |
+| IT department | webparts/information-technology | 1.1.0.2 | Term-driven services, requests, workspace, health and announcements |
+| Promoted Cards | webparts/promoted-cards | 1.0.1.0 | Scheduled list-driven stories |
+| Shared cache | libraries/m365-cache-service | 1.0.0 | User-scoped memory cache; bundled by consumers |
+| Shared brand tokens | libraries/m365-search-brand | 1.0.5 | Local package consumed by sibling projects; no SPPKG |
 
 The validated integration target is PnP Modern Search 4.25.0, SPFx 1.23.0, React 17.0.1, TypeScript 5.8.3, Heft 1.3.3 and Node 22.x (local verification: 22.24.0). PnPjs is 4.22.0 where used. These are pinned project versions, not a recommendation to upgrade unrelated tenants to whatever is newest. Keep sibling folders together because file dependencies resolve relatively.
 
@@ -32,14 +35,14 @@ Clone the repository and keep libraries/, extensions/ and webparts/ together. Ea
 
 ```powershell
 cd libraries/m365-profile-cards
-npm ci
+npm ci --legacy-peer-deps
+npm run build
 npm run typecheck
 npm test
-npm run build
 npm run package
 ```
 
-Repeat for m365-search-filters, m365-search-verticals and m365-extensions. For m365-column-splitter use npm ci --legacy-peer-deps, then its typecheck/test/build/package scripts. For the carousel run the same commands in webparts/carousel. Output is each project's sharepoint/solution/*.sppkg. Use committed package-lock.json files and the supported Node line. Do not put node_modules or build intermediates into source control.
+Repeat in libraries/m365-search-filters, webparts/m365-search-verticals and extensions/m365-extensions. Build Promoted Cards and IT from their webparts folders too; IT requires the profile-card producer dependencies and shared build output. For m365-column-splitter use npm ci --legacy-peer-deps, then its typecheck/test/build/package scripts. For the carousel run the same commands in webparts/carousel. Output is each project's sharepoint/solution/*.sppkg. Use committed package-lock.json files and the supported Node line. Do not put node_modules or build intermediates into source control.
 
 ## 4. Deployment order
 
@@ -79,7 +82,7 @@ Use a stable Entra object ID, UPN or SharePoint membership claim in AccountName.
 
 The profile package requests delegated User.Read.All, ProfilePhoto.Read.All and Presence.Read.All. Review these in SharePoint Admin Center → Advanced → API access with an appropriate administrator. Approval is organization-specific and is not performed by the GitHub demo. It is not an app-only directory export and no client secret belongs in this code.
 
-The production provider uses the signed-in SPFx service scope. Profile and photo results are cached in memory for about 60 seconds, bounded to 100 entries. Presence has its own refresh behavior. The public portfolio swaps in a synthetic provider with no Microsoft Graph connection. A 401/403 indicates an access problem; unknown presence is not evidence that someone is offline. Respect your organization's policy on exposing mobile/address data.
+The production provider uses the signed-in SPFx service scope. The shared CacheService uses tenant/authenticated-user scope and a 200-entry directory cache. Metadata and details have five-minute TTLs; photos and identity resolution have fifteen-minute TTLs; presence has a thirty-second TTL. Failed requests are evicted. Extended details load when the profile panel opens. The public portfolio swaps in a synthetic provider with no Microsoft Graph connection. A 401/403 indicates an access problem; unknown presence is not evidence that someone is offline. Respect your organization's policy on exposing mobile/address data.
 
 ## 7. Create the home page
 
@@ -196,7 +199,7 @@ The company-header package now contains the compact branded in-page chat panel w
 
 ## Optional Promoted Cards web part
 
-Promoted Cards is a separate list-driven web part, version **1.0.1.0**, in webparts/promoted-cards/. It is included in the refreshed complete intranet download bundle. Build and deploy its own SPPKG; follow [its setup instructions](../webparts/promoted-cards/README.md) for the PromotedCards list schema, scheduling and thumbnail URLs.
+Promoted Cards is a separate list-driven web part, version **1.0.1.0**, in webparts/promoted-cards/. It is included in the refreshed complete intranet download bundle. Build and deploy its own SPPKG; follow [its setup instructions](https://github.com/Mahesh-Birudu/Mahesh-Birudu.github.io/blob/main/webparts/promoted-cards/README.md) for the PromotedCards list schema, scheduling and thumbnail URLs.
 
 
 ### Column controller 2.0.15.0 — per-web-part spacing

@@ -1,5 +1,7 @@
 # Document Management search provisioning
 
+> Historical provisioning tools: the original create-page script pins Profile Cards 1.5.3.0 and Header 1.8.15.0; the panel-update script targets its named 1.6.0 template. They are not general-purpose upgraders for the current 1.7.1.0 library. For an existing page, follow the [current setup and upgrade guide](../../docs/INTRANET-SETUP.md), keep page/query configuration, and upload the current package to the existing catalog scope. The strict historical version checks are intentionally retained.
+
 For the existing page's 1.6.0 panel enhancement, use
 Update-DocumentDetailsPanel.ps1 and enhance-document-panel.cjs. These update
 only the existing document results configuration. See the library's

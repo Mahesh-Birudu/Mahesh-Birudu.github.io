@@ -2,7 +2,7 @@
 
 # Microsoft 365 Profile Cards — React + PnPjs
 
-Version 1.7.0. A registered PnP Modern Search custom element mounts React components. Microsoft Graph requests use PnPjs with the signed-in SPFx service scope; no tenant URL, credentials or app secret is embedded.
+Version 1.7.1 (SPFx solution 1.7.1.0). A registered PnP Modern Search custom element mounts React components. Microsoft Graph requests use PnPjs with the signed-in SPFx service scope; no tenant URL, credentials or app secret is embedded.
 
 Release 1.6.3 adds source-site identity resolution, native Office preview recovery and a lazy, packaged PDF.js viewer. See [the technical and deployment guide](docs/DOCUMENT-PANEL-1.6.3.md). Deploy only m365-profile-cards.sppkg. Existing page settings and permissions remain unchanged. Graph preview is an optional injected provider and is not enabled or consented by this release.
 
@@ -46,21 +46,19 @@ React owns card, photo, presence and dialog markup. No `js-profile-*` placeholde
 
 ## Build and test
 
-Compatibility target: PnP Modern Search 4.25.0, SPFx runtime/build rig 1.23.0, extensibility 2.2.0, Heft 1.3.3, PnPjs 4.22.0, Node 22.23.3, npm 10.9.9, TypeScript 5.8.3 and React 17.0.1. Use the exact React version required by SPFx. SPFx 1.23.2 is newer, but the current PnP Search release targets 1.23.0; do not silently change its runtime references. Node 24/26, TypeScript 7 and React 19 are not this SPFx target's supported stack.
+Compatibility target: PnP Modern Search 4.25.0, SPFx runtime/build rig 1.23.0, extensibility 2.2.0, Heft 1.3.3, PnPjs 4.22.0, Node 22.23.3, npm 10.9.9, TypeScript 5.8.3 and React 17.0.1. Use the exact React version required by SPFx. This repository pins SPFx 1.23.0 for its PnP Search compatibility target; do not silently change runtime references. Node 24/26, TypeScript 7 and React 19 are not this SPFx target's supported stack.
 
 ```powershell
-npm ci
+npm ci --legacy-peer-deps
+npm run build
 npm run typecheck
 npm test
-npm run preview:build
-npm run preview
-npm run build
 npm run package
 ```
 
-Package: `sharepoint/solution/m365-profile-cards.sppkg` (solution version 1.5.1.0). See [setup](docs/SETUP.md), [presence](docs/TEAMS-PRESENCE.md), [architecture](docs/ARCHITECTURE.md) and [validation](VALIDATION.md).
+Package: `sharepoint/solution/m365-profile-cards.sppkg` (solution version 1.7.1.0). See [setup](docs/SETUP.md), [presence](docs/TEAMS-PRESENCE.md), [architecture](docs/ARCHITECTURE.md) and [validation](VALIDATION.md).
 
-The public browser demo uses these same React components with `MockProfileProvider`; it never authenticates against Microsoft 365. Its profiles and Teams states are synthetic. The video records the previous visual version; use the interactive React demo to review 1.5.1.
+The public browser demo uses these same React components with `MockProfileProvider`; it never authenticates against Microsoft 365. Its profiles and Teams states are synthetic. The video records the previous visual version; use the interactive React demo to review 1.7.1.
 
 ## Upgrade
 
@@ -68,10 +66,10 @@ Replace the package in the app catalog, update the installed site app if request
 
 ## Downloads and demo
 
-- [SPFx package 1.5.1.0](../../00-portfolio/libraries/m365-profile-cards/downloads/m365-profile-cards.sppkg)
-- [Buildable source snapshot](../../00-portfolio/libraries/m365-profile-cards/downloads/source.zip)
-- [Captioned visual walkthrough — 1.1.0](../../00-portfolio/libraries/m365-profile-cards/media/demo.mp4)
-- Compiled demo is in [the portfolio showcase](../../00-portfolio/libraries/m365-profile-cards/); editable React preview source is in [preview](preview/); run the preview commands above for the interactive version.
+- [SPFx package 1.7.1.0](../../00-portfolio/projects/m365-profile-cards/downloads/m365-profile-cards.sppkg)
+- [Buildable source snapshot](../../00-portfolio/projects/m365-profile-cards/downloads/source.zip)
+- [Captioned visual walkthrough — 1.1.0](../../00-portfolio/projects/m365-profile-cards/media/demo.mp4)
+- Compiled demo is in [the portfolio showcase](../../00-portfolio/projects/m365-profile-cards/); editable React preview source is in [preview](preview/); run the preview commands above for the interactive version.
 
 This folder contains the SPFx project. Website pages, demo media and downloadable artifacts are under ../../00-portfolio/.
 
@@ -82,15 +80,14 @@ Build and packaging use **Heft**, not Gulp. The rig is configured in `config/rig
 
 ```powershell
 nvm use 22.23.3
-npm ci
+npm ci --legacy-peer-deps
+npm run build
 npm run typecheck
 npm test
-npm run preview:build
-npm run build
 npm run package
 ```
 
-Upgrade the installed PnP Modern Search package to 4.25.0 before deploying this 1.5.1 library into a tenant previously using 4.16.0. GUIDs and Graph scopes remain unchanged. This repository publication does not deploy into SharePoint.
+Upgrade the installed PnP Modern Search package to 4.25.0 before deploying this 1.7.1 library into a tenant previously using 4.16.0. GUIDs and Graph scopes remain unchanged. This repository publication does not deploy into SharePoint.
 
 Sources: [Microsoft SPFx compatibility](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/compatibility), [Heft migration](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/toolchain/migrate-gulptoolchain-hefttoolchain-manual), [PnP compatibility](https://microsoft-search.github.io/pnp-modern-search/extensibility/extensibility_compatibility_matrix/).
 

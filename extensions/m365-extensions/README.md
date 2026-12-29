@@ -1,3 +1,5 @@
+> Current package: 1.8.15.0. Versioned feature headings below describe historical additions; see docs/RELEASE-2026-12.md for current suite versions.
+
 # Dev Stories extensions
 
 ## Metrics site footer — version 1.8.12.0
@@ -12,7 +14,7 @@ The footer imports `@mahesh/m365-cache-service` from `libraries/m365-cache-servi
 
 The launcher uses a clean four-point sparkle with a coral/red/charcoal gradient, replacing the previous multi-shape AI logo. The transparent button is 52px square on desktop and 44px on mobile, with a 32px icon in the panel heading. Its accessible name, tooltip, focus restoration and saved agent connection are retained. Reduced-motion preferences are respected. Both package and component versions are built together before deployment to avoid stale SPFx manifests.
 
-The existing extension now includes a bottom-right Ask Dev Stories launcher with a responsive panel, keyboard focus restoration and owner-only agent connection settings. It opens the configured authenticated Microsoft agent host in a new tab; the conversation is not embedded in this panel. Until a published agent is connected, it explicitly shows Agent not connected yet. No AI backend or licensing is bundled. See [agent setup and security requirements](docs/COPILOT-SETUP.md). Build/package output remains sharepoint/solution/m365-company-header.sppkg and retains the installed solution identity. This package includes the current header changes in this working tree as well as the launcher; the public portfolio downloads have not been republished.
+The existing extension now includes a bottom-right Ask Dev Stories launcher with a responsive panel, keyboard focus restoration and owner-only agent connection settings. It opens the configured authenticated Microsoft agent host in a new tab; the conversation is not embedded in this panel. Until a published agent is connected, it explicitly shows Agent not connected yet. No AI backend or licensing is bundled. See [agent setup and security requirements](docs/COPILOT-SETUP.md). Build/package output remains sharepoint/solution/m365-company-header.sppkg and retains the installed solution identity. This package includes the current header changes in this working tree as well as the launcher; public downloads are versioned separately and their manifests must be checked before deployment.
 
 One SPFx Application Customizer package, with separate feature subprojects under src/modules:
 
