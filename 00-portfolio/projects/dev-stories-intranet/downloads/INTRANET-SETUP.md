@@ -209,12 +209,33 @@ After Stack order, set independent top, bottom, left and right padding in pixels
 
 ## Metrics site footer (1.8.15.0)
 
-The existing company-header extension also owns the Bottom placeholder on modern pages in the Metrics site. Upload the logo as `SiteAssets/Devstories.svg`. Maintain the `Footer` list columns Title, Sort Order (Number), URL (Hyperlink or text), and Group Header (text). Equal trimmed group names share one visible heading and a vertical list of links. Groups follow their lowest Sort Order; links follow numeric Sort Order then item ID. Blank group names render links without a heading. Blank or unsafe URLs render text. Existing data is never rewritten.
+The footer is implemented as part of the existing SPFx company-header Application Customizer (version 1.8.15.0). No separate footer package is required.
 
-The footer uses the shared `libraries/m365-cache-service` package, with five-minute field metadata and one-minute list-page caches scoped to the signed-in user and source site. Concurrent requests are deduplicated. Cache is memory-only; navigation reuses entries until expiry and a browser reload starts fresh. List edits appear on the next load after expiry, without polling.
+Upload the Dev Stories logo to SiteAssets/Devstories.svg.
 
-Update the existing SPPKG in App Catalog and upgrade the installed app on Metrics if SharePoint offers an update. Keep the existing solution/component GUIDs and registration. Verify the footer on Home and another modern page, grouped sorting, logo rendering, wrapping, keyboard focus, and the unchanged header. List/library administration screens are excluded.
+Create a SharePoint list named Footer with Title (single line of text), Sort Order (Number), URL (Hyperlink or text), and Group Header (single line of text).
 
+Links are grouped by Group Header and ordered by Sort Order followed by item ID. Group headings are retained for accessibility but hidden visually by the existing CSS. Blank or unsafe URLs render as text.
+
+The shared cache service caches field metadata for five minutes and list results for one minute. Cache entries are scoped to the source site and user.
+
+Create a list named Feedback Form with Title, Feedback Rating (Number), Feedback Positives (multi-value Managed Metadata), Feedback Negatives (multi-value Managed Metadata), Feedback Comments (multiple lines of text), and Feedback PageUrl (Hyperlink or text).
+
+Configure a Feedback term set containing Positives and Negatives parent terms with their respective child options. The feedback service discovers field internal names, term set IDs and available term labels dynamically.
+
+The Feedback Panel uses Fluent UI React and supports five emoji ratings, multiple positive and negative selections, comments, validation and submission status.
+
+Feedback is submitted through SPHttpClient using the SharePoint AddValidateUpdateItemUsingPath REST endpoint. The page URL excludes query parameters and fragments. SharePoint records the submitting user.
+
+Ensure users can read Footer items and taxonomy terms, and create items in Feedback Form. Review feedback list permissions to protect submitted feedback from unauthorized access.
+
+This source release restricts footer rendering to the configured Metrics site and its modern pages. For another site, adapt the site restriction and validate placeholder availability and page layout.
+
+Build and package the existing company-header solution, preserving its solution and component IDs. Upload the updated SPPKG to the appropriate App Catalog and upgrade the installed application.
+
+Validate footer positioning, responsive layout, keyboard accessibility, logo rendering, link navigation, feedback submission and the existing header before production rollout.
+
+The public portfolio demo reuses the footer design and grouping model with fictional data. Feedback interactions are simulated locally; no SharePoint or Graph API calls are made by the demo footer.
 
 ## 16. Current search, documents and IT rollout
 
@@ -245,3 +266,4 @@ CacheService is memory-only, scoped by tenant/authenticated user, with separate 
 ## 18. Validation status and limits
 
 Five live pages were inspected read-only on 2026-12-28. Profile slide-out and TXT rendering were observed. A complete live PDF/Office retest was not performed in this review. The public demo cannot establish tenant permissions, search indexing, real presence, Graph throttling or Office embedding compatibility. Run the repository checks and repeat acceptance with an authenticated restricted account after an authorized SharePoint deployment. No SharePoint deployment is part of publishing this portfolio.
+

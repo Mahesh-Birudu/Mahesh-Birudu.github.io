@@ -76,4 +76,172 @@ export const SearchExperience:React.FC<{view:SearchView;query:string;people:Prof
  </section>;
 };
 
-export const PublicFeedback:React.FC<{close:()=>void}>=({close})=>{const [sent,setSent]=React.useState(false);return <BrandedDetailsPanel title="Feedback & ideas" onDismiss={close}><p>Public demo only. Feedback is not transmitted or persisted.</p>{sent?<p role="status">Thank you. Your sample feedback was acknowledged in this session only.</p>:<form onSubmit={event=>{event.preventDefault();setSent(true);}}><label htmlFor="public-feedback">Your idea</label><textarea id="public-feedback" required maxLength={1000} rows={5}/><DefaultButton type="submit" text="Submit demo feedback"/></form>}</BrandedDetailsPanel>;};
+export const PublicFeedback: React.FC<{
+    close: () => void
+}> = ({close}) => {
+
+    const [rating, setRating] = React.useState(0);
+    const [positive, setPositive] = React.useState<string[]>([]);
+    const [negative, setNegative] = React.useState<string[]>([]);
+    const [comments, setComments] = React.useState('');
+    const [sent, setSent] = React.useState(false);
+
+    const faces = ['😞', '🙁', '😐', '🙂', '😄'];
+
+    const labels = [
+        'Very poor',
+        'Poor',
+        'Average',
+        'Good',
+        'Excellent'
+    ];
+
+    const positives = [
+        'AI agent helpful',
+        'Easy to find what I needed',
+        'Easy to navigate',
+        'Information is relevant to me'
+    ];
+
+    const negatives = [
+        'AI agent issues',
+        'Broken links',
+        'Bug or defect',
+        'Hard to find what I need'
+    ];
+
+    const toggle = (
+        value: string,
+        setter: React.Dispatch<React.SetStateAction<string[]>>
+    ): void => {
+        setter(old =>
+            old.includes(value)
+                ? old.filter(item => item !== value)
+                : [...old, value]
+        );
+    };
+
+    return (
+        <BrandedDetailsPanel
+            title="Feedback & ideas"
+            onDismiss={close}
+        >
+            <div className="ds-public-feedback">
+
+                {sent ? (
+                    <div role="status" className="ds-feedback-success">
+                        <span aria-hidden="true">✓</span>
+                        <h2>Thank you for your feedback!</h2>
+                        <p>
+                            Your sample feedback was acknowledged.
+                            No information was transmitted or stored.
+                        </p>
+                        <DefaultButton
+                            text="Close"
+                            onClick={close}
+                        />
+                    </div>
+                ) : (
+                    <form onSubmit={event => {
+                        event.preventDefault();
+                        if (rating) setSent(true);
+                    }}>
+
+                        <p>Help us make your intranet experience better.</p>
+
+                        <fieldset>
+                            <legend>
+                                How was your experience today?
+                            </legend>
+
+                            <div className="ds-feedback-ratings">
+                                {faces.map((face, index) => (
+                                    <button
+                                        key={index}
+                                        type="button"
+                                        aria-pressed={rating === index + 1}
+                                        onClick={() => setRating(index + 1)}
+                                    >
+                                        <span aria-hidden="true">{face}</span>
+                                        {labels[index]}
+                                    </button>
+                                ))}
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>What worked well?</legend>
+                            <p>Select all that apply</p>
+
+                            <div className="ds-feedback-chips">
+                                {positives.map(item => (
+                                    <button
+                                        key={item}
+                                        type="button"
+                                        aria-pressed={positive.includes(item)}
+                                        onClick={() => toggle(item, setPositive)}
+                                    >
+                                        {item}
+                                    </button>
+                                ))}
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>What could we improve?</legend>
+                            <p>Select all that apply</p>
+
+                            <div className="ds-feedback-chips">
+                                {negatives.map(item => (
+                                    <button
+                                        key={item}
+                                        type="button"
+                                        aria-pressed={negative.includes(item)}
+                                        onClick={() => toggle(item, setNegative)}
+                                    >
+                                        {item}
+                                    </button>
+                                ))}
+                            </div>
+                        </fieldset>
+
+                        <label className="ds-feedback-comment">
+                            Anything else you would like to share?
+
+                            <textarea
+                                rows={5}
+                                maxLength={1000}
+                                value={comments}
+                                placeholder="Share your suggestions..."
+                                onChange={event =>
+                                    setComments(event.target.value)
+                                }
+                            />
+                        </label>
+
+                        <p className="ds-feedback-privacy">
+                            Public demonstration only. Your feedback
+                            is not transmitted or persisted.
+                        </p>
+
+                        <div className="ds-feedback-actions">
+
+                            <button
+                                type="submit"
+                                disabled={!rating}
+                            >
+                                Submit feedback
+                            </button>
+
+                            <DefaultButton
+                                text="Cancel"
+                                onClick={close}
+                            />
+
+                        </div>
+                    </form>
+                )}
+            </div>
+        </BrandedDetailsPanel>
+    );
+};
