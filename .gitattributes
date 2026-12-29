@@ -10,3 +10,6 @@
 portfolio/projects/m365-profile-cards/demo.js linguist-generated=true
 
 portfolio/projects/**/demo.js -whitespace
+
+# PDF.js workers embed packed control bytes: preserve upstream bytes exactly.
+00-portfolio/projects/dev-stories-intranet/pdf/pdf.worker*.js binary

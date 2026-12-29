@@ -44,3 +44,7 @@ For the optional local Edge/axe suite, install portfolio dev dependencies with `
 ## Compact homepage — 3.2.0
 
 The homepage keeps its existing visual identity with a smaller uncropped portrait, naturally wrapping name, compact hero, and six proportional desktop screenshot previews. Interactive demos and the existing ChiruFlix video remain accessible through their actions. See [measurements, scope and validation](COMPACT-UI-VALIDATION.md). Run `npm run test:layout` for the dedicated responsive, action, touch-swipe and accessibility checks. No SPFx package or SharePoint page is changed by this UI release.
+
+## Portfolio 3.2.1 validation
+
+The PDF.js worker is preserved byte-for-byte and uses a content-addressed URL. See [the repository resume audit](../docs/REPOSITORY-RESUME-AUDIT.md) for validation, verified distribution versions and the approval boundary. Publication uses the existing GitHub Pages workflow after explicit approval.
