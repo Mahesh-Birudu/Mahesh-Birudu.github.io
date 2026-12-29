@@ -7,3 +7,691 @@
 .public-embed .demo-suite,.public-embed .demo-view,.public-embed .ds-mega-nav,.public-embed .demo-footer,.public-embed .demo-ai{display:none!important}.public-embed .public-search [data-ds-search-banner-row]{padding-block-start:8px}.public-owner{display:flex;gap:6px;align-items:center;font-size:12px}
 
 .public-search input,.public-search select,.public-search textarea{max-width:100%}.public-search aside{min-width:0}
+
+
+/* BEGIN: Homepage News Enhancement */
+
+.public-home-news-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.public-home-news-heading h2 {
+    margin: 0;
+}
+
+.public-news-see-all {
+    color: #cb202d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.public-news-see-all::after {
+    content: "\2192";
+    margin-left: 8px;
+}
+
+.public-news-see-all:hover {
+    text-decoration: underline;
+}
+
+.public-news-see-all:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.public-home-lower .public-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 18px;
+    align-items: start;
+}
+
+.public-home-lower .public-news-grid article {
+    min-width: 0;
+}
+
+.public-home-lower .public-news-grid article > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+.public-home-lower .public-news-grid article h3 {
+    margin: 12px 0 8px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.public-home-lower .public-news-grid article p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+    .public-home-lower .public-news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .public-home-lower .public-news-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* END: Homepage News Enhancement */
+
+
+/* BEGIN: Homepage Carousel Enhancement */
+
+/*
+ * Dev Stories public portfolio carousel.
+ * Scoped to the homepage demo.
+ * Preserve the shared SPFx component.
+ */
+
+[data-ds-home-layout] [data-ds-home-hero] {
+    min-width: 0;
+    max-width: 100%;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-frame {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Desktop layout: one shared content row */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel {
+    display: grid !important;
+    grid-template-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.35fr)
+        minmax(0, 1.1fr) !important;
+
+    grid-template-rows: auto !important;
+    grid-auto-rows: auto !important;
+    align-items: stretch !important;
+
+    gap: clamp(16px, 1.6vw, 28px) !important;
+    min-width: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Story content */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-story {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    align-self: stretch;
+    overflow-wrap: anywhere;
+}
+
+/* Image viewport */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-visual {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    position: relative !important;
+    display: block !important;
+    align-self: stretch !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    min-width: 0 !important;
+    min-height: 340px !important;
+    max-width: 100% !important;
+    max-height: none !important;
+
+    aspect-ratio: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+
+    background: #f4f4f2 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    isolation: isolate;
+}
+
+/* Photographs fill the entire viewport */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-visual > img {
+    position: absolute !important;
+
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+
+    z-index: 0;
+}
+
+/* Remove decorative branding from photographs */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-visual:has(> img)::before,
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-visual:has(> img)::after,
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-visual:has(> img)
+.ds-carousel-image-mark {
+    display: none !important;
+    content: none !important;
+}
+
+/* Pagination: centered inside the image */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-dots {
+    position: absolute !important;
+
+    top: auto !important;
+    bottom: 12px !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    transform: none !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: max-content !important;
+    max-width: calc(100% - 24px);
+    height: auto !important;
+
+    margin: 0 auto !important;
+    padding: 3px 8px !important;
+
+    gap: 2px !important;
+
+    background: rgba(0, 0, 0, .35);
+    border-radius: 24px;
+    z-index: 5;
+}
+
+/* Equal-size pagination hit targets */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-dots button {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+
+    flex: 0 0 24px !important;
+
+    width: 24px !important;
+    height: 24px !important;
+
+    min-width: 24px !important;
+    min-height: 24px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+
+    cursor: pointer;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-dots button::before {
+    content: "";
+    display: block;
+
+    width: 10px;
+    height: 10px;
+
+    box-sizing: border-box;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+
+    background: transparent;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-dots button[aria-current="true"]::before {
+    background: #fff;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-dots button:focus-visible {
+    outline: 2px solid #fff !important;
+    outline-offset: 1px;
+}
+
+/* Quick access: no subgrid dependency */
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-quick {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    min-width: 0 !important;
+    min-height: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-quick h2 {
+    flex: none;
+    margin: 0 0 14px !important;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-links {
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr)) !important;
+
+    grid-auto-rows: 1fr;
+    flex: 1 1 auto;
+
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+[data-ds-home-layout] [data-ds-home-hero]
+.ds-carousel-links a {
+    min-width: 0 !important;
+    min-height: 96px !important;
+    height: auto !important;
+
+    overflow-wrap: anywhere;
+}
+
+/*
+ * Align the image top with the Quick access
+ * heading area and its bottom with the cards.
+ * No fixed image width or absolute grid rows.
+ */
+
+/* Tablet and increased browser zoom */
+
+@media (max-width: 1200px) {
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel {
+        grid-template-columns:
+            minmax(0, .85fr)
+            minmax(0, 1.15fr) !important;
+
+        grid-template-rows: auto auto !important;
+        gap: 24px !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-story {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-visual {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+
+        min-height: 300px !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-quick {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+    }
+}
+
+/* Mobile and narrow browser viewports */
+
+@media (max-width: 700px) {
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+
+        grid-template-rows:
+            auto auto auto !important;
+
+        gap: 20px !important;
+        padding: 24px 16px !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-story {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        padding: 0 !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-visual {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+
+        height: auto !important;
+        min-height: 180px !important;
+        aspect-ratio: 16 / 10 !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-quick {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+    }
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-links a {
+        min-height: 90px !important;
+    }
+}
+
+@media (max-width: 380px) {
+
+    [data-ds-home-layout] [data-ds-home-hero]
+    .ds-carousel-links {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* END: Homepage Carousel Enhancement */
+
+/* BEGIN: Responsive Homepage Container */
+
+/*
+ * Shared responsive layout tokens.
+ * Preserve consistent horizontal gutters at
+ * different viewport widths and browser zoom levels.
+ */
+
+[data-ds-home-layout] {
+    --ds-home-max-width: 1664px;
+    --ds-home-gutter: clamp(24px, 5.5vw, 120px);
+    --ds-home-inner-padding: clamp(20px, 2vw, 32px);
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/*
+ * Keep the branded background full width.
+ * Only constrain the inner content container.
+ */
+
+[data-ds-home-layout] [data-ds-home-hero],
+[data-ds-home-layout] .ds-carousel-frame {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/*
+ * Shared container geometry.
+ * Carousel and lower homepage rows use identical
+ * widths, margins and horizontal padding.
+ */
+
+[data-ds-home-layout] [data-ds-home-hero] .ds-carousel,
+[data-ds-home-layout] [data-ds-home-row] {
+    width: calc(
+        100% - var(--ds-home-gutter) - var(--ds-home-gutter)
+    ) !important;
+
+    max-width: var(--ds-home-max-width) !important;
+    min-width: 0 !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    padding-left: var(--ds-home-inner-padding) !important;
+    padding-right: var(--ds-home-inner-padding) !important;
+
+    box-sizing: border-box !important;
+}
+
+/*
+ * Prevent grid children from expanding their
+ * parent because of intrinsic content widths.
+ */
+
+[data-ds-home-layout] .ds-carousel-story,
+[data-ds-home-layout] .ds-carousel-visual,
+[data-ds-home-layout] .ds-carousel-quick {
+    min-width: 0;
+}
+
+/*
+ * Smaller desktop and tablet.
+ * Retain existing component grid breakpoints.
+ */
+
+@media (max-width: 1200px) {
+
+    [data-ds-home-layout] {
+        --ds-home-gutter: clamp(16px, 4vw, 48px);
+        --ds-home-inner-padding: clamp(16px, 2vw, 24px);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    [data-ds-home-layout] {
+        --ds-home-gutter: 16px;
+        --ds-home-inner-padding: 16px;
+    }
+}
+
+/* Compact mobile */
+
+@media (max-width: 480px) {
+
+    [data-ds-home-layout] {
+        --ds-home-gutter: 12px;
+        --ds-home-inner-padding: 12px;
+    }
+}
+
+/* END: Responsive Homepage Container */
+
+/* BEGIN: Homepage Shared Grid Alignment */
+
+/*
+ * One responsive horizontal layout system.
+ * Preserve the existing carousel appearance.
+ */
+
+[data-ds-home-layout] {
+    --ds-home-column-gap: clamp(16px, 1.6vw, 28px);
+
+    --ds-home-desktop-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.35fr)
+        minmax(0, 1.1fr);
+}
+
+/*
+ * Match the lower container to the carousel.
+ * Increased specificity prevents generic CanvasZone
+ * and homepage row styles from overriding the geometry.
+ */
+
+[data-ds-home-layout]
+[data-ds-home-row]:has(.public-home-lower) {
+    width: calc(
+        100% - var(--ds-home-gutter)
+        - var(--ds-home-gutter)
+    ) !important;
+
+    max-width: var(--ds-home-max-width) !important;
+    min-width: 0 !important;
+
+    margin-inline: auto !important;
+
+    padding-inline:
+        var(--ds-home-inner-padding) !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Reset conflicting lower grid geometry. */
+
+[data-ds-home-layout]
+[data-ds-home-row]
+.public-home-lower {
+    display: grid !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+
+    column-gap: var(--ds-home-column-gap) !important;
+
+    align-items: start;
+    box-sizing: border-box !important;
+}
+
+[data-ds-home-layout]
+.public-home-lower > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Desktop: identical grid tracks in both sections. */
+
+@media (min-width: 1200.01px) {
+
+    [data-ds-home-layout]
+    [data-ds-home-hero]
+    .ds-carousel {
+        grid-template-columns:
+            var(--ds-home-desktop-columns) !important;
+
+        column-gap:
+            var(--ds-home-column-gap) !important;
+    }
+
+    [data-ds-home-layout]
+    [data-ds-home-row]
+    .public-home-lower {
+        grid-template-columns:
+            var(--ds-home-desktop-columns) !important;
+    }
+
+    /* News spans story and image columns. */
+
+    [data-ds-home-layout]
+    .public-home-lower > :first-child {
+        grid-column: 1 / 3 !important;
+        grid-row: 1 !important;
+    }
+
+    /* Promoted cards align with Quick access. */
+
+    [data-ds-home-layout]
+    .public-home-lower > :nth-child(2) {
+        grid-column: 3 / 4 !important;
+        grid-row: 1 !important;
+    }
+}
+
+/*
+ * Tablet and narrow zoomed viewports:
+ * follow the carousel's responsive reflow.
+ */
+
+@media (max-width: 1200px) {
+
+    [data-ds-home-layout]
+    [data-ds-home-row]
+    .public-home-lower {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+
+        row-gap: 28px !important;
+    }
+
+    [data-ds-home-layout]
+    .public-home-lower > * {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+    }
+}
+
+/* Keep News cards inside their assigned grid area. */
+
+[data-ds-home-layout]
+.public-home-lower
+.public-news-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* END: Homepage Shared Grid Alignment */
